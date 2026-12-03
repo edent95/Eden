@@ -570,7 +570,7 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
           ),
         ],
         links: [
-          { label: L('The engine on Jiju', 'Jiju 上的引擎'), href: L('/jiju-autopilot', '/zh/jiju-autopilot') },
+          { label: L('The engine on Jiju', 'Jiju 上的引擎'), href: L('/jiju-autopilot/', '/zh/jiju-autopilot/') },
         ],
       },
       {
@@ -586,7 +586,7 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
           ),
         ],
         links: [
-          { label: L('The pipeline at a dealership', '车行的流水线仪表台'), href: L('/dr-racing', '/zh/dr-racing') },
+          { label: L('The pipeline at a dealership', '车行的流水线仪表台'), href: L('/dr-racing/', '/zh/dr-racing/') },
         ],
       },
     ],
@@ -632,7 +632,7 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
           ),
         ],
         links: [
-          { label: L('Jiju itself', 'Jiju 本身'), href: L('/jiju-pet', '/zh/jiju-pet') },
+          { label: L('Jiju itself', 'Jiju 本身'), href: L('/jiju-pet/', '/zh/jiju-pet/') },
           { label: L('jiju.pet', 'jiju.pet'), href: L('https://jiju.pet/', 'https://jiju.pet/') },
         ],
       },
