@@ -319,7 +319,7 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
     ),
     sections: [
       {
-        title: L('Nine apps on the shelf', '货架上的九个 app'),
+        title: L('Ten apps on the shelf', '货架上的十个 app'),
         paragraphs: [
           L(
             'Jiju is local discovery for people with pets, starting in Penang. Friday Poker Club is a private browser Hold’em table for a fixed crew. ETReportHub is the daily data layer that turns Transaction and Customer Excel files into operating decisions. Life OS cross-reads BaZi, I Ching, elemental profiles, and tarot into one traceable long-term base map, then answers questions about right now against it. Dr Racing runs a motorcycle dealership’s loan pipeline from lead to delivery.',
@@ -333,6 +333,13 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
             'MiYa is an iOS app that turns the health data your Apple Watch and iPhone already recorded into a browsable report, entirely on the device; its privacy policy and support page lives at /project/miya.',
             'MiYa 是一个 iOS app，把 Apple Watch 和 iPhone 已经记录的健康数据在本机整理成可翻看的报告；它的隐私政策与技术支持页在 /project/miya。',
           ),
+          L(
+            'Scripture is a reading site of plain translations: the Heart Sutra, Diamond Sutra, Bhagavad Gita, Tao Te Ching, the Gospels and more, translated from the Sanskrit, Pali, Classical Chinese, Greek and Arabic originals, passage by passage, with the original text alongside.',
+            'Scripture 是一个经书白话直译站：心经、金刚经、薄伽梵歌、道德经、四福音书等，从梵文、巴利文、文言、希腊文、阿拉伯文原文逐段译成白话，每段对照原文。',
+          ),
+        ],
+        links: [
+          { label: L('Scripture: plain translations of the classics', 'Scripture：经书白话直译'), href: L('https://scripture.eden-tan.com/en/', 'https://scripture.eden-tan.com/') },
         ],
       },
       {
