@@ -67,6 +67,7 @@ npm run preview
 - `/jiju-pet` — Jiju 产品详情：可信宠物友好地点发现、宠物档案、到访记忆与社区资料
 - `/jiju-revamp` — Jiju 从宠物友好目录转向本地生活探索的平台提案
 - `/4d-risk-terminal` — 4D 风险试算台:`pages/RiskTerminalPage.tsx` 是外壳(hero + 懒加载),工具本体 `components/fourd/RiskTerminal.tsx`(按 /brand-guide#brand-philosophy 排成 01 结论 / 02 风险 / 03 号码地图 / 04 试算 / 05 算账与设置五章),计算引擎 `services/fourdRisk.ts`(纯函数，单测 `tests/unit/fourd-risk.test.ts`),画布图表 `components/fourd/charts.ts`;全是示例数据、只在浏览器里算;noindex,不进 sitemap,主站不链出(4D 庄家视角，涉法律敏感，公开入口先问用户)
+- `/meme` — 梗图页「逃离不到 Nicky 的魔掌」,用《西游记》第七回的桥段讲:`pages/MemePage.tsx` 管节拍(每 3 秒一拍、七拍一轮,只在画面可见时走)与文字,场景是 CSS art `components/css-art/meme-escape.tsx` + `styles/css-art/meme-escape.css`(小猴子踩筋斗云飞很久 → 到天边见柱子 → 在柱子底下尿尿 → 镜头拉远,柱子是大手的手指 → 手指合拢);noindex,不进 sitemap,主站不链出
 - `/about` — 关于 Eden：Dan Koe 式的个人观点页（不是简历），核心主张 → 来路 → 五条规则 → 作品为证 → 写作主题 → 联系方式；文案在 `components/about-content.ts`，React 页与静态预渲染共用
 - `/project` — Eden 已构建产品的 app shelf
 - `/project/miya` — MiYa（iOS 本机健康报告）隐私政策兼技术支持页，中英双语（`/zh/project/miya/` 为中文版）；App Store Connect 的 Privacy Policy URL 与 Support URL 都指向这里，正文同时预渲染成静态 HTML，不开 JS 也能完整阅读

@@ -1,0 +1,136 @@
+/* /meme — one centred island: title, the stage (styles/css-art/meme-escape.css), a scoreboard and the plan list.
+   Layout and type only; the illustrated scene and its keyframes live in the CSS art file. */
+
+.meme-page {
+  --meme-accent: #7c3aed;
+  background: var(--theme-page);
+  color: var(--theme-text-primary);
+}
+:root[data-theme="dark"] .meme-page { --meme-accent: #a78bfa; }
+
+.kaleido-site .meme-page { background: transparent; }
+
+.meme-topbar { padding: 0 clamp(1.25rem, 5vw, 3rem); }
+
+.meme-back-link {
+  color: var(--theme-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.meme-back-link:hover { color: var(--theme-text-primary); }
+
+.meme-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 2rem) clamp(4rem, 10vw, 7rem);
+}
+
+.meme-hero { margin-bottom: clamp(1.75rem, 5vw, 2.75rem); text-align: center; }
+
+.meme-kicker {
+  margin: 0 0 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--theme-text-soft);
+}
+
+.meme-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(2rem, 6.4vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.meme-lede {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: var(--theme-text-secondary);
+}
+
+.meme-figure { margin: 0; }
+
+.meme-score {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 4vw, 2rem);
+  margin-top: 1.25rem;
+}
+
+.meme-score-item { display: flex; align-items: baseline; gap: 0.4rem; margin: 0; white-space: nowrap; }
+.meme-score-item strong {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.meme-score-item span { font-size: 0.85rem; color: var(--theme-text-secondary); }
+.meme-score-item.is-zero strong { color: var(--meme-accent); }
+
+.meme-now {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  margin: 0;
+  padding-left: clamp(0.9rem, 3vw, 1.5rem);
+  border-left: 3px solid var(--meme-accent);
+}
+.meme-now strong { font-size: 1rem; font-weight: 700; }
+.meme-now span { font-size: 0.92rem; color: var(--theme-text-secondary); animation: meme-result-in 3s linear both; }
+
+/* the line lands a moment after its title */
+@keyframes meme-result-in {
+  0%, 14% { opacity: 0; }
+  22%, 100% { opacity: 1; }
+}
+
+.meme-plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.meme-plans li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--theme-text-soft);
+}
+.meme-plans li i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--theme-border);
+}
+.meme-plans li.is-done { color: var(--theme-text-secondary); text-decoration: line-through; }
+.meme-plans li.is-done i { background: var(--theme-text-soft); }
+.meme-plans li.is-now { border-color: var(--meme-accent); color: var(--theme-text-primary); }
+.meme-plans li.is-now i { background: var(--meme-accent); }
+
+.meme-caption {
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--theme-text-soft);
+}
+
+@media (max-width: 520px) {
+  .meme-score { grid-template-columns: auto 1fr; }
+  .meme-now { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meme-now span { animation: none; }
+}

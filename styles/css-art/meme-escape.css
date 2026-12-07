@@ -1,0 +1,283 @@
+/* /meme — "no escape" scene (components/css-art/meme-escape.tsx).
+   Stage is a 4:3 container; every length is in cqw so the scene scales with it (stage = 100 x 75).
+   The world is drawn for the far view; scenes fly / land / pee show it at 4x around the monkey (49, 50),
+   reveal lets it fall back to 1x. State changes are transitions on objects (world, hand, fingers, puddle);
+   only the rushing clouds, the bob, the stream of drops and the tremble are looping keyframes.
+   Rest pose (no .is-playing, or reduced motion) = the last scene: whole hand in frame, fingers closing. */
+
+.meme-escape {
+  --meme-stage: var(--theme-surface-muted);
+  --meme-cloud: #d6d3d1;
+  --meme-hand: #7c3aed;
+  --meme-hand-deep: #5b21b6;
+  --meme-nail: #1c1917;
+  --meme-fur: #92400e;
+  --meme-skin: #fcd9b6;
+  --meme-robe: #dc2626;
+  --meme-gold: #f59e0b;
+  --meme-pee: #facc15;
+  --meme-ink: #1c1917;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--meme-stage);
+}
+
+:root[data-theme="dark"] .meme-escape {
+  --meme-cloud: #57534e;
+  --meme-hand: #a78bfa;
+  --meme-hand-deep: #7c3aed;
+  --meme-nail: #f5f5f4;
+  --meme-fur: #b45309;
+}
+
+.meme-escape span,
+.meme-escape i {
+  position: absolute;
+  display: block;
+}
+
+/* ---------- rushing clouds (flight only) ---------- */
+
+.meme-escape-stream {
+  left: 0;
+  width: 16cqw;
+  height: 5cqw;
+  transform: translateX(-30cqw);
+  opacity: 0;
+}
+.meme-escape-stream i { border-radius: 999px; background: var(--meme-cloud); }
+.meme-escape-stream i:nth-child(1) { left: 0; bottom: 0; width: 100%; height: 55%; }
+.meme-escape-stream i:nth-child(2) { left: 22%; bottom: 20%; width: 48%; height: 80%; }
+.meme-escape-stream.stream-a { top: 8cqw; }
+.meme-escape-stream.stream-b { top: 24cqw; width: 11cqw; height: 3.6cqw; }
+.meme-escape-stream.stream-c { top: 56cqw; width: 20cqw; height: 6cqw; }
+.meme-escape-stream.stream-d { top: 66cqw; width: 12cqw; height: 4cqw; }
+
+/* ---------- world (far-view coordinates) ---------- */
+
+.meme-escape-world {
+  inset: 0;
+  transform-origin: 49cqw 50cqw;
+  transform: scale(1);
+}
+
+.meme-escape-far { width: 13cqw; height: 4.2cqw; }
+.meme-escape-far i { border-radius: 999px; background: var(--meme-cloud); }
+.meme-escape-far i:nth-child(1) { left: 0; bottom: 0; width: 100%; height: 55%; }
+.meme-escape-far i:nth-child(2) { left: 24%; bottom: 20%; width: 46%; height: 80%; }
+.meme-escape-far.far-a { left: 6cqw; top: 9cqw; }
+.meme-escape-far.far-b { left: 80cqw; top: 22cqw; width: 10cqw; height: 3.4cqw; }
+
+/* ---------- the hand: palm + four upright fingers (the "pillars") + thumb ---------- */
+
+.meme-escape-hand { inset: 0; }
+
+.meme-escape-palm {
+  left: 31cqw;
+  top: 48.5cqw;
+  width: 38cqw;
+  height: 34cqw;
+  border-radius: 6cqw 6cqw 0 0;
+  background: var(--meme-hand);
+}
+
+.meme-escape-finger {
+  bottom: 24cqw; /* stage is 75 tall: finger bases sit at y = 51, just inside the palm */
+  width: 5.5cqw;
+  border-radius: 2.75cqw 2.75cqw 0 0;
+  background: var(--meme-hand);
+  transform-origin: 50% 100%;
+}
+/* knuckle crease */
+.meme-escape-finger::before {
+  content: "";
+  position: absolute;
+  left: 1cqw;
+  right: 1cqw;
+  top: 46%;
+  height: 0.5cqw;
+  border-radius: 999px;
+  background: var(--meme-hand-deep);
+}
+/* claw */
+.meme-escape-finger::after {
+  content: "";
+  position: absolute;
+  left: 1cqw;
+  right: 1cqw;
+  bottom: calc(100% - 1.2cqw);
+  height: 4.4cqw;
+  background: var(--meme-nail);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.meme-escape-finger.finger-a { left: 33cqw; height: 30cqw; }
+.meme-escape-finger.finger-b { left: 42.5cqw; height: 38cqw; }
+.meme-escape-finger.finger-c { left: 52cqw; height: 35cqw; }
+.meme-escape-finger.finger-d { left: 61.5cqw; height: 26cqw; }
+
+.meme-escape-thumb {
+  left: 25cqw;
+  top: 43cqw;
+  width: 8cqw;
+  height: 22cqw;
+  border-radius: 4cqw;
+  background: var(--meme-hand);
+  transform-origin: 50% 100%;
+  transform: rotate(-42deg);
+}
+
+/* ---------- the mark it leaves ---------- */
+
+.meme-escape-puddle {
+  left: 50.6cqw;
+  top: 50.1cqw;
+  width: 2.4cqw;
+  height: 0.8cqw;
+  border-radius: 50%;
+  background: var(--meme-pee);
+}
+
+.meme-escape-pee { left: 48.5cqw; top: 49.1cqw; width: 0; height: 0; }
+.meme-escape-pee i {
+  width: 0.36cqw;
+  height: 0.36cqw;
+  border-radius: 50%;
+  background: var(--meme-pee);
+  opacity: 0;
+}
+
+/* ---------- the monkey (3.6 wide, feet at y = 50) ---------- */
+
+.meme-escape-monkey { left: 45.6cqw; top: 46.4cqw; width: 3.6cqw; height: 3.6cqw; }
+
+.meme-escape-nimbus {
+  left: -0.7cqw;
+  top: 3.3cqw;
+  width: 5cqw;
+  height: 1.1cqw;
+  border-radius: 999px;
+  background: var(--meme-cloud);
+  transform: scale(0);
+}
+.meme-escape-nimbus::after {
+  content: "";
+  position: absolute;
+  left: 0.9cqw;
+  top: -0.5cqw;
+  width: 1.8cqw;
+  height: 1.2cqw;
+  border-radius: 999px;
+  background: var(--meme-cloud);
+}
+
+.meme-escape-staff {
+  left: 0.2cqw;
+  top: 0.1cqw;
+  width: 0.24cqw;
+  height: 3.5cqw;
+  border-radius: 999px;
+  background: var(--meme-gold);
+  transform: rotate(-9deg);
+}
+
+.meme-escape-tail {
+  left: 0.1cqw;
+  top: 2cqw;
+  width: 1.3cqw;
+  height: 1.3cqw;
+  border: 0.26cqw solid var(--meme-fur);
+  border-color: transparent transparent var(--meme-fur) var(--meme-fur);
+  border-radius: 50%;
+}
+
+.meme-escape-leg { top: 3cqw; width: 0.44cqw; height: 0.62cqw; border-radius: 0 0 0.2cqw 0.2cqw; background: var(--meme-fur); }
+.meme-escape-leg.leg-a { left: 1.3cqw; }
+.meme-escape-leg.leg-b { left: 2.05cqw; }
+
+.meme-escape-robe { left: 1.05cqw; top: 1.9cqw; width: 1.6cqw; height: 1.3cqw; border-radius: 0.5cqw; background: var(--meme-robe); }
+
+.meme-escape-ear { top: 0.85cqw; width: 0.66cqw; height: 0.66cqw; border-radius: 50%; background: var(--meme-fur); }
+.meme-escape-ear.ear-a { left: 0.5cqw; }
+.meme-escape-ear.ear-b { left: 2.56cqw; }
+
+.meme-escape-head { left: 0.85cqw; top: 0.15cqw; width: 2cqw; height: 1.95cqw; border-radius: 50%; background: var(--meme-fur); }
+.meme-escape-face { left: 1.15cqw; top: 0.78cqw; width: 1.5cqw; height: 1.18cqw; border-radius: 46%; background: var(--meme-skin); }
+.meme-escape-eye { top: 1.15cqw; width: 0.24cqw; height: 0.24cqw; border-radius: 50%; background: var(--meme-ink); }
+.meme-escape-eye.eye-a { left: 1.6cqw; }
+.meme-escape-eye.eye-b { left: 2.15cqw; }
+.meme-escape-band { left: 0.98cqw; top: 0.5cqw; width: 1.74cqw; height: 0.22cqw; border-radius: 999px; background: var(--meme-gold); }
+
+/* ---------- rest pose = "caught": fingers closing over the palm ---------- */
+
+.meme-escape-finger { transform: scaleY(0.6); }
+.meme-escape-thumb { transform: rotate(-24deg); }
+
+/* ---------- scenes ---------- */
+
+/* close view for the first three scenes */
+.meme-escape:is(.is-fly, .is-land, .is-pee) .meme-escape-world { transform: scale(4); }
+.meme-escape:is(.is-fly, .is-land, .is-pee, .is-reveal) .meme-escape-finger { transform: scaleY(1); }
+.meme-escape:is(.is-fly, .is-land, .is-pee, .is-reveal) .meme-escape-thumb { transform: rotate(-42deg); }
+
+/* fly: nothing but sky; the hand waits out of frame to the right */
+.meme-escape.is-fly .meme-escape-hand { transform: translateX(60cqw); }
+.meme-escape.is-fly .meme-escape-puddle { transform: translateX(60cqw) scale(0); }
+.meme-escape:is(.is-fly, .is-land) .meme-escape-nimbus { transform: scale(1); }
+.meme-escape.is-land .meme-escape-puddle { transform: scale(0); }
+
+.meme-escape.is-playing .meme-escape-world { transition: transform 1.9s cubic-bezier(0.65, 0, 0.35, 1) 0.3s; }
+.meme-escape.is-playing .meme-escape-hand { transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.meme-escape.is-playing .meme-escape-finger,
+.meme-escape.is-playing .meme-escape-thumb { transition: transform 0.7s ease-in-out 0.5s; }
+.meme-escape.is-playing .meme-escape-nimbus { transition: transform 0.4s ease-in; }
+.meme-escape.is-playing .meme-escape-puddle { transition: transform 1.8s ease-out 0.7s; }
+/* going back to the start of the loop: no slow puddle, it just is not there yet */
+.meme-escape.is-playing:is(.is-fly, .is-land) .meme-escape-puddle { transition: none; }
+
+.meme-escape.is-playing.is-fly .meme-escape-stream { opacity: 1; animation: meme-escape-stream 1.1s linear infinite; }
+.meme-escape.is-playing.is-fly .meme-escape-stream.stream-b { animation-duration: 0.8s; animation-delay: -0.3s; }
+.meme-escape.is-playing.is-fly .meme-escape-stream.stream-c { animation-duration: 1.4s; animation-delay: -0.9s; }
+.meme-escape.is-playing.is-fly .meme-escape-stream.stream-d { animation-duration: 0.95s; animation-delay: -0.5s; }
+.meme-escape.is-playing.is-fly .meme-escape-monkey { animation: meme-escape-bob 0.7s ease-in-out infinite alternate; }
+
+.meme-escape.is-playing.is-pee .meme-escape-pee i { animation: meme-escape-drop 0.54s linear 0.4s infinite; }
+.meme-escape.is-playing.is-pee .meme-escape-pee i:nth-child(2) { animation-delay: 0.58s; }
+.meme-escape.is-playing.is-pee .meme-escape-pee i:nth-child(3) { animation-delay: 0.76s; }
+
+.meme-escape.is-playing.is-caught .meme-escape-monkey { animation: meme-escape-tremble 0.28s linear 0.9s infinite; }
+
+@keyframes meme-escape-stream {
+  from { transform: translateX(104cqw); }
+  to { transform: translateX(-30cqw); }
+}
+
+@keyframes meme-escape-bob {
+  from { transform: translateY(-0.45cqw) rotate(-3deg); }
+  to { transform: translateY(0.45cqw) rotate(3deg); }
+}
+
+/* one drop: out of the robe, over a small arc, down to the foot of the pillar */
+@keyframes meme-escape-drop {
+  0% { transform: translate(0, 0); opacity: 1; }
+  45% { transform: translate(1.5cqw, -0.6cqw); opacity: 1; }
+  100% { transform: translate(3cqw, 1.1cqw); opacity: 1; }
+}
+
+@keyframes meme-escape-tremble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-0.18cqw); }
+  75% { transform: translateX(0.18cqw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meme-escape *,
+  .meme-escape *::before,
+  .meme-escape *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

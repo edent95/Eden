@@ -2,6 +2,7 @@ import type { CssArtComponent } from './components/css-art/index';
 import { IGamingHeroStageArt } from './components/css-art/igaming-hero-stage';
 import { DrRacingBeliefAsk, DrRacingBeliefQuiet, DrRacingBeliefRecord, DrRacingBeliefUseful, DrRacingBeliefVerified, DrRacingStoryBanner, ETReportBeliefAnswer, ETReportBeliefCompute, ETReportBeliefLatest, ETReportBeliefLocal, ETReportBeliefStop, ETReportStoryBanner, LifeOsBeliefBarnum, LifeOsBeliefIndependent, LifeOsBeliefLocal, LifeOsBeliefNatal, LifeOsBeliefPropose, LifeOsStoryBanner } from './components/css-art/system-story-art';
 import { IGamingAutopilotArt } from './components/css-art/igaming-autopilot-art';
+import { MemeEscapeArt } from './components/css-art/meme-escape';
 import { JijuBeliefBlankArt, JijuBeliefCheckArt, JijuBeliefDecideArt, JijuBeliefSaveArt, JijuBeliefSourceArt, JijuLoopArt, JijuNightDayArt, JijuStorefrontArt } from './components/css-art/jiju-story-art';
 import {
   ElementFireCssIcon,
@@ -89,7 +90,8 @@ export type CssArtCategory =
   | 'wiki-icon'
   | 'engraved-banner'
   | 'notes-storyboard'
-  | 'product-story';
+  | 'product-story'
+  | 'meme';
 export type CssArtBackground = 'framed' | 'transparent' | 'scene';
 export type CssArtRatio = '1:1' | 'banner' | 'transparent-totem';
 
@@ -1878,6 +1880,20 @@ export const cssArtRegistry: readonly CssArtRegistryItem[] = [
     Component: KaleidoEmblemArt,
     label: { en: 'Kaleidoscope emblem: an epitrochoid over a rotating hypotrochoid guilloché', zh: '万花筒纹章：旋转的内摆线扭索纹上叠一条外摆线' },
     copy: { en: 'Site-wide page skeleton: each route gets its own spirograph / Maurer-rose emblem with the formula on its rim behind the hero, a golden-ratio grid with grain behind every page, section-divider rosettes in the same symmetry, and the blended menu.', zh: '全站页面骨架：每个路由有自己的繁花曲线 / Maurer 玫瑰纹章（外圈刻公式）衬在标题后，全站底层黄金网格与颗粒，同一对称的章节分隔玫瑰，以及融入式菜单。' },
+  },
+  {
+    id: 'meme-escape',
+    title: 'Meme · No escape',
+    category: 'meme',
+    sourceRoute: '/meme',
+    ratio: 'banner',
+    background: 'scene',
+    supportsDarkMode: true,
+    supportsReducedMotion: true,
+    cssFile: 'styles/css-art/meme-escape.css',
+    Component: MemeEscapeArt,
+    label: { en: 'A small monkey standing on the palm of a giant clawed hand', zh: '小猴子站在一只带爪大手的掌心上' },
+    copy: { en: 'The /meme scene (Journey to the West, chapter 7): the world is drawn for the far view and shown at 4x around the monkey until the reveal. The page passes scene (fly / land / pee / reveal / caught) and playing; without them it rests on the last scene.', zh: '/meme 的场景（《西游记》第七回）：整个世界按远景画，揭晓之前以小猴子为中心放大 4 倍。页面传入 scene（fly / land / pee / reveal / caught）与 playing；不传时停在最后一幕。' },
   },
 ];
 
