@@ -1892,8 +1892,8 @@ export const cssArtRegistry: readonly CssArtRegistryItem[] = [
     supportsReducedMotion: true,
     cssFile: 'styles/css-art/meme-escape.css',
     Component: MemeEscapeArt,
-    label: { en: 'A small runner pushed back to the middle by a big clawed hand', zh: '小人被一只带爪的大手推回原地' },
-    copy: { en: 'The /meme scene: four exits (door, cloud, window, hole), a runner and a hand on a rotating rig. The page passes attempt / tick / playing; without them it rests on the final pose (hand on the runner’s head).', zh: '/meme 的场景：四个出口（门、云、窗、洞）、小人和装在旋转支架上的大手。页面传入 attempt / tick / playing；不传时停在终态（手按在小人头上）。' },
+    label: { en: 'A small monkey standing on the palm of a giant clawed hand', zh: '小猴子站在一只带爪大手的掌心上' },
+    copy: { en: 'The /meme scene (Journey to the West, chapter 7): the world is drawn for the far view and shown at 4x around the monkey until the reveal. The page passes scene (fly / land / pee / reveal / caught) and playing; without them it rests on the last scene.', zh: '/meme 的场景（《西游记》第七回）：整个世界按远景画，揭晓之前以小猴子为中心放大 4 倍。页面传入 scene（fly / land / pee / reveal / caught）与 playing；不传时停在最后一幕。' },
   },
 ];
 

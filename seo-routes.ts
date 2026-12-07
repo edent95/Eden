@@ -956,8 +956,8 @@ export const ROUTE_SEO: RouteSeo[] = [
       zh: 'Meme | 逃离不到 Nicky 的魔掌',
     },
     desc: {
-      en: 'A meme drawn in code: a small runner tries the door, the sky, the window and a tunnel, and a big hand pushes it back every time.',
-      zh: '用代码画的一张梗图：小人从门、天空、窗、地道逃跑，每次都被一只大手推回原地。',
+      en: 'A meme drawn in code: a small monkey flies 108,000 li, pees at the foot of a pillar, and finds it never left the palm of the hand.',
+      zh: '用代码画的一张梗图：小猴子飞了十万八千里，在柱子底下尿尿，才发现还在手掌心上。',
     },
   },
   {

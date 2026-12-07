@@ -84,10 +84,10 @@
 .meme-now strong { font-size: 1rem; font-weight: 700; }
 .meme-now span { font-size: 0.92rem; color: var(--theme-text-secondary); animation: meme-result-in 3s linear both; }
 
-/* the punchline shows up when the hand does */
+/* the line lands a moment after its title */
 @keyframes meme-result-in {
-  0%, 38% { opacity: 0; }
-  46%, 100% { opacity: 1; }
+  0%, 14% { opacity: 0; }
+  22%, 100% { opacity: 1; }
 }
 
 .meme-plans {

@@ -1,75 +1,61 @@
 import React from 'react';
 import type { CssArtComponent } from './index';
 
-/* /meme — "no escape" loop. A small runner tries four exits (door, sky, window, tunnel); a big hand comes out of
-   each one and pushes it back to the middle; on the fifth beat it gives up and gets a pat on the head.
-   The page drives `attempt` / `tick`; without them (registry / reduced motion) the art rests on the final pose.
+/* /meme — "no escape", told with the Journey to the West scene (chapter 7): the monkey somersault-clouds for a
+   very long time, reaches five pillars at the edge of the sky, pees at the foot of one as a mark, and then the
+   camera pulls back: the pillars are fingers and it never left the palm.
+   Everything inside `.meme-escape-world` is laid out for the far view (whole hand visible); the close view is the
+   same world scaled 4x around the monkey, so the reveal is one transform. The page passes `scene` + `playing`;
+   without them (registry / reduced motion) the art rests on the last scene.
    Styles: styles/css-art/meme-escape.css. No real person is drawn: the hand is only a hand. */
 
-export const MEME_ESCAPE_ATTEMPTS = ['door', 'sky', 'window', 'tunnel', 'pat'] as const;
-export type MemeEscapeAttempt = (typeof MEME_ESCAPE_ATTEMPTS)[number];
+export const MEME_ESCAPE_SCENES = ['fly', 'land', 'pee', 'reveal', 'caught'] as const;
+export type MemeEscapeScene = (typeof MEME_ESCAPE_SCENES)[number];
 
-/* mx / my: which way the runner bolts; rot: which edge the hand comes from (0 = top, clockwise) */
-const DIRECTION: Record<MemeEscapeAttempt, { mx: number; my: number; rot: number; face: number }> = {
-  door: { mx: 1, my: 0, rot: 90, face: 1 },
-  sky: { mx: 0, my: -1, rot: 0, face: 1 },
-  window: { mx: -1, my: 0, rot: -90, face: -1 },
-  tunnel: { mx: 0, my: 1, rot: 180, face: 1 },
-  pat: { mx: 0, my: 0, rot: 0, face: 1 },
-};
-
-export const MemeEscapeArt: CssArtComponent & React.FC<{ label: string; attempt?: MemeEscapeAttempt; tick?: number; playing?: boolean }> = ({
+export const MemeEscapeArt: CssArtComponent & React.FC<{ label: string; scene?: MemeEscapeScene; playing?: boolean }> = ({
   label,
-  attempt = 'pat',
-  tick = 0,
+  scene = 'caught',
   playing = false,
-}) => {
-  const direction = DIRECTION[attempt];
-  const style = {
-    '--meme-mx': direction.mx,
-    '--meme-my': direction.my,
-    '--meme-rot': `${direction.rot}deg`,
-    '--meme-face': direction.face,
-    '--meme-dist': direction.mx !== 0 ? '31cqw' : '22cqw',
-  } as React.CSSProperties;
+}) => (
+  <div className={`meme-escape is-${scene}${playing ? ' is-playing' : ''}`} role="img" aria-label={label}>
+    {/* clouds rushing past while it flies (screen space, behind the world) */}
+    <span className="meme-escape-stream stream-a"><i /><i /></span>
+    <span className="meme-escape-stream stream-b"><i /><i /></span>
+    <span className="meme-escape-stream stream-c"><i /><i /></span>
+    <span className="meme-escape-stream stream-d"><i /><i /></span>
 
-  return (
-    <div
-      className={`meme-escape is-${attempt}${playing ? ' is-playing' : ''}`}
-      style={style}
-      role="img"
-      aria-label={label}
-    >
-      {/* four exits */}
-      <span className="meme-escape-door"><i /></span>
-      <span className="meme-escape-cloud"><i /><i /><i /></span>
-      <span className="meme-escape-window"><i /><i /></span>
-      <span className="meme-escape-hole" />
+    <span className="meme-escape-world">
+      {/* two far clouds, only in frame once the camera has pulled back */}
+      <span className="meme-escape-far far-a"><i /><i /></span>
+      <span className="meme-escape-far far-b"><i /><i /></span>
 
-      {/* the runner; key restarts its keyframes on every attempt */}
-      <span className="meme-escape-runner" key={`runner-${tick}`}>
-        <span className="meme-escape-body">
-          <i className="meme-escape-eye eye-a" />
-          <i className="meme-escape-eye eye-b" />
-          <i className="meme-escape-leg leg-a" />
-          <i className="meme-escape-leg leg-b" />
-        </span>
-        <i className="meme-escape-sweat sweat-a" />
-        <i className="meme-escape-sweat sweat-b" />
+      <span className="meme-escape-hand">
+        <i className="meme-escape-thumb" />
+        <i className="meme-escape-finger finger-a" />
+        <i className="meme-escape-finger finger-b" />
+        <i className="meme-escape-finger finger-c" />
+        <i className="meme-escape-finger finger-d" />
+        <i className="meme-escape-palm" />
       </span>
 
-      {/* the hand: a rig turned to face the exit, the hand slides along it */}
-      <span className="meme-escape-rig">
-        <span className="meme-escape-hand" key={`hand-${tick}`}>
-          <i className="meme-escape-sleeve" />
-          <i className="meme-escape-palm" />
-          <i className="meme-escape-thumb" />
-          <i className="meme-escape-finger finger-a" />
-          <i className="meme-escape-finger finger-b" />
-          <i className="meme-escape-finger finger-c" />
-          <i className="meme-escape-finger finger-d" />
-        </span>
+      <i className="meme-escape-puddle" />
+      <span className="meme-escape-pee"><i /><i /><i /></span>
+
+      <span className="meme-escape-monkey">
+        <i className="meme-escape-nimbus" />
+        <i className="meme-escape-staff" />
+        <i className="meme-escape-tail" />
+        <i className="meme-escape-leg leg-a" />
+        <i className="meme-escape-leg leg-b" />
+        <i className="meme-escape-robe" />
+        <i className="meme-escape-ear ear-a" />
+        <i className="meme-escape-ear ear-b" />
+        <i className="meme-escape-head" />
+        <i className="meme-escape-face" />
+        <i className="meme-escape-eye eye-a" />
+        <i className="meme-escape-eye eye-b" />
+        <i className="meme-escape-band" />
       </span>
-    </div>
-  );
-};
+    </span>
+  </div>
+);
