@@ -42,6 +42,7 @@ import { archivedWorks } from './app/archive';
 import { JijuRevampFullPage } from './pages/JijuRevampPage';
 import { LifeFullPage } from './pages/LifePage';
 import { AboutPage } from './pages/AboutPage';
+import { MemePage } from './pages/MemePage';
 import { RiskTerminalPage } from './pages/RiskTerminalPage';
 import { ProjectHomePage } from './pages/ProjectHomePage';
 import { DelayedAboutProfileVideo, HomeCollage } from './app/home-collage';
@@ -324,6 +325,7 @@ const App: React.FC = () => {
   const isLifeFullPage = pathWithoutBase === '/life';
   const isBrandGuideFullPage = pathWithoutBase === '/brand-guide';
   const isAboutPage = pathWithoutBase === '/about';
+  const isMemePage = pathWithoutBase === '/meme';
   const isRiskTerminalPage = pathWithoutBase === '/4d-risk-terminal';
   const isTopicsFullPage = pathWithoutBase === '/topics';
   const isConwayGameOfLifeFullPage = pathWithoutBase === '/conways-game-of-life';
@@ -612,6 +614,19 @@ const App: React.FC = () => {
       <AboutPage
         homeHref={homeHref}
         baseUrl={baseUrl}
+        language={language}
+        setLanguage={setLanguage}
+        themePreference={themePreference}
+        theme={theme}
+        setThemePreference={setThemePreference}
+      />
+    );
+  }
+
+  if (isMemePage) {
+    return (
+      <MemePage
+        homeHref={homeHref}
         language={language}
         setLanguage={setLanguage}
         themePreference={themePreference}

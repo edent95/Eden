@@ -1,0 +1,299 @@
+/* /meme — "no escape" scene (components/css-art/meme-escape.tsx).
+   Stage is a 4:3 container; every length is in cqw so the whole scene scales with it.
+   Motion is on objects only (runner, hand, legs, sweat): transform + opacity, no background motion.
+   One beat = 3s; the page swaps the attempt every 3s and re-keys runner + hand so the keyframes restart.
+   Rest pose (no .is-playing, or reduced motion) = the last beat: runner in the middle, hand on its head. */
+
+.meme-escape {
+  --meme-stage: var(--theme-surface-muted);
+  --meme-prop: #a8a29e;
+  --meme-prop-deep: #57534e;
+  --meme-runner: var(--color-eden-mint);
+  --meme-runner-ink: #1c1917;
+  --meme-hand: #7c3aed;
+  --meme-hand-deep: #5b21b6;
+  --meme-nail: #1c1917;
+  --meme-sweat: #38bdf8;
+  --meme-beat: 3s;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--meme-stage);
+}
+
+:root[data-theme="dark"] .meme-escape {
+  --meme-prop: #57534e;
+  --meme-prop-deep: #a8a29e;
+  --meme-runner-ink: #1a1206;
+  --meme-hand: #a78bfa;
+  --meme-hand-deep: #7c3aed;
+  --meme-nail: #f5f5f4;
+  --meme-sweat: #7dd3fc;
+}
+
+.meme-escape span,
+.meme-escape i {
+  position: absolute;
+  display: block;
+}
+
+/* ---------- exits ---------- */
+
+.meme-escape-door {
+  right: 4cqw;
+  top: 50%;
+  width: 8cqw;
+  height: 15cqw;
+  margin-top: -7.5cqw;
+  border-radius: 1.2cqw 1.2cqw 0 0;
+  background: var(--meme-prop);
+}
+.meme-escape-door i {
+  left: 1.2cqw;
+  top: 7cqw;
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 50%;
+  background: var(--meme-prop-deep);
+}
+
+.meme-escape-cloud {
+  left: 50%;
+  top: 3cqw;
+  width: 20cqw;
+  height: 7cqw;
+  margin-left: -10cqw;
+}
+.meme-escape-cloud i { border-radius: 999px; background: var(--meme-prop); }
+.meme-escape-cloud i:nth-child(1) { left: 0; bottom: 0; width: 20cqw; height: 4cqw; }
+.meme-escape-cloud i:nth-child(2) { left: 3cqw; bottom: 1.5cqw; width: 7cqw; height: 5cqw; }
+.meme-escape-cloud i:nth-child(3) { left: 9cqw; bottom: 1.5cqw; width: 8cqw; height: 5.5cqw; }
+
+.meme-escape-window {
+  left: 4cqw;
+  top: 50%;
+  width: 9cqw;
+  height: 11cqw;
+  margin-top: -5.5cqw;
+  border-radius: 1cqw;
+  background: var(--meme-prop);
+}
+.meme-escape-window i { background: var(--meme-stage); }
+.meme-escape-window i:nth-child(1) { left: 50%; top: 1cqw; bottom: 1cqw; width: 0.8cqw; margin-left: -0.4cqw; }
+.meme-escape-window i:nth-child(2) { top: 50%; left: 1cqw; right: 1cqw; height: 0.8cqw; margin-top: -0.4cqw; }
+
+.meme-escape-hole {
+  left: 50%;
+  bottom: 3.5cqw;
+  width: 18cqw;
+  height: 5cqw;
+  margin-left: -9cqw;
+  border-radius: 50%;
+  background: var(--meme-prop-deep);
+}
+
+/* the exit being tried right now turns solid dark, so the plan is readable without the caption */
+.meme-escape.is-door .meme-escape-door,
+.meme-escape.is-window .meme-escape-window { background: var(--meme-prop-deep); }
+.meme-escape.is-door .meme-escape-door i { background: var(--meme-prop); }
+.meme-escape.is-sky .meme-escape-cloud i { background: var(--meme-prop-deep); }
+
+/* ---------- runner ---------- */
+
+.meme-escape-runner {
+  left: 50%;
+  top: 50%;
+  width: 9cqw;
+  height: 9cqw;
+  margin: -4.5cqw 0 0 -4.5cqw;
+  z-index: 2;
+}
+
+.meme-escape-body {
+  inset: 0;
+  border-radius: 50%;
+  background: var(--meme-runner);
+  transform: scaleX(var(--meme-face, 1));
+}
+
+.meme-escape-eye {
+  top: 2.6cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  border-radius: 50%;
+  background: #ffffff;
+}
+.meme-escape-eye::after {
+  content: "";
+  position: absolute;
+  right: 0.2cqw;
+  top: 0.6cqw;
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: var(--meme-runner-ink);
+}
+.meme-escape-eye.eye-a { left: 3cqw; }
+.meme-escape-eye.eye-b { left: 5.6cqw; }
+
+.meme-escape-leg {
+  bottom: -1.6cqw;
+  width: 1.5cqw;
+  height: 3cqw;
+  border-radius: 999px;
+  background: var(--meme-runner-ink);
+  transform-origin: 50% 0;
+  z-index: -1;
+}
+.meme-escape-leg.leg-a { left: 2.4cqw; }
+.meme-escape-leg.leg-b { left: 5.1cqw; }
+
+.meme-escape-sweat {
+  top: -1.4cqw;
+  width: 1.2cqw;
+  height: 1.8cqw;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: var(--meme-sweat);
+  opacity: 1;
+}
+.meme-escape-sweat.sweat-a { left: -1.4cqw; transform: rotate(-24deg); }
+.meme-escape-sweat.sweat-b { right: -1.4cqw; transform: rotate(24deg); }
+
+/* ---------- hand ---------- */
+
+.meme-escape-rig {
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  transform: rotate(var(--meme-rot, 0deg));
+}
+
+/* fingertips sit on the rig origin; translateY(-n) pulls the hand n away from the centre */
+.meme-escape-hand {
+  left: -9cqw;
+  bottom: 0;
+  width: 18cqw;
+  height: 30cqw;
+  transform: translateY(-5cqw);
+}
+
+.meme-escape-sleeve {
+  left: 2.5cqw;
+  top: 0;
+  width: 13cqw;
+  height: 7cqw;
+  border-radius: 1.4cqw;
+  background: var(--meme-hand-deep);
+}
+
+.meme-escape-palm {
+  left: 1.5cqw;
+  top: 5.5cqw;
+  width: 15cqw;
+  height: 14cqw;
+  border-radius: 3.4cqw;
+  background: var(--meme-hand);
+}
+
+.meme-escape-thumb {
+  left: -1.4cqw;
+  top: 10cqw;
+  width: 4cqw;
+  height: 10cqw;
+  border-radius: 999px;
+  background: var(--meme-hand);
+  transform: rotate(28deg);
+  transform-origin: 50% 0;
+}
+
+.meme-escape-finger {
+  top: 17cqw;
+  width: 3.3cqw;
+  border-radius: 999px;
+  background: var(--meme-hand);
+}
+/* claw at each fingertip */
+.meme-escape-finger::after {
+  content: "";
+  position: absolute;
+  left: 0.5cqw;
+  right: 0.5cqw;
+  bottom: -1.5cqw;
+  height: 2.6cqw;
+  background: var(--meme-nail);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.meme-escape-finger.finger-a { left: 1.7cqw; height: 9.5cqw; }
+.meme-escape-finger.finger-b { left: 5.5cqw; height: 11.5cqw; }
+.meme-escape-finger.finger-c { left: 9.3cqw; height: 11.5cqw; }
+.meme-escape-finger.finger-d { left: 13.1cqw; height: 9.5cqw; }
+
+/* ---------- motion (only while the page is driving the loop) ---------- */
+
+.meme-escape.is-playing .meme-escape-runner { animation: meme-escape-run var(--meme-beat) ease-in-out both; }
+.meme-escape.is-playing .meme-escape-hand { animation: meme-escape-push var(--meme-beat) ease-in-out both; }
+.meme-escape.is-playing .meme-escape-leg { animation: meme-escape-step 0.24s linear 4 alternate; }
+.meme-escape.is-playing .meme-escape-leg.leg-b { animation-direction: alternate-reverse; }
+.meme-escape.is-playing .meme-escape-sweat { animation: meme-escape-sweat var(--meme-beat) linear both; }
+
+.meme-escape.is-playing.is-pat .meme-escape-runner { animation-name: meme-escape-tremble; }
+.meme-escape.is-playing.is-pat .meme-escape-hand { animation-name: meme-escape-pat; }
+.meme-escape.is-playing.is-pat .meme-escape-leg { animation: none; }
+.meme-escape.is-playing.is-pat .meme-escape-sweat { animation: none; }
+
+/* bolt for the exit, get stopped, get pushed back to the middle */
+@keyframes meme-escape-run {
+  0% { transform: translate(0, 0); }
+  32%, 48% { transform: translate(calc(var(--meme-mx) * var(--meme-dist)), calc(var(--meme-my) * var(--meme-dist))); }
+  74%, 100% { transform: translate(0, 0); }
+}
+
+/* wait outside the exit, come through to meet the runner, push it home, leave */
+@keyframes meme-escape-push {
+  0%, 20% { transform: translateY(-85cqw); }
+  40%, 48% { transform: translateY(calc(-1 * (var(--meme-dist) + 5cqw))); }
+  74%, 84% { transform: translateY(-5cqw); }
+  100% { transform: translateY(-85cqw); }
+}
+
+@keyframes meme-escape-step {
+  from { transform: rotate(-32deg); }
+  to { transform: rotate(32deg); }
+}
+
+@keyframes meme-escape-sweat {
+  0%, 36% { opacity: 0; }
+  42%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* fifth beat: stays put and shakes */
+@keyframes meme-escape-tremble {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate(-0.5cqw, 0); }
+  20%, 40%, 60%, 80% { transform: translate(0.5cqw, 0); }
+}
+
+/* fifth beat: the hand comes down from above and pats twice */
+@keyframes meme-escape-pat {
+  0% { transform: translateY(-85cqw); }
+  24% { transform: translateY(-5cqw); }
+  36% { transform: translateY(-9cqw); }
+  48% { transform: translateY(-5cqw); }
+  60% { transform: translateY(-9cqw); }
+  72%, 100% { transform: translateY(-5cqw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meme-escape .meme-escape-runner,
+  .meme-escape .meme-escape-hand,
+  .meme-escape .meme-escape-leg,
+  .meme-escape .meme-escape-sweat {
+    animation: none !important;
+  }
+}

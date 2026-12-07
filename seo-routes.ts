@@ -62,7 +62,7 @@ export type RouteSeo = {
  * Fallback freshness date for routes without their own `dateModified`, and the
  * homepage's dateModified. Bump when a sitewide SEO-visible change lands.
  */
-export const SITE_CONTENT_LASTMOD = '2026-11-26';
+export const SITE_CONTENT_LASTMOD = '2026-12-07';
 
 /** Every share image is 1200×630 JPEG. `site` is the classic root-level `og-image.jpg`. */
 export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLanguage, string> }> = {
@@ -942,6 +942,22 @@ export const ROUTE_SEO: RouteSeo[] = [
     desc: {
       en: 'An interactive 4D risk tool on sample data: exposure map, simulated draws, per-number limits, backtests and settlement, computed in your browser.',
       zh: '用示例数据跑的 4D 风险试算台：号码风险地图、电脑试开奖、每个号码的上限、旧开奖回测和单期算账，全部在浏览器里算。',
+    },
+  },
+  {
+    path: '/meme',
+    datePublished: '2026-12-07',
+    dateModified: '2026-12-07',
+    priority: '0.3',
+    index: false,
+    sitemap: false,
+    title: {
+      en: 'Meme | No escape from Nicky’s grasp',
+      zh: 'Meme | 逃离不到 Nicky 的魔掌',
+    },
+    desc: {
+      en: 'A meme drawn in code: a small runner tries the door, the sky, the window and a tunnel, and a big hand pushes it back every time.',
+      zh: '用代码画的一张梗图：小人从门、天空、窗、地道逃跑，每次都被一只大手推回原地。',
     },
   },
   {

@@ -2,6 +2,7 @@ import type { CssArtComponent } from './components/css-art/index';
 import { IGamingHeroStageArt } from './components/css-art/igaming-hero-stage';
 import { DrRacingBeliefAsk, DrRacingBeliefQuiet, DrRacingBeliefRecord, DrRacingBeliefUseful, DrRacingBeliefVerified, DrRacingStoryBanner, ETReportBeliefAnswer, ETReportBeliefCompute, ETReportBeliefLatest, ETReportBeliefLocal, ETReportBeliefStop, ETReportStoryBanner, LifeOsBeliefBarnum, LifeOsBeliefIndependent, LifeOsBeliefLocal, LifeOsBeliefNatal, LifeOsBeliefPropose, LifeOsStoryBanner } from './components/css-art/system-story-art';
 import { IGamingAutopilotArt } from './components/css-art/igaming-autopilot-art';
+import { MemeEscapeArt } from './components/css-art/meme-escape';
 import { JijuBeliefBlankArt, JijuBeliefCheckArt, JijuBeliefDecideArt, JijuBeliefSaveArt, JijuBeliefSourceArt, JijuLoopArt, JijuNightDayArt, JijuStorefrontArt } from './components/css-art/jiju-story-art';
 import {
   ElementFireCssIcon,
@@ -89,7 +90,8 @@ export type CssArtCategory =
   | 'wiki-icon'
   | 'engraved-banner'
   | 'notes-storyboard'
-  | 'product-story';
+  | 'product-story'
+  | 'meme';
 export type CssArtBackground = 'framed' | 'transparent' | 'scene';
 export type CssArtRatio = '1:1' | 'banner' | 'transparent-totem';
 
@@ -1878,6 +1880,20 @@ export const cssArtRegistry: readonly CssArtRegistryItem[] = [
     Component: KaleidoEmblemArt,
     label: { en: 'Kaleidoscope emblem: an epitrochoid over a rotating hypotrochoid guilloché', zh: '万花筒纹章：旋转的内摆线扭索纹上叠一条外摆线' },
     copy: { en: 'Site-wide page skeleton: each route gets its own spirograph / Maurer-rose emblem with the formula on its rim behind the hero, a golden-ratio grid with grain behind every page, section-divider rosettes in the same symmetry, and the blended menu.', zh: '全站页面骨架：每个路由有自己的繁花曲线 / Maurer 玫瑰纹章（外圈刻公式）衬在标题后，全站底层黄金网格与颗粒，同一对称的章节分隔玫瑰，以及融入式菜单。' },
+  },
+  {
+    id: 'meme-escape',
+    title: 'Meme · No escape',
+    category: 'meme',
+    sourceRoute: '/meme',
+    ratio: 'banner',
+    background: 'scene',
+    supportsDarkMode: true,
+    supportsReducedMotion: true,
+    cssFile: 'styles/css-art/meme-escape.css',
+    Component: MemeEscapeArt,
+    label: { en: 'A small runner pushed back to the middle by a big clawed hand', zh: '小人被一只带爪的大手推回原地' },
+    copy: { en: 'The /meme scene: four exits (door, cloud, window, hole), a runner and a hand on a rotating rig. The page passes attempt / tick / playing; without them it rests on the final pose (hand on the runner’s head).', zh: '/meme 的场景：四个出口（门、云、窗、洞）、小人和装在旋转支架上的大手。页面传入 attempt / tick / playing；不传时停在终态（手按在小人头上）。' },
   },
 ];
 
