@@ -62,7 +62,7 @@ export type RouteSeo = {
  * Fallback freshness date for routes without their own `dateModified`, and the
  * homepage's dateModified. Bump when a sitewide SEO-visible change lands.
  */
-export const SITE_CONTENT_LASTMOD = '2026-12-07';
+export const SITE_CONTENT_LASTMOD = '2026-12-08';
 
 /** Every share image is 1200×630 JPEG. `site` is the classic root-level `og-image.jpg`. */
 export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLanguage, string> }> = {
@@ -520,6 +520,24 @@ export const ROUTE_SEO: RouteSeo[] = [
     desc: {
       en: 'Jiju, a Malaysian places guide built and run almost entirely by AI, and how the same rules could work at AI Malaysia.',
       zh: 'Jiju:一个几乎全由 AI 搭建和运营的马来西亚去处指南,以及同样的规矩怎么用在 AI Malaysia。',
+    },
+    og: 'site',
+  },
+  {
+    // Unlisted proposal (2026-12-08): monthly social video service, sent to clients by link only.
+    path: '/for/social-video',
+    datePublished: '2026-12-08',
+    dateModified: '2026-12-08',
+    priority: '0.1',
+    index: false,
+    sitemap: false,
+    title: {
+      en: 'Monthly social video plan',
+      zh: '每月社交媒体视频方案',
+    },
+    desc: {
+      en: 'Twelve one-minute videos and one long video a month, with rounds of edits, in three plans from RM 3,000.',
+      zh: '每月 12 支 1 分钟视频加 1 支长视频，每支可修改，三个配套 RM 3,000 起。',
     },
     og: 'site',
   },
