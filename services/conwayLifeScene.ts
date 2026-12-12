@@ -8,6 +8,8 @@
  * into an edge that the visitor can see.
  */
 
+import { clamp01, createSceneLoop, fitCanvas, smooth, type CanvasScene } from './canvasScene.ts';
+
 export const LIFE_COLS = 144;
 export const LIFE_ROWS = 82;
 
@@ -67,9 +69,6 @@ const TRAIL = 14; // generations a dead cell keeps glowing
 const VIEW_ROWS_NEAR = 37;
 const VIEW_ROWS_FAR = 56;
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const smooth = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
-
 type Rgb = readonly [number, number, number];
 const BACKGROUND = '#070b14';
 const NEWBORN: Rgb = [255, 214, 138];
@@ -87,9 +86,7 @@ const LIVE_STYLES = Array.from({ length: AGES }, (_, age) =>
 const TRAIL_STYLES = Array.from({ length: TRAIL }, (_, gone) =>
   css(mix(TRAIL_WARM, TRAIL_COLD, clamp01(gone / 5)), 0.55 * (1 - gone / TRAIL) ** 1.4));
 
-export type LifeScene = { setRunning: (on: boolean) => void; draw: (seconds: number) => void; destroy: () => void };
-
-export const createLifeScene = (canvas: HTMLCanvasElement): LifeScene | null => {
+export const createLifeScene = (canvas: HTMLCanvasElement): CanvasScene | null => {
   const ctx = canvas.getContext('2d', { alpha: false });
   const bloom = document.createElement('canvas');
   const bloomCtx = bloom.getContext('2d');
@@ -127,19 +124,11 @@ export const createLifeScene = (canvas: HTMLCanvasElement): LifeScene | null => 
     }
   };
 
-  const resize = () => {
-    const ratio = Math.min(2, window.devicePixelRatio || 1);
-    const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
-    const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
-    if (canvas.width === width && canvas.height === height) return;
-    canvas.width = width;
-    canvas.height = height;
-    bloom.width = Math.max(1, Math.round(width / 8));
-    bloom.height = Math.max(1, Math.round(height / 8));
-  };
-
   const draw = (seconds: number) => {
-    resize();
+    if (fitCanvas(canvas)) {
+      bloom.width = Math.max(1, Math.round(canvas.width / 8));
+      bloom.height = Math.max(1, Math.round(canvas.height / 8));
+    }
     const t = ((seconds % LIFE_SCENE_SECONDS) + LIFE_SCENE_SECONDS) % LIFE_SCENE_SECONDS;
     const lifeTime = t - DRAW_IN - HOLD;
     advanceTo(Math.min(GENERATIONS, Math.max(0, Math.floor(lifeTime / GENERATION))));
@@ -212,32 +201,5 @@ export const createLifeScene = (canvas: HTMLCanvasElement): LifeScene | null => 
     ctx.globalAlpha = 1;
   };
 
-  let frame = 0;
-  let clock = 0;
-  let last = 0;
-  const loop = (now: number) => {
-    frame = window.requestAnimationFrame(loop);
-    if (now - last < 30) return; // ~30 fps is plenty for ten generations a second
-    clock += Math.min(0.1, (now - last) / 1000);
-    last = now;
-    draw(clock);
-  };
-
-  return {
-    draw,
-    setRunning: (on) => {
-      if (on === Boolean(frame)) return;
-      if (on) {
-        last = performance.now();
-        frame = window.requestAnimationFrame(loop);
-      } else {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    },
-    destroy: () => {
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-    },
-  };
+  return createSceneLoop(draw);
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import { joinBasePath, resolveAssetPath, type Language } from './shared';
 import { createLifeScene } from '../services/conwayLifeScene';
+import { createMiyaScene } from '../services/miyaScene';
 import { PUKIMON_SHOWDOWN_URL } from '../components/PukimonShowdownFrame';
 
 type HomeCopy = { en: string; zh: string };
@@ -12,8 +13,8 @@ const homeCollageItems: Array<{
   video?: string;
   /** A code-drawn scene on another origin, run live in the card instead of a video. */
   live?: string;
-  /** Drawn on a canvas by this site's own code (HomeCollageLife) instead of a video. */
-  scene?: 'life';
+  /** Drawn on a canvas by this site's own code (HomeCollageScene) instead of a video. */
+  scene?: 'life' | 'miya';
   imageAlt?: HomeCopy;
   href?: string;
   linkLabel?: HomeCopy;
@@ -101,9 +102,9 @@ const homeCollageItems: Array<{
       zh: '读取 Apple Watch 健康数据的 iPhone App，用你看得懂的话讲清楚身体在发生什么。',
     },
     tone: 'miya',
-    image: 'home-banners/miya-banner-poster.jpg',
-    video: 'home-banners/miya-banner.mp4',
-    imageAlt: { en: 'An Apple Watch reads a heartbeat, health numbers stream past as light, and the MiYa app turns them into plain words on iPhone', zh: 'Apple Watch 读出心跳，健康数字化成光流掠过，MiYa 在 iPhone 上把它们写成看得懂的话' },
+    image: 'home-banners/miya-scene-banner-poster.jpg',
+    scene: 'miya',
+    imageAlt: { en: 'A heartbeat trace bends into a recovery ring reading 82, then becomes a plain sentence: better rested than your usual (sample numbers)', zh: '一条心电线弯成恢复分 82 的圆环，再变成一句大白话：比平时恢复得好（示例数字）' },
     href: 'https://miya.eden-tan.com/',
     linkLabel: { en: 'Open MiYa: your health, in words you understand', zh: '打开 MiYa：用看得懂的话讲你的健康' },
   },
@@ -302,13 +303,13 @@ const isCollageMotionOn = (element: HTMLElement, motionQuery: MediaQueryList) =>
     && rect.bottom > 0 && rect.top < window.innerHeight;
 };
 
-/** The Conway card: the trigrams evolve under the real rules (services/conwayLifeScene.ts). */
-const HomeCollageLife: React.FC = () => {
+/** A card this site draws itself; the scenes live in services/conwayLifeScene.ts and services/miyaScene.ts. */
+const HomeCollageScene: React.FC<{ kind: 'life' | 'miya'; language: Language }> = ({ kind, language }) => {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
-    const scene = canvas && createLifeScene(canvas);
+    const scene = canvas && (kind === 'life' ? createLifeScene(canvas) : createMiyaScene(canvas, language));
     if (!canvas || !scene) return;
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => scene.setRunning(isCollageMotionOn(canvas, motionQuery));
@@ -320,7 +321,7 @@ const HomeCollageLife: React.FC = () => {
       document.removeEventListener('visibilitychange', sync);
       scene.destroy();
     };
-  }, []);
+  }, [kind, language]);
 
   return <canvas className="eden-collage-scene" ref={canvasRef} aria-hidden="true" />;
 };
@@ -413,10 +414,10 @@ const HomeShelfItem: React.FC<{
       decoding="async"
     />
   ) : null;
-  const media = item.scene === 'life' ? (
+  const media = item.scene ? (
     <>
       {image}
-      <HomeCollageLife />
+      <HomeCollageScene kind={item.scene} language={language} />
     </>
   ) : item.live ? (
     <>
