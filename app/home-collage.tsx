@@ -1,5 +1,6 @@
 import React from 'react';
 import { joinBasePath, resolveAssetPath, type Language } from './shared';
+import { createLifeScene } from '../services/conwayLifeScene';
 import { PUKIMON_SHOWDOWN_URL } from '../components/PukimonShowdownFrame';
 
 type HomeCopy = { en: string; zh: string };
@@ -11,6 +12,8 @@ const homeCollageItems: Array<{
   video?: string;
   /** A code-drawn scene on another origin, run live in the card instead of a video. */
   live?: string;
+  /** Drawn on a canvas by this site's own code (HomeCollageLife) instead of a video. */
+  scene?: 'life';
   imageAlt?: HomeCopy;
   href?: string;
   linkLabel?: HomeCopy;
@@ -153,11 +156,11 @@ const homeCollageItems: Array<{
       zh: '先玩一盘生命游戏，再沿着二元细胞走进八种邻域、六十四卦、256 条规则和莱布尼茨的《易经》桥梁。',
     },
     tone: 'conway',
-    image: 'home-banners/conway-bagua-pyramid-banner-poster.jpg',
-    video: 'home-banners/conway-bagua-pyramid-banner.mp4',
+    image: 'home-banners/conway-life-banner-poster.jpg',
+    scene: 'life',
     imageAlt: {
-      en: 'An ancient pyramid beneath a luminous Bagua formation as blue and gold lightning converges overhead',
-      zh: '古老金字塔上空浮现发光八卦阵，蓝金色闪电在云层中交汇',
+      en: "Glowing cells on a dark board: the eight trigrams, after Conway's rules have turned them into gliders, blocks and fading trails",
+      zh: '深色棋盘上发光的细胞：八卦按康威的规则演化，变成滑翔机、方块和渐暗的尾迹',
     },
     href: 'conways-game-of-life',
     linkLabel: { en: "Open Conway's Game of Life", zh: "打开 Conway's Game of Life" },
@@ -291,6 +294,37 @@ const HomeCollageVideo: React.FC<{ src: string; poster?: string }> = ({ src, pos
   );
 };
 
+/** Whether a moving card should move now: on screen, tab visible, showcase not paused, motion allowed. */
+const isCollageMotionOn = (element: HTMLElement, motionQuery: MediaQueryList) => {
+  if (motionQuery.matches || document.hidden || element.closest('.is-paused')) return false;
+  const rect = element.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < window.innerWidth
+    && rect.bottom > 0 && rect.top < window.innerHeight;
+};
+
+/** The Conway card: the trigrams evolve under the real rules (services/conwayLifeScene.ts). */
+const HomeCollageLife: React.FC = () => {
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    const scene = canvas && createLifeScene(canvas);
+    if (!canvas || !scene) return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => scene.setRunning(isCollageMotionOn(canvas, motionQuery));
+    sync();
+    const unregister = registerCollageVideoSampler(sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      unregister();
+      document.removeEventListener('visibilitychange', sync);
+      scene.destroy();
+    };
+  }, []);
+
+  return <canvas className="eden-collage-scene" ref={canvasRef} aria-hidden="true" />;
+};
+
 /**
  * The live counterpart of HomeCollageVideo: the card runs the scene's own code in an iframe
  * (the same site /pukimon embeds) instead of playing a recording of it. Nothing is requested
@@ -317,10 +351,7 @@ const HomeCollageLive: React.FC<{ src: string }> = ({ src }) => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const sync = () => {
-      const rect = box.getBoundingClientRect();
-      const run = !motionQuery.matches && !document.hidden && !box.closest('.is-paused')
-        && rect.width > 0 && rect.right > 0 && rect.left < window.innerWidth
-        && rect.bottom > 0 && rect.top < window.innerHeight;
+      const run = isCollageMotionOn(box, motionQuery);
       if (run && !requested) {
         requested = true;
         // an unreachable site would paint the browser's error page over the poster
@@ -382,7 +413,12 @@ const HomeShelfItem: React.FC<{
       decoding="async"
     />
   ) : null;
-  const media = item.live ? (
+  const media = item.scene === 'life' ? (
+    <>
+      {image}
+      <HomeCollageLife />
+    </>
+  ) : item.live ? (
     <>
       {image}
       <HomeCollageLive src={item.live} />
