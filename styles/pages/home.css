@@ -65,7 +65,7 @@
 .eden-shelf-kind { margin-top: 2px; color: color-mix(in srgb, var(--eden-ink) 52%, transparent); font-size: 14px; line-height: 1.3; }
 .eden-collage-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .55s cubic-bezier(.16,1,.3,1); }
 .eden-collage-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .55s cubic-bezier(.16,1,.3,1); }
-/* A scene this site draws itself on a canvas (HomeCollageLife). */
+/* A scene this site draws itself on a canvas (HomeCollageScene). */
 .eden-collage-scene { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .55s cubic-bezier(.16,1,.3,1); }
 
 /* A live scene from another origin (HomeCollageLive). Laid out at twice the card size and scaled
