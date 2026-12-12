@@ -1,5 +1,6 @@
 import React from 'react';
 import { joinBasePath, resolveAssetPath, type Language } from './shared';
+import { PUKIMON_SHOWDOWN_URL } from '../components/PukimonShowdownFrame';
 
 type HomeCopy = { en: string; zh: string };
 
@@ -8,6 +9,8 @@ const homeCollageItems: Array<{
   tone: string;
   image?: string;
   video?: string;
+  /** A code-drawn scene on another origin, run live in the card instead of a video. */
+  live?: string;
   imageAlt?: HomeCopy;
   href?: string;
   linkLabel?: HomeCopy;
@@ -39,7 +42,8 @@ const homeCollageItems: Array<{
     },
     tone: 'pukimon',
     image: 'home-banners/pukimon-banner-poster.jpg',
-    video: 'home-banners/pukimon-banner.mp4',
+    // q=0.4: the frame is laid out at twice the card size and scaled down, so this is ~0.8 on screen
+    live: `${PUKIMON_SHOWDOWN_URL}${PUKIMON_SHOWDOWN_URL.includes('?') ? '&' : '?'}q=0.4`,
     imageAlt: { en: 'The Pukimon battle replay: pixel creatures trade moves on a sandy arena, one summoning a ring of shadow clones', zh: 'Pukimon 对战演出：像素小怪在沙地擂台上互放招式，一只召出一圈影子分身' },
     href: 'pukimon',
     linkLabel: { en: 'Open the Pukimon page', zh: '打开 Pukimon 页面' },
@@ -287,6 +291,68 @@ const HomeCollageVideo: React.FC<{ src: string; poster?: string }> = ({ src, pos
   );
 };
 
+/**
+ * The live counterpart of HomeCollageVideo: the card runs the scene's own code in an iframe
+ * (the same site /pukimon embeds) instead of playing a recording of it. Nothing is requested
+ * until the card is on screen; off screen, in a hidden tab or with the showcase paused, the
+ * scene is told to stop. The poster stays underneath until the scene is drawing, and for good
+ * when the site cannot be reached or the visitor prefers reduced motion.
+ */
+const HomeCollageLive: React.FC<{ src: string }> = ({ src }) => {
+  const boxRef = React.useRef<HTMLDivElement>(null);
+  const frameRef = React.useRef<HTMLIFrameElement>(null);
+  const runningRef = React.useRef(false);
+  const [mounted, setMounted] = React.useState(false);
+  const [loaded, setLoaded] = React.useState(false);
+
+  const post = React.useCallback(() => {
+    frameRef.current?.contentWindow?.postMessage({ run: runningRef.current }, new URL(src).origin);
+  }, [src]);
+
+  React.useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    let alive = true;
+    let requested = false;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const sync = () => {
+      const rect = box.getBoundingClientRect();
+      const run = !motionQuery.matches && !document.hidden && !box.closest('.is-paused')
+        && rect.width > 0 && rect.right > 0 && rect.left < window.innerWidth
+        && rect.bottom > 0 && rect.top < window.innerHeight;
+      if (run && !requested) {
+        requested = true;
+        // an unreachable site would paint the browser's error page over the poster
+        fetch(src, { method: 'HEAD' })
+          .then((response) => { if (alive && response.ok) setMounted(true); })
+          .catch(() => undefined);
+      }
+      if (run === runningRef.current) return;
+      runningRef.current = run;
+      post();
+    };
+
+    sync();
+    const unregister = registerCollageVideoSampler(sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      alive = false;
+      runningRef.current = false;
+      unregister();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [src, post]);
+
+  return (
+    <div className={`eden-collage-live${loaded ? ' is-loaded' : ''}`} ref={boxRef} aria-hidden="true" inert>
+      {mounted ? (
+        <iframe ref={frameRef} src={src} title="" tabIndex={-1} onLoad={() => { setLoaded(true); post(); }} />
+      ) : null}
+    </div>
+  );
+};
+
 type HomeCollageItem = (typeof homeCollageItems)[number];
 
 const shelfDetailId = (title: string) => `eden-shelf-detail-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -316,7 +382,12 @@ const HomeShelfItem: React.FC<{
       decoding="async"
     />
   ) : null;
-  const media = item.video ? (
+  const media = item.live ? (
+    <>
+      {image}
+      <HomeCollageLive src={item.live} />
+    </>
+  ) : item.video ? (
     <>
       {image}
       <HomeCollageVideo
