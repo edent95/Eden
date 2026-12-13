@@ -1,0 +1,192 @@
+/* /goals — scoreboard for "one person, AI on every seat". The reading column, type scale and
+   topbar come from about.css (the page root carries .about-page too); this file only adds the
+   seat board and the short lists. Status is carried by a solid mark + a word, never by a
+   gradient or glow: running = filled, half = half-filled, not started = hollow. */
+
+.goals-page {
+  --goals-run: var(--theme-accent-teal);
+  --goals-half: var(--theme-accent-amber);
+  --goals-line: color-mix(in srgb, var(--theme-text-primary) 12%, transparent);
+}
+
+.goals-board { margin: 1.75rem 0 0; }
+
+.goals-tally-bar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.goals-tally-cell {
+  height: 10px;
+  border-radius: 3px;
+  border: 1.5px solid var(--theme-text-soft);
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  opacity: 0.25;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.goals-tally-cell.is-on { transform: none; opacity: 1; }
+.goals-tally-cell.is-running { border-color: var(--goals-run); background: var(--goals-run); }
+.goals-tally-cell.is-half {
+  border-color: var(--goals-half);
+  background: linear-gradient(90deg, var(--goals-half) 50%, transparent 50%);
+}
+
+.goals-tally-text {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--theme-text-secondary);
+}
+
+.goals-seats {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goals-seat {
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--goals-line);
+  opacity: 0.3;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.goals-seat.is-on { opacity: 1; transform: none; }
+
+.goals-seat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.goals-seat-head h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 720;
+  color: var(--theme-text-primary);
+}
+
+.goals-seat-mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--theme-text-soft);
+}
+
+.is-running > .goals-seat-mark,
+.is-running .goals-seat-head .goals-seat-mark { border-color: var(--goals-run); background: var(--goals-run); }
+.is-half .goals-seat-head .goals-seat-mark {
+  border-color: var(--goals-half);
+  background: linear-gradient(90deg, var(--goals-half) 50%, transparent 50%);
+}
+
+.goals-seat-status {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-soft);
+}
+
+.is-running .goals-seat-status { color: var(--goals-run); }
+.is-half .goals-seat-status { color: var(--goals-half); }
+
+.goals-seat-line {
+  margin: 0.6rem 0 0;
+  padding-left: calc(14px + 0.65rem);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--theme-text-secondary);
+}
+
+.goals-seat-line b {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--theme-text-soft);
+}
+
+.goals-seat-proof {
+  display: inline-block;
+  margin: 0.7rem 0 0 calc(14px + 0.65rem);
+  font-size: 0.9rem;
+}
+
+.goals-caption {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--goals-line);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--theme-text-soft);
+}
+
+.goals-extra {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goals-extra-item {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--goals-line);
+}
+
+.goals-extra-item .goals-seat-mark { margin-top: 0.3rem; }
+
+.goals-extra-item strong {
+  display: block;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+}
+
+.goals-extra-item span:not(.goals-seat-mark) {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--theme-text-secondary);
+}
+
+.goals-rules {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goals-rules li {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--goals-line);
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--theme-text-primary);
+}
+
+.goals-rules li span {
+  flex: none;
+  width: 1.2rem;
+  font-family: var(--font-display);
+  font-weight: 720;
+  color: var(--theme-text-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goals-tally-cell,
+  .goals-seat { transition: none; }
+}
+
+/* Chinese title: break at the comma, not in the middle of 「一间公司」. */
+.goals-page .about-title { word-break: keep-all; }

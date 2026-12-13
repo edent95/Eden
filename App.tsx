@@ -42,6 +42,7 @@ import { archivedWorks } from './app/archive';
 import { JijuRevampFullPage } from './pages/JijuRevampPage';
 import { LifeFullPage } from './pages/LifePage';
 import { AboutPage } from './pages/AboutPage';
+import { GoalsPage } from './pages/GoalsPage';
 import { MemePage } from './pages/MemePage';
 import { RiskTerminalPage } from './pages/RiskTerminalPage';
 import { ProjectHomePage } from './pages/ProjectHomePage';
@@ -326,6 +327,7 @@ const App: React.FC = () => {
   const isLifeFullPage = pathWithoutBase === '/life';
   const isBrandGuideFullPage = pathWithoutBase === '/brand-guide';
   const isAboutPage = pathWithoutBase === '/about';
+  const isGoalsPage = pathWithoutBase === '/goals';
   const isMemePage = pathWithoutBase === '/meme';
   const isRiskTerminalPage = pathWithoutBase === '/4d-risk-terminal';
   const isTopicsFullPage = pathWithoutBase === '/topics';
@@ -600,6 +602,20 @@ const App: React.FC = () => {
   if (isPukimonFullPage) {
     return (
       <PukimonFullPage
+        homeHref={homeHref}
+        baseUrl={baseUrl}
+        language={language}
+        setLanguage={setLanguage}
+        themePreference={themePreference}
+        theme={theme}
+        setThemePreference={setThemePreference}
+      />
+    );
+  }
+
+  if (isGoalsPage) {
+    return (
+      <GoalsPage
         homeHref={homeHref}
         baseUrl={baseUrl}
         language={language}
