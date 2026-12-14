@@ -69,6 +69,7 @@ npm run preview
 - `/4d-risk-terminal` — 4D 风险试算台:`pages/RiskTerminalPage.tsx` 是外壳(hero + 懒加载),工具本体 `components/fourd/RiskTerminal.tsx`(按 /brand-guide#brand-philosophy 排成 01 结论 / 02 风险 / 03 号码地图 / 04 试算 / 05 算账与设置五章),计算引擎 `services/fourdRisk.ts`(纯函数，单测 `tests/unit/fourd-risk.test.ts`),画布图表 `components/fourd/charts.ts`;全是示例数据、只在浏览器里算;noindex,不进 sitemap,主站不链出(4D 庄家视角，涉法律敏感，公开入口先问用户)
 - `/meme` — 梗图页「逃离不到 Nicky 的魔掌」,用《西游记》第七回的桥段讲:`pages/MemePage.tsx` 管节拍(每 3 秒一拍、七拍一轮,只在画面可见时走)与文字,场景是 CSS art `components/css-art/meme-escape.tsx` + `styles/css-art/meme-escape.css`(小猴子踩筋斗云飞很久 → 到天边见柱子 → 在柱子底下尿尿 → 镜头拉远,柱子是大手的手指 → 手指合拢);noindex,不进 sitemap,主站不链出
 - `/about` — 关于 Eden：Dan Koe 式的个人观点页（不是简历），核心主张 → 来路 → 五条规则 → 作品为证 → 写作主题 → 联系方式；文案在 `components/about-content.ts`，React 页与静态预渲染共用
+- `/goals` — 目标页(2026-12-14,草稿):「一个人,一间公司」的记分板。七个位子(IT、运营、SEO、设计师、社交媒体、营销、会计)各写 AI 在做什么、还差什么,滚到才逐行亮起;再列清单外已经在跑的五个、还缺的四个、怎样才算交出去、不交的位子、下一步;文案在 `components/goals-content.ts`,版式复用 `/about` 的 `about-*`,记分板样式在 `styles/pages/goals.css`;状态是带日期的自评,不放客户资料与私人数字;`index: false`、`sitemap: false`,不从别的页面链过来
 - `/project` — Eden 已构建产品的 app shelf
 - `/project/miya` — MiYa（iOS 本机健康报告）隐私政策兼技术支持页，中英双语（`/zh/project/miya/` 为中文版）；App Store Connect 的 Privacy Policy URL 与 Support URL 都指向这里，正文同时预渲染成静态 HTML，不开 JS 也能完整阅读
 - `/project/miya/brand` — MiYa 品牌指南（怎么说话、名字、色彩、字体、间距、标志、图标、动效、制作工具），版式沿用 `/brand-guide` 的 `brand-guide-*` 样式，中英双语；文案在 `components/miya-brand-content.ts`，图片在 `public/project/miya/brand/`

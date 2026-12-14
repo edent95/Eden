@@ -62,7 +62,7 @@ export type RouteSeo = {
  * Fallback freshness date for routes without their own `dateModified`, and the
  * homepage's dateModified. Bump when a sitewide SEO-visible change lands.
  */
-export const SITE_CONTENT_LASTMOD = '2026-12-08';
+export const SITE_CONTENT_LASTMOD = '2026-12-14';
 
 /** Every share image is 1200×630 JPEG. `site` is the classic root-level `og-image.jpg`. */
 export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLanguage, string> }> = {
@@ -976,6 +976,23 @@ export const ROUTE_SEO: RouteSeo[] = [
     desc: {
       en: 'A meme drawn in code: a small monkey flies 108,000 li, pees at the foot of a pillar, and finds it never left the palm of the hand.',
       zh: '用代码画的一张梗图：小猴子飞了十万八千里，在柱子底下尿尿，才发现还在手掌心上。',
+    },
+  },
+  {
+    // The owner's goal as a scoreboard (2026-12-14). Draft: unlisted, not linked from any page.
+    path: '/goals',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    priority: '0.1',
+    index: false,
+    sitemap: false,
+    title: {
+      en: 'Goal: one person, a whole company | Eden Tan',
+      zh: '目标：一个人，一间公司 | Eden Tan',
+    },
+    desc: {
+      en: 'A scoreboard of which company seats AI already holds, which are half done, and which are still empty.',
+      zh: '一张记分板：公司里哪些位子 AI 已经在坐，哪些做了一半，哪些还空着。',
     },
   },
   {
