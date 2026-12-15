@@ -724,6 +724,7 @@ const App: React.FC = () => {
       <ConwayGameOfLifeFullPage
         homeHref={homeHref}
         labHref={cellularAutomataLabHref}
+        patternsEssayHref={joinBasePath(baseUrl, 'notes/conway-game-of-life-patterns-explained')}
         language={language}
         setLanguage={setLanguage}
         themePreference={themePreference}
@@ -738,6 +739,10 @@ const App: React.FC = () => {
       <CellularAutomataLabFullPage
         homeHref={homeHref}
         conwayHref={conwayHref}
+        essayHrefs={{
+          rule30: joinBasePath(baseUrl, 'notes/elementary-cellular-automata-rule-30-complexity'),
+          rules256: joinBasePath(baseUrl, 'notes/elementary-cellular-automata-256-rules'),
+        }}
         language={language}
         setLanguage={setLanguage}
         themePreference={themePreference}

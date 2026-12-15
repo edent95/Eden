@@ -113,12 +113,12 @@ npm run preview
 - `/life` — Life 视频页（隐藏直达页；不在首页入口，不进 sitemap，客户端 SEO 设为 noindex）
 - `/brand-guide` — 持续与月度 change log 对齐的 Brand Guide：核心主张、视觉、语气、版式、资产类型、动效与实现规则
 - `/topics` — Topic Market：一张卡一个问题和 icon，回答控件按问题类型变化（当前浏览器本地保存；noindex，不进 sitemap）
-- `/conways-game-of-life` — 真正的二维 Conway B3/S23 互动生命棋盘，并从 0/1 细胞延伸到八种邻域、六十四卦、256 条 Elementary Rules 与莱布尼茨的历史桥梁
+- `/conways-game-of-life` — 真正的二维 Conway B3/S23 互动生命棋盘（八卦开局，可换开局、可自己画），并从 0/1 细胞延伸到八种邻域、六十四卦、256 条 Elementary Rules 与莱布尼茨的历史桥梁
 - `/conways-game-of-life` 可通过页面内 `Install app / 安装 App` 安装为 standalone PWA；不支持安装提示的 Safari 会显示加入主画面 / Dock 指引
 - `/penneys-game` — Penney's Game 硬币骗局：5 关筹码对赌战役、限时盲选排位赛与全球排行榜、自由对战实验室
 - `/penneys-game` 的胜率用 Conway leading-numbers 公式精确计算（`services/penneyGame.ts`）；排行榜走 Firebase RTDB REST，无新增 npm 依赖，规则与部署见 `docs/penney-leaderboard.md`
 - （2026-10-14 起首页这一块换成 Pukimon 公开版 `#pukimon`，Coin Slot 不再挂在首页；`components/HomePenneyGame.tsx` 与 `penneyMiniApi` 保留未删）原首页 `/#penney` 是不公开攻略的 Mini Coin Slot：服务端按 IP 每天发放 100 credits，记录 lifetime plays / wins / win rate，满 10 局后进入访客排行榜并出现通往 iGaming 入门包的入口(入门包 2026-11-25 搬到 https://asiaigaming.com/ ，重新挂回 Coin Slot 时入口要指向那里)；API、隐私边界与部署方式见 `docs/penney-mini-arena.md`
-- `/cellular-automata-lab` — 独立的 256 elementary cellular automata rules explorer
+- `/cellular-automata-lab` — 256 条一维规则的实验室：选一条，看它一行一行长满画面；四条精选规则各有一句白话说明
 - `/archive/:slug` — 归档项目详情
 - PWA manifest 按路由映射（`vite.config.ts` 的 `web-app-manifest-with-base`）：`/film-gallery` → `film-gallery.webmanifest`，`/conways-game-of-life` → `conway.webmanifest`，其余所有路由（含首页）→ `site.webmanifest`（Eden Tan，`start_url: ./`）
 
