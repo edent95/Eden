@@ -1,5 +1,5 @@
 import React from 'react';
-import { FilmGalleryCssIcon, PenneyCoinCssIcon, ProjectsCrmCssIcon, ProjectsDrRacingCssIcon, ProjectsEtReportCssIcon, ProjectsJijuCssIcon, ProjectsLifeOsCssIcon, ProjectsMiyaCssIcon, ProjectsPokerCssIcon, ProjectsScriptureCssIcon } from '../components/css-art/index';
+import { FilmGalleryCssIcon, PenneyCoinCssIcon, ProjectsCrmCssIcon, ProjectsDrRacingCssIcon, ProjectsEtReportCssIcon, ProjectsJijuCssIcon, ProjectsLifeOsCssIcon, ProjectsMiyaCssIcon, ProjectsPokerCssIcon, ProjectsScriptureCssIcon, ProjectsDoor80CssIcon } from '../components/css-art/index';
 import { HeaderControls, type Language, type Theme, type ThemePreference } from '../app/shared';
 import { ArrowLeft } from 'lucide-react';
 
@@ -183,6 +183,17 @@ export const ProjectHomePage: React.FC<{
         zh: '佛经与梵文经典的白话直译，逐章对照，每部书配一张版画插图。',
       },
       Icon: ProjectsScriptureCssIcon,
+    },
+    {
+      id: 'door-80',
+      name: isZh ? '第八十扇门' : 'The Eightieth Door',
+      href: isZh ? 'https://scripture.eden-tan.com/door-80/1/' : 'https://scripture.eden-tan.com/en/door-80/1/',
+      caption: { en: 'A novel, preview', zh: '长篇小说试读' },
+      summary: {
+        en: 'An original fantasy novel: a bookshop with no sign at the end of an old Penang street, eighty doors that each open into a scripture, and a thirteen-year-old girl who keeps asking.',
+        zh: '一部原创奇幻小说：槟城老街尾一间没有招牌的书店，八十扇门各通一部经书，十三岁的林未一扇一扇走进去问。',
+      },
+      Icon: ProjectsDoor80CssIcon,
     },
   ];
 
