@@ -62,7 +62,7 @@ export type RouteSeo = {
  * Fallback freshness date for routes without their own `dateModified`, and the
  * homepage's dateModified. Bump when a sitewide SEO-visible change lands.
  */
-export const SITE_CONTENT_LASTMOD = '2026-12-14';
+export const SITE_CONTENT_LASTMOD = '2026-12-16';
 
 /** Every share image is 1200×630 JPEG. `site` is the classic root-level `og-image.jpg`. */
 export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLanguage, string> }> = {
@@ -1055,7 +1055,7 @@ export const ROUTE_SEO: RouteSeo[] = [
   {
     path: '/conways-game-of-life',
     datePublished: '2026-06-05',
-    dateModified: '2026-08-19',
+    dateModified: '2026-12-16',
     og: 'conway',
     priority: '0.8',
     title: {
@@ -1070,7 +1070,7 @@ export const ROUTE_SEO: RouteSeo[] = [
   {
     path: '/cellular-automata-lab',
     datePublished: '2026-07-21',
-    dateModified: '2026-09-14',
+    dateModified: '2026-12-16',
     og: 'conway',
     priority: '0.7',
     title: {

@@ -84,6 +84,9 @@
 
 @media (max-width: 520px) {
   .eden-chat { --eden-chat-orb: 54px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+  /* a board or stage the visitor is playing with is on screen (app/play-stage.ts): step aside */
+  .eden-chat:not(.is-open) { transition: opacity 200ms ease, visibility 0s; }
+  html[data-playing] .eden-chat:not(.is-open) { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s 200ms; }
   .eden-chat-panel { height: min(70dvh, 520px); border-radius: 20px; }
   .eden-chat-compose input { font-size: 16px; } /* iOS zooms inputs under 16px */
 }

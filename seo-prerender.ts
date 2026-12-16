@@ -156,6 +156,12 @@ export function getStaticRouteContent(route: RouteSeo, language: SeoLanguage): S
         : 'What connects the systems is not interpretation, but combination: two states are enough to grow complexity.',
       sections: language === 'zh' ? [
         {
+          title: '可以玩的棋盘',
+          paragraphs: [
+            '棋盘一打开，八卦就按先天八卦的位置摆好，然后只按四条规则自己演化。也可以换成 R-pentomino（只有 5 格，却要 1103 代才安定）、Glider、Pulsar 或随机开局，或者清空后自己画。',
+          ],
+        },
+        {
           title: '底层编码的互通',
           paragraphs: [
             'Conway 的细胞只有死亡 0 与生存 1；卦象的每一爻只有阴与阳。它们不是同一套思想，但每个位置都从两个可能开始，承载一个 bit 的信息。',
@@ -176,6 +182,12 @@ export function getStaticRouteContent(route: RouteSeo, language: SeoLanguage): S
           ],
         },
       ] : [
+        {
+          title: 'A board to play with',
+          paragraphs: [
+            'The board opens with the eight trigrams in their Earlier Heaven places, then evolves by the four rules alone. Other openings are the R-pentomino (five cells that take 1,103 generations to settle), the glider, the pulsar and a random scatter, or clear the board and draw your own.',
+          ],
+        },
         {
           title: 'The common code underneath',
           paragraphs: [

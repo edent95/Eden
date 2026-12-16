@@ -961,16 +961,16 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
   '/cellular-automata-lab': {
     eyebrow: L('One-dimensional rule explorer', '一维规则浏览器'),
     thesis: L(
-      'Each 8-bit rule grows into a different black-and-white order.',
-      '每个 8-bit 规则，都会长成不同的黑白秩序。',
+      'Each row of cells decides the next. There are only 256 such rules; watch what each one grows into.',
+      '每一行由上一行决定。规则只有 256 条，看它们各自长成什么。',
     ),
     sections: [
       {
         title: L('All 256 elementary rules', '全部 256 条一维规则'),
         paragraphs: [
           L(
-            'An elementary cellular automaton reads three binary cells (left, self, right), so there are 8 neighborhoods and 2 to the power of 8, or 256, possible rules. The lab renders any of them on a 128 by 72 canvas, with a 16 by 16 rule index of 24 by 14 thumbnails and a jump-to-rule input from 0 to 255. Featured rules are 30, 90, 110, and 184.',
-            '一维元胞自动机读取三个二元细胞（左、自身、右），所以有 8 种邻域和 2 的 8 次方即 256 条规则。实验室能在 128 × 72 的画布上渲染任意一条，并提供 16 × 16 的规则索引（24 × 14 缩略图）和 0 到 255 的跳转输入。精选规则是 30、90、110 与 184。',
+            'An elementary cellular automaton reads three binary cells (left, self, right), so there are 8 neighborhoods and 2 to the power of 8, or 256, possible rules. The lab grows any of them row by row until the picture is full, above a wall of all 256 rules as small pictures and a jump-to-rule input from 0 to 255. Four rules come first: 30 (tidy on the left, noise on the right), 90 (triangles inside triangles), 110 (proved able to run any computation), and 184 (a model of traffic jams).',
+            '一维元胞自动机读取三个二元细胞（左、自身、右），所以有 8 种邻域和 2 的 8 次方即 256 条规则。实验室会把任意一条规则一行一行长出来，直到长满画面；下面是 256 条规则的小图墙，也可以直接输入 0 到 255 跳过去。先看四条：30（左边整齐、右边像杂讯）、90（三角形里面还有三角形）、110（被证明能做任何计算）、184（塞车的模型）。',
           ),
         ],
       },
@@ -978,8 +978,8 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
         title: L('Binary readouts and the I Ching', '二进制读数与易经'),
         paragraphs: [
           L(
-            'Every rule shows its 8-bit table and a binary readout. A mapping layer pairs the 8 neighborhoods with the eight trigrams and the 64 combinations with the hexagrams, the same combinatorial bridge explained on the Conway’s Game of Life page: shared binary structure, not a claim that the I Ching predicted computers.',
-            '每条规则都显示它的 8-bit 规则表和二进制读数。映射层把 8 种邻域对应到八卦，把 64 种组合对应到六十四卦，这是 Conway 生命游戏页面解释过的同一座组合数学桥梁：共享二元结构，而不是声称《易经》预言了计算机。',
+            'Every rule shows its full table: three cells above decide the one below, eight times, and the eight answers read as a binary number give the rule its name. A mapping layer pairs the 8 neighborhoods with the eight trigrams and the 64 combinations with the hexagrams, the same combinatorial bridge explained on the Conway’s Game of Life page: shared binary structure, not a claim that the I Ching predicted computers.',
+            '每条规则都显示完整的表：看上面三格，决定下面那一格，一共八种情况；八个答案连起来当二进制读，就是规则的编号。映射层把 8 种邻域对应到八卦，把 64 种组合对应到六十四卦，这是 Conway 生命游戏页面解释过的同一座组合数学桥梁：共享二元结构，而不是声称《易经》预言了计算机。',
           ),
         ],
       },
@@ -987,8 +987,8 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
         title: L('Playback', '播放控制'),
         paragraphs: [
           L(
-            'Run, pause, step, and reset at 0.5x, 1x, or 2x speed. The current rule is kept in the URL so a specific pattern can be shared, and playback pauses automatically when the tab is hidden or the visitor prefers reduced motion.',
-            '运行、暂停、单步、重置，速度 0.5×、1× 或 2×。当前规则保存在 URL 里，可以分享某个特定图案；切换标签页或系统设置为减少动效时会自动暂停。',
+            'Pause, add one row at a time, or grow again at 0.5x, 1x, or 2x speed, starting from one cell or from a random row. The current rule is kept in the URL so a specific pattern can be shared. Visitors who prefer reduced motion see the finished picture straight away.',
+            '可以暂停、一行一行加、再长一次，速度 0.5×、1× 或 2×；第一行可以只有一格，也可以随机。当前规则保存在 URL 里，可以分享某个特定图案；系统设置为减少动效时，直接显示长好的图。',
           ),
         ],
       },

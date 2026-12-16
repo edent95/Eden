@@ -65,12 +65,12 @@ const GENERATIONS = 240;
 const FADE_OUT = 1.4;
 export const LIFE_SCENE_SECONDS = DRAW_IN + HOLD + GENERATIONS * GENERATION + FADE_OUT;
 
-const TRAIL = 14; // generations a dead cell keeps glowing
+export const TRAIL = 14; // generations a dead cell keeps glowing
 const VIEW_ROWS_NEAR = 37;
 const VIEW_ROWS_FAR = 56;
 
 type Rgb = readonly [number, number, number];
-const BACKGROUND = '#070b14';
+export const BACKGROUND = '#070b14';
 const NEWBORN: Rgb = [255, 214, 138];
 const GOLD: Rgb = [226, 158, 62];
 const SETTLED: Rgb = [54, 164, 190];
@@ -80,11 +80,23 @@ const mix = (a: Rgb, b: Rgb, t: number): Rgb => [a[0] + (b[0] - a[0]) * t, a[1] 
 const css = (c: Rgb, alpha: number) => `rgb(${c[0] | 0} ${c[1] | 0} ${c[2] | 0} / ${alpha.toFixed(2)})`;
 
 // Cells are drawn in batches of one colour, so a frame sets fillStyle ~30 times, not ~1500.
-const AGES = 16;
-const LIVE_STYLES = Array.from({ length: AGES }, (_, age) =>
+export const AGES = 16;
+export const LIVE_STYLES = Array.from({ length: AGES }, (_, age) =>
   css(age < 3 ? mix(NEWBORN, GOLD, age / 3) : mix(GOLD, SETTLED, clamp01((age - 3) / 12)), 1));
-const TRAIL_STYLES = Array.from({ length: TRAIL }, (_, gone) =>
+export const TRAIL_STYLES = Array.from({ length: TRAIL }, (_, gone) =>
   css(mix(TRAIL_WARM, TRAIL_COLD, clamp01(gone / 5)), 0.55 * (1 - gone / TRAIL) ** 1.4));
+
+/** Update how long each cell has been alive, or dead, after one step. */
+export const ageCells = (board: Uint8Array, next: Uint8Array, age: Uint8Array, gone: Uint8Array) => {
+  for (let i = 0; i < next.length; i += 1) {
+    if (next[i]) {
+      age[i] = board[i] ? Math.min(AGES - 1, age[i] + 1) : 0;
+      gone[i] = TRAIL;
+    } else {
+      gone[i] = board[i] ? 0 : Math.min(TRAIL, gone[i] + 1);
+    }
+  }
+};
 
 export const createLifeScene = (canvas: HTMLCanvasElement): CanvasScene | null => {
   const ctx = canvas.getContext('2d', { alpha: false });
@@ -111,14 +123,7 @@ export const createLifeScene = (canvas: HTMLCanvasElement): CanvasScene | null =
     if (target < generation) rewind();
     while (generation < target) {
       const next = stepLife(board);
-      for (let i = 0; i < next.length; i += 1) {
-        if (next[i]) {
-          age[i] = board[i] ? Math.min(AGES - 1, age[i] + 1) : 0;
-          gone[i] = TRAIL;
-        } else {
-          gone[i] = board[i] ? 0 : Math.min(TRAIL, gone[i] + 1);
-        }
-      }
+      ageCells(board, next, age, gone);
       board = next;
       generation += 1;
     }

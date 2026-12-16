@@ -87,14 +87,6 @@
   line-height: 1.36;
 }
 
-.conway-rules-controls,
-.elementary-featured-rules {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.55rem;
-}
-
 :root[data-theme="dark"] .conway-page {
   --conway-ink: var(--theme-text-primary);
   --conway-muted: var(--theme-text-soft);
@@ -178,143 +170,6 @@
 
 .conway-life-header {
   padding-bottom: clamp(1.8rem, 4vw, 3rem);
-}
-
-.conway-life-console {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(8rem, 0.34fr)) minmax(22rem, 1fr);
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--conway-border);
-  border-radius: 1.25rem;
-  background: var(--conway-border);
-  box-shadow: var(--conway-shadow);
-}
-
-.conway-life-console > div {
-  min-height: 5.6rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 1rem 1.1rem;
-  background: var(--conway-surface);
-}
-
-.conway-life-console > div > span {
-  color: var(--conway-muted);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 850;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.conway-life-console > div > strong {
-  color: var(--conway-ink);
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.7vw, 2.15rem);
-  line-height: 1;
-}
-
-.conway-life-console .conway-rules-controls {
-  min-width: 0;
-  flex-wrap: nowrap;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.conway-life-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.33fr);
-  gap: clamp(0.9rem, 2vw, 1.4rem);
-  align-items: stretch;
-  margin-top: clamp(1rem, 2vw, 1.4rem);
-}
-
-.conway-life-stage,
-.conway-life-sidebar {
-  border: 1px solid var(--conway-border);
-  border-radius: 1.35rem;
-  background: var(--conway-surface);
-  box-shadow: var(--conway-shadow);
-}
-
-.conway-life-stage {
-  display: grid;
-  align-items: center;
-  padding: clamp(0.55rem, 1.2vw, 0.85rem);
-}
-
-.conway-life-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--life-column-count), minmax(0, 1fr));
-  aspect-ratio: 3 / 2;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--conway-line) 22%, var(--conway-border));
-  border-radius: 0.95rem;
-  background: color-mix(in srgb, var(--conway-line) 14%, var(--conway-border));
-}
-
-.conway-life-grid button {
-  min-width: 0;
-  min-height: 0;
-  border: 0;
-  border-radius: 0;
-  background: color-mix(in srgb, var(--theme-surface-muted) 90%, var(--theme-page));
-  box-shadow: none;
-  transition: background-color 120ms steps(1, end), transform 120ms ease;
-}
-
-.conway-life-grid button:hover,
-.conway-life-grid button:focus-visible {
-  position: relative;
-  z-index: 1;
-  background: color-mix(in srgb, var(--theme-accent-amber) 52%, var(--theme-surface-muted));
-  outline: 1px solid var(--theme-accent-amber);
-  outline-offset: -1px;
-}
-
-.conway-life-grid button.is-alive {
-  background: var(--theme-accent-teal);
-}
-
-:root[data-theme="dark"] .conway-life-grid button.is-alive {
-  background: var(--theme-accent-amber);
-}
-
-.conway-life-sidebar {
-  display: grid;
-  align-content: start;
-  gap: 1.4rem;
-  padding: clamp(1.2rem, 2.4vw, 1.65rem);
-}
-
-.conway-life-patterns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.48rem;
-  margin-top: 0.75rem;
-}
-
-.conway-life-patterns button {
-  min-height: 2.25rem;
-  border: 1px solid var(--conway-border);
-  border-radius: 999px;
-  background: var(--conway-surface-muted);
-  color: var(--conway-ink);
-  padding: 0.45rem 0.72rem;
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  font-weight: 850;
-}
-
-.conway-life-patterns button:hover,
-.conway-life-patterns button:focus-visible {
-  border-color: var(--theme-accent-teal);
-  color: var(--theme-accent-teal);
 }
 
 .conway-life-rules {
@@ -700,57 +555,6 @@
   text-underline-offset: 0.2em;
 }
 
-.cellular-lab-workspace {
-  display: grid;
-  grid-template-columns: minmax(14rem, 0.28fr) minmax(0, 1fr) minmax(16.5rem, 0.34fr);
-  gap: clamp(0.75rem, 1.5vw, 1rem);
-  align-items: start;
-}
-
-.cellular-rule-browser,
-.cellular-rule-preview,
-.elementary-rule-stage,
-.elementary-rule-readout {
-  border: 1px solid var(--conway-border);
-  border-radius: 1.35rem;
-  background: var(--conway-surface);
-  box-shadow: var(--conway-shadow);
-}
-
-.cellular-rule-browser,
-.cellular-rule-preview,
-.elementary-rule-readout {
-  position: sticky;
-  top: 1rem;
-  max-height: calc(100vh - 2rem);
-}
-
-.cellular-rule-browser {
-  display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
-  overflow: hidden;
-  padding: 0.9rem;
-}
-
-.cellular-rule-browser-head {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.cellular-rule-browser-head > div:first-child {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.cellular-rule-browser-head > div:first-child > strong {
-  color: var(--theme-text-soft);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-}
-
 .cellular-rule-search {
   display: grid;
   gap: 0.35rem;
@@ -805,41 +609,7 @@
   line-height: 1.35;
 }
 
-.cellular-rule-scroll {
-  min-height: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-}
-
-.cellular-rule-preview {
-  display: grid;
-  gap: 0.75rem;
-  padding: 0.8rem;
-}
-
-.cellular-preview-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 1.4rem;
-  color: var(--theme-text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.elementary-rule-stage {
-  padding: clamp(0.45rem, 0.8vw, 0.65rem);
-  box-shadow: none;
-}
-
 .elementary-rule-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--rule-columns), minmax(0, 1fr));
   overflow: hidden;
   border-radius: 0.9rem;
   background: var(--conway-art-paper);
@@ -847,31 +617,6 @@
   background-size: 100% 100%;
   image-rendering: pixelated;
   box-shadow: inset 0 0 0 1px rgb(28 25 23 / 0.1);
-}
-
-.elementary-rule-main-grid {
-  aspect-ratio: 16 / 9;
-}
-
-.elementary-rule-readout {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  overflow: auto;
-  padding: clamp(1rem, 2vw, 1.35rem);
-  color: var(--theme-text-primary);
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-}
-
-.elementary-rule-primary-readout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.elementary-rule-primary-readout > div {
-  min-width: 0;
 }
 
 .elementary-rule-label {
@@ -882,61 +627,6 @@
   line-height: 1.2;
   text-transform: uppercase;
   color: var(--theme-text-soft);
-}
-
-.elementary-rule-readout strong {
-  display: block;
-  margin-top: 0.35rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 3.4vw, 3.35rem);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-}
-
-.elementary-rule-readout code {
-  display: block;
-  margin-top: 0.4rem;
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: clamp(0.78rem, 1.05vw, 0.95rem);
-  letter-spacing: 0.1em;
-  color: var(--theme-text-primary);
-  text-overflow: clip;
-  white-space: nowrap;
-}
-
-.elementary-neighborhoods {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-}
-
-.elementary-neighborhoods div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem;
-  border: 1px solid var(--conway-border);
-  border-radius: 0.7rem;
-  padding: 0.36rem 0.42rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: var(--theme-text-secondary);
-}
-
-.elementary-neighborhoods i {
-  width: 0.72rem;
-  aspect-ratio: 1;
-  border-radius: 0.18rem;
-  background: var(--theme-surface-muted);
-  box-shadow: inset 0 0 0 1px var(--conway-border);
-}
-
-.elementary-neighborhoods i.is-active {
-  background: var(--theme-accent-amber);
-  box-shadow: 0 0 18px rgb(var(--theme-amber-rim) / 0.22);
 }
 
 .iching-rule-readout {
@@ -1127,30 +817,6 @@
   text-underline-offset: 0.2em;
 }
 
-.elementary-featured-rules {
-  justify-content: flex-start;
-  gap: 0.35rem;
-  padding: 0 0 0.75rem;
-}
-
-.elementary-featured-rules button {
-  min-height: 2.25rem;
-  border: 1px solid var(--conway-border);
-  border-radius: 999px;
-  background: var(--conway-surface);
-  color: var(--conway-ink);
-  padding: 0.42rem 0.62rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 850;
-}
-
-.elementary-featured-rules button.is-selected {
-  border-color: transparent;
-  background: var(--theme-accent-amber);
-  color: var(--theme-page);
-}
-
 .elementary-rule-index {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1191,13 +857,6 @@
   line-height: 1;
 }
 
-.cellular-playback-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 .cellular-playback-actions,
 .cellular-speed-group {
   display: flex;
@@ -1234,7 +893,6 @@
 }
 
 .cellular-rule-search button,
-.elementary-featured-rules button,
 .elementary-rule-thumb,
 .cellular-speed-group button,
 .conway-control-button {
@@ -1242,7 +900,6 @@
 }
 
 .cellular-rule-search button:active,
-.elementary-featured-rules button:active,
 .elementary-rule-thumb:active,
 .cellular-speed-group button:active,
 .conway-control-button:active {
@@ -1251,7 +908,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cellular-rule-search button:hover,
-  .elementary-featured-rules button:hover,
   .cellular-speed-group button:hover {
     border-color: var(--theme-accent-teal);
   }
@@ -1281,45 +937,6 @@
     border-left: 1px solid var(--conway-border);
   }
 
-  .cellular-lab-workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .cellular-rule-preview {
-    position: sticky;
-    top: 0.5rem;
-    z-index: 5;
-    order: 1;
-  }
-
-  .cellular-rule-browser {
-    position: static;
-    order: 3;
-    max-height: none;
-  }
-
-  .cellular-rule-scroll {
-    max-height: 34rem;
-  }
-
-  .elementary-rule-readout {
-    position: static;
-    order: 2;
-    max-height: none;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-content: stretch;
-  }
-
-  .elementary-rule-primary-readout {
-    grid-column: span 1;
-    grid-template-columns: 1fr;
-  }
-
-  .elementary-neighborhoods {
-    grid-column: span 1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .iching-rule-details {
     grid-column: span 1;
     border-top: 0;
@@ -1329,17 +946,6 @@
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 
-  .conway-life-console {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .conway-life-console .conway-rules-controls {
-    grid-column: 1 / -1;
-  }
-
-  .conway-life-layout {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1374,7 +980,8 @@
     gap: 0.4rem;
   }
 
-  .conway-life-page :is(.header-theme-toggle, .header-language-toggle) {
+  .conway-life-page :is(.header-theme-toggle,
+  .header-language-toggle) {
     flex: 0 0 auto;
     gap: 0.2rem;
     border: 0 !important;
@@ -1385,7 +992,8 @@
     transition: gap 240ms cubic-bezier(.2, .8, .2, 1), padding 240ms cubic-bezier(.2, .8, .2, 1);
   }
 
-  .conway-life-page :is(.header-theme-option, .header-language-option) {
+  .conway-life-page :is(.header-theme-option,
+  .header-language-option) {
     max-width: 8rem;
     overflow: hidden;
     transform-origin: center;
@@ -1434,10 +1042,6 @@
     display: inline;
   }
 
-  .conway-rules-controls {
-    justify-content: flex-start;
-  }
-
   .conway-rules-identity {
     align-items: flex-start;
     flex-direction: column;
@@ -1456,19 +1060,6 @@
     font-size: 1rem;
   }
 
-  .elementary-rule-readout {
-    grid-template-columns: 1fr;
-  }
-
-  .cellular-rule-preview {
-    position: static;
-  }
-
-  .cellular-playback-controls {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
   .cellular-playback-actions .conway-control-button {
     flex: 1 1 calc(33.333% - 0.4rem);
   }
@@ -1477,14 +1068,8 @@
     align-self: flex-start;
   }
 
-  .elementary-rule-primary-readout,
-  .elementary-neighborhoods,
   .iching-rule-details {
     grid-column: auto;
-  }
-
-  .elementary-neighborhoods {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .elementary-rule-index {
@@ -1506,35 +1091,6 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 0.55rem;
-  }
-
-  .conway-life-console {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .conway-life-console > div:nth-child(3) {
-    grid-column: 1 / -1;
-  }
-
-  .conway-life-console .conway-rules-controls {
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 0.35rem;
-    padding: 0.75rem;
-  }
-
-  .conway-life-console .conway-control-button {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 2.25rem;
-    gap: 0.25rem;
-    padding: 0.5rem 0.3rem;
-    font-size: 0.72rem;
-  }
-
-  .conway-life-grid {
-    border-radius: 0.65rem;
   }
 
   .conway-binary-essay {
@@ -1589,8 +1145,447 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .conway-life-grid button {
-    transition: none !important;
+/* ---------- Both pages: the picture comes first, the title introduces it ---------- */
+
+.conway-life-page .conway-rules-header,
+.cellular-lab-page .conway-rules-header {
+  padding: clamp(1.4rem, 2.6vw, 2.1rem) 0 clamp(1rem, 1.8vw, 1.4rem);
+}
+
+:is(.conway-life-page, .cellular-lab-page) .conway-rules-identity {
+  align-items: center;
+  flex-direction: row;
+  gap: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+
+:is(.conway-life-page, .cellular-lab-page) .conway-rules-app-icon {
+  width: clamp(3.6rem, 7vw, 5.6rem);
+  border-radius: clamp(0.9rem, 1.6vw, 1.3rem);
+}
+
+:is(.conway-life-page, .cellular-lab-page) .conway-rules-title {
+  margin-top: 0.35rem;
+  font-size: clamp(2.1rem, 5.2vw, 3.9rem);
+  line-height: 1;
+}
+
+:is(.conway-life-page, .cellular-lab-page) .conway-rules-subtitle {
+  margin-top: 0.55rem;
+  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+}
+
+.cellular-lab-icon {
+  background-position: center;
+  background-size: 124% auto;
+  border-radius: 0;
+}
+
+.life-board-canvas,
+.rule-stage-canvas {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--conway-border);
+  border-radius: 1.1rem;
+  box-shadow: var(--conway-shadow);
+}
+
+:is(.life-board-bar, .rule-stage-bar) .conway-control-button {
+  white-space: nowrap;
+}
+
+.life-board-bar,
+.rule-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.9rem;
+}
+
+/* ---------- Conway's Game of Life ---------- */
+
+.life-board-canvas {
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.life-board-canvas:focus-visible {
+  outline: 2px solid var(--theme-accent-amber);
+  outline-offset: 3px;
+}
+
+.life-board-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.life-board-numbers {
+  display: flex;
+  gap: 1.6rem;
+  margin: 0 0 0 auto;
+}
+
+.life-board-numbers > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.life-board-numbers dt {
+  color: var(--conway-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.life-board-numbers dd {
+  min-width: 4ch;
+  margin: 0;
+  color: var(--conway-ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+}
+
+.life-board-seeds {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--conway-border);
+}
+
+.life-board-seed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.life-board-seed-list button {
+  min-height: 2.5rem;
+  border: 1px solid var(--conway-border);
+  border-radius: 999px;
+  background: var(--conway-surface-muted);
+  color: var(--conway-ink);
+  padding: 0.45rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.life-board-seed-list button.is-selected,
+.cellular-lab-picks button.is-selected {
+  border-color: transparent;
+  background: var(--conway-ink);
+  color: var(--theme-page);
+}
+
+.life-board-note {
+  min-height: 3.1em;
+  max-width: 44rem;
+  margin-top: 0.8rem;
+  color: var(--theme-text-secondary);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.conway-life-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--conway-border);
+}
+
+.conway-life-notes .conway-life-rules {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.conway-life-notes .conway-life-rules ol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.6rem;
+}
+
+.conway-life-links {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.conway-life-links .conway-lab-link {
+  margin-top: 0;
+}
+
+.conway-life-links .conway-lab-link:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------- Cellular Automata Lab ---------- */
+
+.cellular-lab-workspace {
+  scroll-margin-top: 4.5rem;
+}
+
+.cellular-lab-picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.cellular-lab-picks button {
+  display: flex;
+  min-height: 2.9rem;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--conway-border);
+  border-radius: 0.9rem;
+  background: var(--conway-surface);
+  color: var(--conway-ink);
+  padding: 0.6rem 0.5rem;
+}
+
+.cellular-lab-picks b {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cellular-lab-picks span {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.rule-stage-canvas {
+  aspect-ratio: 2 / 1;
+}
+
+.rule-stage-count {
+  margin-right: auto;
+  color: var(--theme-text-secondary);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.rule-stage-bar .cellular-speed-group button {
+  padding: 0 0.75rem;
+}
+
+.cellular-lab-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.6rem clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 1.3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--conway-border);
+}
+
+.cellular-lab-look h2,
+.cellular-rule-wall h2 {
+  color: var(--conway-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cellular-lab-look p {
+  margin: 0.8rem 0 1.2rem;
+  color: var(--theme-text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.62;
+}
+
+.rule-table-lead,
+.rule-table-note,
+.cellular-rule-wall-head p {
+  color: var(--theme-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.rule-table-cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.rule-table-cells > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.rule-table-cells span {
+  display: flex;
+  gap: 2px;
+}
+
+.rule-table-cells i {
+  width: clamp(0.62rem, 1.35vw, 0.95rem);
+  aspect-ratio: 1;
+  border-radius: 0.14rem;
+  background: var(--theme-surface-muted);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--conway-ink) 26%, transparent);
+}
+
+.rule-table-cells i.is-on {
+  background: var(--conway-ink);
+}
+
+.rule-table-cells i.is-on.is-answer {
+  background: var(--theme-accent-amber);
+  box-shadow: none;
+}
+
+.rule-table-cells code {
+  margin-top: 0.4rem;
+  color: var(--conway-ink);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.cellular-lab-reading > .iching-rule-details {
+  grid-column: 1 / -1;
+}
+
+.cellular-lab-reading .iching-rule-readout {
+  max-width: 34rem;
+}
+
+.cellular-rule-wall {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.cellular-rule-wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.1rem;
+}
+
+.cellular-rule-wall-head p {
+  margin-top: 0.4rem;
+}
+
+.cellular-rule-wall .cellular-rule-search {
+  width: min(100%, 15rem);
+}
+
+.cellular-rule-wall .elementary-rule-index {
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  padding: 0;
+}
+
+.cellular-rule-wall .elementary-rule-thumb {
+  min-height: 0;
+  border-radius: 0.5rem;
+}
+
+.cellular-rule-wall .elementary-rule-thumb-grid {
+  aspect-ratio: 27 / 14;
+  border-radius: 0.28rem;
+}
+
+.cellular-rule-wall .elementary-rule-thumb span {
+  font-size: 0.62rem;
+}
+
+:root[data-theme="dark"] :is(.elementary-rule-thumb-grid, .cellular-lab-icon) {
+  filter: invert(0.94);
+}
+
+@media (max-width: 900px) {
+  .cellular-lab-reading,
+  .conway-life-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cellular-rule-wall .elementary-rule-index {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  /* the divider rosette sits in the middle of this gap, which is 4.5rem here */
+  .kaleido-site .conway-rules-shell > .conway-binary-essay {
+    --kd-gap: 4.5rem;
+  }
+
+  .life-board-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .life-board-actions .conway-control-button {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0.3rem;
+    padding: 0.55rem 0.3rem;
+    font-size: 0.78rem;
+  }
+
+  .life-board-numbers {
+    width: 100%;
+    justify-content: space-between;
+    margin: 0;
+  }
+
+  .conway-life-notes .conway-life-rules ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cellular-lab-picks {
+    gap: 0.35rem;
+  }
+
+  .cellular-lab-picks button {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.45rem 0.2rem;
+  }
+
+  .cellular-lab-picks span {
+    font-size: 0.74rem;
+  }
+
+  .rule-stage-canvas {
+    border-radius: 0.8rem;
+  }
+
+  .rule-stage-count {
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  .rule-table-cells {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 0.5rem;
+  }
+
+  .rule-table-cells i {
+    width: 0.95rem;
+  }
+
+  .cellular-rule-wall .elementary-rule-index {
+    gap: 0.28rem;
+  }
+
+  .cellular-rule-wall .elementary-rule-thumb {
+    gap: 0.2rem;
+    padding: 0.16rem 0.16rem 0.28rem;
+    text-align: center;
   }
 }

@@ -2,108 +2,68 @@ import React from 'react';
 import { ChatBoard } from '../components/ChatBoard';
 import { ProjectsCrmCssIcon } from '../components/css-art/index';
 import { HeaderControls, type Language, type Theme, type ThemePreference } from '../app/shared';
-import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ElementaryRuleStage } from '../components/ElementaryRuleStage';
+import { LifeBoard } from '../components/LifeBoard';
+import { prefersReducedMotion } from '../app/play-stage';
+import { growElementaryRule, type ElementaryStart } from '../services/elementaryRules';
 
-
-const createElementaryRuleCells = (rule: number, width: number, height: number, offset = 0): boolean[] => {
-  let row = Array.from({ length: width }, (_, index) => index === Math.floor(width / 2));
-  const cells: boolean[] = [];
-
-  for (let y = 0; y < offset; y += 1) {
-    row = row.map((center, x) => {
-      const left = row[(x - 1 + width) % width];
-      const right = row[(x + 1) % width];
-      const neighborhood = (left ? 4 : 0) | (center ? 2 : 0) | (right ? 1 : 0);
-      return ((rule >> neighborhood) & 1) === 1;
-    });
-  }
-
-  for (let y = 0; y < height; y += 1) {
-    cells.push(...row);
-    row = row.map((center, x) => {
-      const left = row[(x - 1 + width) % width];
-      const right = row[(x + 1) % width];
-      const neighborhood = (left ? 4 : 0) | (center ? 2 : 0) | (right ? 1 : 0);
-      return ((rule >> neighborhood) & 1) === 1;
-    });
-  }
-
-  return cells;
-};
-
-const CONWAY_LIFE_COLUMNS = 36;
-
-const CONWAY_LIFE_ROWS = 24;
-
-const CONWAY_LIFE_CELL_COUNT = CONWAY_LIFE_COLUMNS * CONWAY_LIFE_ROWS;
-
-type ConwayLifePattern = 'glider' | 'r-pentomino' | 'pulsar';
-
-const CONWAY_LIFE_PATTERNS: Record<ConwayLifePattern, readonly [number, number][]> = {
-  glider: [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]],
-  'r-pentomino': [[1, 0], [2, 0], [0, 1], [1, 1], [1, 2]],
-  pulsar: [
-    [2, 0], [3, 0], [4, 0], [8, 0], [9, 0], [10, 0],
-    [0, 2], [5, 2], [7, 2], [12, 2],
-    [0, 3], [5, 3], [7, 3], [12, 3],
-    [0, 4], [5, 4], [7, 4], [12, 4],
-    [2, 5], [3, 5], [4, 5], [8, 5], [9, 5], [10, 5],
-    [2, 7], [3, 7], [4, 7], [8, 7], [9, 7], [10, 7],
-    [0, 8], [5, 8], [7, 8], [12, 8],
-    [0, 9], [5, 9], [7, 9], [12, 9],
-    [0, 10], [5, 10], [7, 10], [12, 10],
-    [2, 12], [3, 12], [4, 12], [8, 12], [9, 12], [10, 12],
-  ],
-};
-
-const createConwayLifeBoard = (pattern: ConwayLifePattern = 'pulsar'): boolean[] => {
-  const board = Array.from({ length: CONWAY_LIFE_CELL_COUNT }, () => false);
-  const coordinates = CONWAY_LIFE_PATTERNS[pattern];
-  const patternWidth = Math.max(...coordinates.map(([x]) => x)) + 1;
-  const patternHeight = Math.max(...coordinates.map(([, y]) => y)) + 1;
-  const startX = Math.floor((CONWAY_LIFE_COLUMNS - patternWidth) / 2);
-  const startY = Math.floor((CONWAY_LIFE_ROWS - patternHeight) / 2);
-
-  coordinates.forEach(([x, y]) => {
-    board[(startY + y) * CONWAY_LIFE_COLUMNS + startX + x] = true;
-  });
-
-  return board;
-};
-
-const createRandomConwayLifeBoard = (): boolean[] =>
-  Array.from({ length: CONWAY_LIFE_CELL_COUNT }, () => Math.random() < 0.22);
-
-const evolveConwayLifeBoard = (board: readonly boolean[]): boolean[] =>
-  board.map((isAlive, index) => {
-    const row = Math.floor(index / CONWAY_LIFE_COLUMNS);
-    const column = index % CONWAY_LIFE_COLUMNS;
-    let neighbors = 0;
-
-    for (let rowOffset = -1; rowOffset <= 1; rowOffset += 1) {
-      for (let columnOffset = -1; columnOffset <= 1; columnOffset += 1) {
-        if (rowOffset === 0 && columnOffset === 0) continue;
-        const nextRow = row + rowOffset;
-        const nextColumn = column + columnOffset;
-        if (nextRow < 0 || nextRow >= CONWAY_LIFE_ROWS || nextColumn < 0 || nextColumn >= CONWAY_LIFE_COLUMNS) continue;
-        if (board[nextRow * CONWAY_LIFE_COLUMNS + nextColumn]) neighbors += 1;
-      }
-    }
-
-    return isAlive ? neighbors === 2 || neighbors === 3 : neighbors === 3;
-  });
 
 const ELEMENTARY_RULE_COUNT = 256;
 
-const ELEMENTARY_MAIN_WIDTH = 128;
-
-const ELEMENTARY_MAIN_HEIGHT = 72;
-
-const ELEMENTARY_THUMB_WIDTH = 24;
+// 14 rows need 27 columns, so a thumbnail's triangle never runs into its own other side
+const ELEMENTARY_THUMB_WIDTH = 27;
 
 const ELEMENTARY_THUMB_HEIGHT = 14;
 
-const FEATURED_ELEMENTARY_RULES = [30, 90, 110, 184] as const;
+const FEATURED_ELEMENTARY_RULES: readonly {
+  rule: number;
+  start: ElementaryStart;
+  name: Record<Language, string>;
+  look: Record<Language, string>;
+  essay: 'rule30' | 'rules256';
+}[] = [
+  {
+    rule: 30,
+    start: 'single',
+    name: { en: 'Chaos', zh: '混乱' },
+    look: {
+      en: 'Look at the two sides. The left is tidy stripes; the right looks like noise. The same eight answers made both, and the centre column has been used to produce random numbers.',
+      zh: '看左右两边：左边是整齐的斜纹，右边乱得像杂讯，却是同一条规则长出来的。正中间那一列，还真的被拿来产生随机数。',
+    },
+    essay: 'rule30',
+  },
+  {
+    rule: 90,
+    start: 'single',
+    name: { en: 'Triangles', zh: '三角形' },
+    look: {
+      en: 'Each cell only asks whether its two upper neighbours differ. If they do, it fills in. That alone draws triangles inside triangles, all the way down.',
+      zh: '每一格只问一件事：左上和右上一样吗？不一样就填上。就这么一句，长出三角形里面还有三角形。',
+    },
+    essay: 'rules256',
+  },
+  {
+    rule: 110,
+    start: 'random',
+    name: { en: 'Computer', zh: '电脑' },
+    look: {
+      en: 'Follow the strings of larger triangles. They travel down across a regular background, and change when they run into each other. A proof published in 2004 showed those meetings can be arranged into any computation.',
+      zh: '跟着那些比较大的三角形往下看：它们一串一串地穿过规律的底纹，撞在一起就变样。2004 年发表的证明说，把这些碰撞安排好，它能做任何电脑能做的计算。',
+    },
+    essay: 'rules256',
+  },
+  {
+    rule: 184,
+    start: 'random',
+    name: { en: 'Traffic', zh: '塞车' },
+    look: {
+      en: 'Read each filled cell as a car driving right. It moves one step if the space ahead is free, otherwise it waits. Each row is one moment later, and the jams slide backwards.',
+      zh: '把实心的格子当成往右开的车：前面空就开一格，有车就等。每往下一行，就是过了一刻。看塞车怎么一路往后传。',
+    },
+    essay: 'rules256',
+  },
+];
 
 const ELEMENTARY_NEIGHBORHOODS = ['111', '110', '101', '100', '011', '010', '001', '000'] as const;
 
@@ -214,64 +174,36 @@ const getRuleIChingMapping = (rule: number) => {
   return { ruleBits, hexagramBits, variantBits, hexagram, groupRules };
 };
 
-const ElementaryRulePattern: React.FC<{
-  rule: number;
-  width: number;
-  height: number;
-  offset?: number;
-  className?: string;
-}> = ({ rule, width, height, offset = 0, className = '' }) => {
-  const backgroundImage = React.useMemo(
-    () => createElementaryRuleSvgDataUri(rule, width, height, offset),
-    [rule, width, height, offset],
-  );
-
-  return (
-    <div
-      className={`elementary-rule-grid ${className}`.trim()}
-      style={
-        {
-          '--rule-columns': width,
-          backgroundImage,
-        } as React.CSSProperties
-      }
-      aria-hidden
-    />
-  );
+const ElementaryRulePattern: React.FC<{ rule: number; width: number; height: number; className: string }> = ({ rule, width, height, className }) => {
+  const backgroundImage = React.useMemo(() => createElementaryRuleSvgDataUri(rule, width, height), [rule, width, height]);
+  return <div className={`elementary-rule-grid ${className}`} style={{ backgroundImage }} aria-hidden />;
 };
 
-const createElementaryRuleSvgDataUri = (rule: number, width: number, height: number, offset = 0): string => {
-  const cells = createElementaryRuleCells(rule, width, height, offset);
-  const rects: string[] = [];
-
-  cells.forEach((active, index) => {
-    if (!active) return;
-    const x = index % width;
-    const y = Math.floor(index / width);
-    rects.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
+const createElementaryRuleSvgDataUri = (rule: number, width: number, height: number): string => {
+  let path = '';
+  growElementaryRule(rule, width, height).forEach((alive, index) => {
+    if (alive) path += `M${index % width} ${Math.floor(index / width)}h1v1h-1z`;
   });
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" shape-rendering="crispEdges"><rect width="${width}" height="${height}" fill="white"/><g fill="black">${rects.join('')}</g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" shape-rendering="crispEdges"><rect width="${width}" height="${height}" fill="#fafaf9"/><path d="${path}"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 };
 
-const ElementaryRuleThumb: React.FC<{
+const ElementaryRuleThumb = React.memo<{
   rule: number;
   selected: boolean;
   onSelect: (rule: number) => void;
-  ariaLabel?: string;
-}> = ({ rule, selected, onSelect, ariaLabel }) => (
+}>(({ rule, selected, onSelect }) => (
   <button
     type="button"
     className={`elementary-rule-thumb ${selected ? 'is-selected' : ''}`}
     onClick={() => onSelect(rule)}
     aria-pressed={selected}
-    aria-label={ariaLabel ?? `Rule ${rule}`}
+    aria-label={`Rule ${rule}`}
   >
     <ElementaryRulePattern rule={rule} width={ELEMENTARY_THUMB_WIDTH} height={ELEMENTARY_THUMB_HEIGHT} className="elementary-rule-thumb-grid" />
     <span>{String(rule).padStart(3, '0')}</span>
   </button>
-);
+));
 
 const IChingRuleReadout: React.FC<{ rule: number; language: Language }> = ({ rule, language }) => {
   const { hexagramBits, variantBits, hexagram, groupRules } = getRuleIChingMapping(rule);
@@ -345,94 +277,47 @@ const IChingRuleReadout: React.FC<{ rule: number; language: Language }> = ({ rul
   );
 };
 
-const ElementaryRuleViewer: React.FC<{
-  rule: number;
-  generation: number;
-  language: Language;
-  ruleBrowser: React.ReactNode;
-  playbackControls: React.ReactNode;
-}> = ({ rule, generation, language, ruleBrowser, playbackControls }) => {
+/** The whole rule: three cells above decide the one below, eight times. */
+const ElementaryRuleTable: React.FC<{ rule: number; language: Language }> = ({ rule, language }) => {
   const binary = rule.toString(2).padStart(8, '0');
   const isZh = language === 'zh';
-
   return (
-    <section className="cellular-lab-workspace" aria-label={isZh ? `Rule ${rule} 实验台` : `Rule ${rule} workspace`}>
-      <aside className="cellular-rule-browser" aria-label={isZh ? '规则浏览器' : 'Rule browser'}>
-        {ruleBrowser}
-      </aside>
-
-      <div className="cellular-rule-preview">
-        <div className="cellular-preview-meta">
-          <span>Rule {String(rule).padStart(3, '0')}</span>
-          <span>{isZh ? '世代' : 'Generation'} {generation}</span>
-        </div>
-        <div
-          className="elementary-rule-stage"
-          aria-label={isZh ? `一维元胞自动机 Rule ${rule}，世代 ${generation}` : `Elementary cellular automata rule ${rule}, generation ${generation}`}
-        >
-          <ElementaryRulePattern
-            rule={rule}
-            width={ELEMENTARY_MAIN_WIDTH}
-            height={ELEMENTARY_MAIN_HEIGHT}
-            offset={generation}
-            className="elementary-rule-main-grid"
-          />
-        </div>
-        <div className="cellular-playback-controls" aria-label={isZh ? '播放控制' : 'Playback controls'}>
-          {playbackControls}
-        </div>
+    <div className="rule-table">
+      <p className="rule-table-lead">
+        {isZh ? '整条规则就是这张表：看上面三格，决定下面那一格。' : 'This table is the whole rule: the three cells above decide the one below.'}
+      </p>
+      <div className="rule-table-cells" role="img" aria-label={ELEMENTARY_NEIGHBORHOODS.map((bits, index) => `${bits} → ${binary[index]}`).join(', ')}>
+        {ELEMENTARY_NEIGHBORHOODS.map((bits, index) => (
+          <div key={bits}>
+            <span>{[...bits].map((bit, at) => <i key={at} className={bit === '1' ? 'is-on' : undefined} />)}</span>
+            <span><i className={binary[index] === '1' ? 'is-on is-answer' : 'is-answer'} /></span>
+            <code>{binary[index]}</code>
+          </div>
+        ))}
       </div>
-
-      <aside className="elementary-rule-readout">
-        <div className="elementary-rule-primary-readout">
-          <div>
-            <p className="elementary-rule-label">Rule</p>
-            <strong>{String(rule).padStart(3, '0')}</strong>
-          </div>
-          <div>
-            <p className="elementary-rule-label">Binary</p>
-            <code>{binary}</code>
-          </div>
-        </div>
-        <div className="elementary-neighborhoods">
-          {ELEMENTARY_NEIGHBORHOODS.map((neighborhood, index) => (
-            <div key={neighborhood}>
-              <span>{neighborhood}</span>
-              <i className={binary[index] === '1' ? 'is-active' : undefined} />
-            </div>
-          ))}
-        </div>
-        <details className="iching-rule-details">
-          <summary>
-            <span>{isZh ? 'Advanced / 实验性易经映射' : 'Advanced / Experimental I Ching mapping'}</span>
-            <span aria-hidden>+</span>
-          </summary>
-          <IChingRuleReadout rule={rule} language={language} />
-        </details>
-      </aside>
-    </section>
+      <p className="rule-table-note">
+        {isZh
+          ? `八个答案连起来是 ${binary}，当成二进制来读就是 ${rule}，所以它叫 Rule ${rule}。`
+          : `The eight answers read ${binary}, which is ${rule} written in binary. That is why it is called Rule ${rule}.`}
+      </p>
+    </div>
   );
 };
 
 export const ConwayGameOfLifeFullPage: React.FC<{
   homeHref: string;
   labHref: string;
+  patternsEssayHref: string;
   language: Language;
   setLanguage: React.Dispatch<React.SetStateAction<Language>>;
   themePreference: ThemePreference;
   theme: Theme;
   setThemePreference: React.Dispatch<React.SetStateAction<ThemePreference>>;
-}> = ({ homeHref, labHref, language, setLanguage, themePreference, theme, setThemePreference }) => {
+}> = ({ homeHref, labHref, patternsEssayHref, language, setLanguage, themePreference, theme, setThemePreference }) => {
   const isZh = language === 'zh';
-  const [board, setBoard] = React.useState<boolean[]>(() => createConwayLifeBoard());
-  const [generation, setGeneration] = React.useState(0);
   const [isMobileMenu, setIsMobileMenu] = React.useState(() =>
     typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches,
   );
-  const [isRunning, setIsRunning] = React.useState(() =>
-    typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-
   React.useEffect(() => {
     const mobileMenuQuery = window.matchMedia('(max-width: 640px)');
     const updateMobileMenu = () => setIsMobileMenu(mobileMenuQuery.matches);
@@ -440,28 +325,6 @@ export const ConwayGameOfLifeFullPage: React.FC<{
     mobileMenuQuery.addEventListener('change', updateMobileMenu);
     return () => mobileMenuQuery.removeEventListener('change', updateMobileMenu);
   }, []);
-
-  React.useEffect(() => {
-    if (!isRunning) return undefined;
-    const intervalId = window.setInterval(() => {
-      setBoard((currentBoard) => evolveConwayLifeBoard(currentBoard));
-      setGeneration((currentGeneration) => currentGeneration + 1);
-    }, 240);
-    return () => window.clearInterval(intervalId);
-  }, [isRunning]);
-
-  const step = () => {
-    setBoard((currentBoard) => evolveConwayLifeBoard(currentBoard));
-    setGeneration((currentGeneration) => currentGeneration + 1);
-  };
-
-  const loadPattern = (pattern: ConwayLifePattern) => {
-    setBoard(createConwayLifeBoard(pattern));
-    setGeneration(0);
-    setIsRunning(false);
-  };
-
-  const population = board.reduce((total, isAlive) => total + (isAlive ? 1 : 0), 0);
 
   return (
     <div className="page-shell conway-page conway-life-page min-h-screen selection:bg-eden-mint/30 selection:text-stone-900">
@@ -504,106 +367,28 @@ export const ConwayGameOfLifeFullPage: React.FC<{
             </div>
           </header>
 
-          <div className="conway-life-console">
-            <div>
-              <span>{isZh ? '世代' : 'Generation'}</span>
-              <strong>{generation}</strong>
-            </div>
-            <div>
-              <span>{isZh ? '活细胞' : 'Population'}</span>
-              <strong>{population}</strong>
-            </div>
-            <div>
-              <span>{isZh ? '规则' : 'Rule'}</span>
-              <strong>B3 / S23</strong>
-            </div>
-            <div className="conway-rules-controls">
-              <button type="button" className="conway-control-button" onClick={() => setIsRunning((value) => !value)}>
-                {isRunning ? <Pause size={16} /> : <Play size={16} />}
-                <span>{isRunning ? (isZh ? '暂停' : 'Pause') : isZh ? '运行' : 'Run'}</span>
-              </button>
-              <button type="button" className="conway-control-button conway-control-button-muted" onClick={step} disabled={isRunning}>
-                <ArrowRight size={16} />
-                <span>{isZh ? '单步' : 'Step'}</span>
-              </button>
-              <button type="button" className="conway-control-button conway-control-button-muted" onClick={() => loadPattern('pulsar')}>
-                <RotateCcw size={16} />
-                <span>{isZh ? '重置' : 'Reset'}</span>
-              </button>
-              <button
-                type="button"
-                className="conway-control-button conway-control-button-muted"
-                onClick={() => {
-                  setBoard(Array.from({ length: CONWAY_LIFE_CELL_COUNT }, () => false));
-                  setGeneration(0);
-                  setIsRunning(false);
-                }}
-              >
-                <span>{isZh ? '清空' : 'Clear'}</span>
-              </button>
-              <button
-                type="button"
-                className="conway-control-button conway-control-button-muted"
-                onClick={() => {
-                  setBoard(createRandomConwayLifeBoard());
-                  setGeneration(0);
-                  setIsRunning(false);
-                }}
-              >
-                <span>{isZh ? '随机' : 'Random'}</span>
-              </button>
-            </div>
-          </div>
+          <LifeBoard language={language} />
 
-          <section className="conway-life-layout" aria-label={isZh ? 'Conway 二维生命棋盘' : "Conway's two-dimensional life board"}>
-            <div className="conway-life-stage">
-              <div
-                className="conway-life-grid"
-                style={{ '--life-column-count': CONWAY_LIFE_COLUMNS } as React.CSSProperties}
-                role="grid"
-                aria-label={isZh ? '点击格子切换细胞生死' : 'Click cells to toggle life and death'}
-              >
-                {board.map((isAlive, index) => {
-                  const row = Math.floor(index / CONWAY_LIFE_COLUMNS) + 1;
-                  const column = (index % CONWAY_LIFE_COLUMNS) + 1;
-                  return (
-                    <button
-                      key={index}
-                      type="button"
-                      role="gridcell"
-                      className={isAlive ? 'is-alive' : undefined}
-                      aria-pressed={isAlive}
-                      aria-label={isZh ? `第 ${row} 行第 ${column} 列，${isAlive ? '存活' : '死亡'}` : `Row ${row}, column ${column}, ${isAlive ? 'alive' : 'dead'}`}
-                      onClick={() => setBoard((currentBoard) => currentBoard.map((cell, cellIndex) => cellIndex === index ? !cell : cell))}
-                    />
-                  );
-                })}
-              </div>
+          <section className="conway-life-notes" aria-label={isZh ? '规则与延伸阅读' : 'Rules and further reading'}>
+            <div className="conway-life-rules">
+              <h2 className="conway-kicker">{isZh ? '全部规则就这四条' : 'Four rules, nothing else'}</h2>
+              <ol>
+                <li><b>01</b><span>{isZh ? '活细胞少于 2 个邻居，死亡。' : 'A live cell with fewer than 2 neighbors dies.'}</span></li>
+                <li><b>02</b><span>{isZh ? '活细胞有 2 或 3 个邻居，存活。' : 'A live cell with 2 or 3 neighbors survives.'}</span></li>
+                <li><b>03</b><span>{isZh ? '活细胞多于 3 个邻居，死亡。' : 'A live cell with more than 3 neighbors dies.'}</span></li>
+                <li><b>04</b><span>{isZh ? '死细胞恰好有 3 个邻居，诞生。' : 'A dead cell with exactly 3 neighbors is born.'}</span></li>
+              </ol>
             </div>
-
-            <aside className="conway-life-sidebar">
-              <div>
-                <p className="conway-kicker">{isZh ? '经典图案' : 'Classic seeds'}</p>
-                <div className="conway-life-patterns">
-                  <button type="button" onClick={() => loadPattern('glider')}>Glider</button>
-                  <button type="button" onClick={() => loadPattern('r-pentomino')}>R-pentomino</button>
-                  <button type="button" onClick={() => loadPattern('pulsar')}>Pulsar</button>
-                </div>
-              </div>
-              <div className="conway-life-rules">
-                <p className="conway-kicker">{isZh ? '四条规则' : 'Four rules'}</p>
-                <ol>
-                  <li><b>01</b><span>{isZh ? '活细胞少于 2 个邻居，死亡。' : 'A live cell with fewer than 2 neighbors dies.'}</span></li>
-                  <li><b>02</b><span>{isZh ? '活细胞有 2 或 3 个邻居，存活。' : 'A live cell with 2 or 3 neighbors survives.'}</span></li>
-                  <li><b>03</b><span>{isZh ? '活细胞多于 3 个邻居，死亡。' : 'A live cell with more than 3 neighbors dies.'}</span></li>
-                  <li><b>04</b><span>{isZh ? '死细胞恰好有 3 个邻居，诞生。' : 'A dead cell with exactly 3 neighbors is born.'}</span></li>
-                </ol>
-              </div>
+            <div className="conway-life-links">
+              <a href={patternsEssayHref} className="conway-lab-link">
+                <span>{isZh ? '看懂棋盘上的东西' : 'Learn to read the board'}</span>
+                <strong>{isZh ? '不动、脉动、移动：三种生物' : 'Still, pulsing, moving: the three species'} <ArrowRight size={16} /></strong>
+              </a>
               <a href={labHref} className="conway-lab-link">
-                <span>{isZh ? '探索相关系统' : 'Explore the related system'}</span>
+                <span>{isZh ? '更简单的规则，一样惊人' : 'Simpler rules, just as surprising'}</span>
                 <strong>Cellular Automata Lab <ArrowRight size={16} /></strong>
               </a>
-            </aside>
+            </div>
           </section>
 
           <section className="conway-binary-essay" aria-labelledby="conway-binary-title">
@@ -759,12 +544,13 @@ export const ConwayGameOfLifeFullPage: React.FC<{
 export const CellularAutomataLabFullPage: React.FC<{
   homeHref: string;
   conwayHref: string;
+  essayHrefs: Record<'rule30' | 'rules256', string>;
   language: Language;
   setLanguage: React.Dispatch<React.SetStateAction<Language>>;
   themePreference: ThemePreference;
   theme: Theme;
   setThemePreference: React.Dispatch<React.SetStateAction<ThemePreference>>;
-}> = ({ homeHref, conwayHref, language, setLanguage, themePreference, theme, setThemePreference }) => {
+}> = ({ homeHref, conwayHref, essayHrefs, language, setLanguage, themePreference, theme, setThemePreference }) => {
   const isZh = language === 'zh';
   const [selectedRule, setSelectedRule] = React.useState(() => {
     if (typeof window === 'undefined') return 30;
@@ -773,46 +559,17 @@ export const CellularAutomataLabFullPage: React.FC<{
     const ruleParam = Number(rawRuleParam);
     return Number.isInteger(ruleParam) && ruleParam >= 0 && ruleParam < ELEMENTARY_RULE_COUNT ? ruleParam : 30;
   });
-  const [generation, setGeneration] = React.useState(0);
-  const [isRunning, setIsRunning] = React.useState(() =>
-    typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  const [speedMs, setSpeedMs] = React.useState(720);
+  const featured = FEATURED_ELEMENTARY_RULES.find((item) => item.rule === selectedRule);
+  const [start, setStart] = React.useState<ElementaryStart>(featured?.start ?? 'single');
+  const [speed, setSpeed] = React.useState(1);
+  const workspaceRef = React.useRef<HTMLElement>(null);
   const [ruleSearch, setRuleSearch] = React.useState('');
   const [searchMessage, setSearchMessage] = React.useState('');
-  const [isPageVisible, setIsPageVisible] = React.useState(() =>
-    typeof document === 'undefined' || !document.hidden,
-  );
-
   const visibleRules = React.useMemo(() => {
     const query = ruleSearch.trim();
     const rules = Array.from({ length: ELEMENTARY_RULE_COUNT }, (_, rule) => rule);
     return query ? rules.filter((rule) => String(rule).includes(query)) : rules;
   }, [ruleSearch]);
-
-  React.useEffect(() => {
-    if (!isRunning || !isPageVisible) return undefined;
-    const intervalId = window.setInterval(() => {
-      setGeneration((currentGeneration) => currentGeneration + 1);
-    }, speedMs);
-
-    return () => window.clearInterval(intervalId);
-  }, [isPageVisible, isRunning, speedMs]);
-
-  React.useEffect(() => {
-    const handleVisibilityChange = () => setIsPageVisible(!document.hidden);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
-  }, []);
-
-  React.useEffect(() => {
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleReducedMotion = () => {
-      if (reducedMotionQuery.matches) setIsRunning(false);
-    };
-    reducedMotionQuery.addEventListener('change', handleReducedMotion);
-    return () => reducedMotionQuery.removeEventListener('change', handleReducedMotion);
-  }, []);
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -821,11 +578,16 @@ export const CellularAutomataLabFullPage: React.FC<{
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
   }, [selectedRule]);
 
-  const selectRule = (rule: number) => {
+  const selectRule = React.useCallback((rule: number) => {
     setSelectedRule(rule);
-    setGeneration(0);
+    setStart(FEATURED_ELEMENTARY_RULES.find((item) => item.rule === rule)?.start ?? 'single');
     setSearchMessage('');
-  };
+    // the picture is above the rule wall; bring it back when it is out of sight
+    const workspace = workspaceRef.current;
+    if (workspace && workspace.getBoundingClientRect().top < 0) {
+      workspace.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+  }, []);
 
   const jumpToRule = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -842,101 +604,8 @@ export const CellularAutomataLabFullPage: React.FC<{
     setRuleSearch('');
   };
 
-  const ruleBrowser = (
-    <>
-      <div className="cellular-rule-browser-head">
-        <div>
-          <p className="elementary-rule-label">{isZh ? '规则浏览器' : 'Rule browser'}</p>
-          <strong>{visibleRules.length} / {ELEMENTARY_RULE_COUNT}</strong>
-        </div>
-        <form className="cellular-rule-search" onSubmit={jumpToRule}>
-          <label htmlFor="cellular-rule-search">{isZh ? '跳到规则' : 'Jump to rule'}</label>
-          <div>
-            <input
-              id="cellular-rule-search"
-              value={ruleSearch}
-              onChange={(event) => {
-                setRuleSearch(event.target.value.replace(/\D/g, '').slice(0, 3));
-                setSearchMessage('');
-              }}
-              inputMode="numeric"
-              autoComplete="off"
-              placeholder="0–255"
-            />
-            <button type="submit">{isZh ? '前往' : 'Go'}</button>
-          </div>
-          <span className="cellular-rule-search-message" role="status">{searchMessage}</span>
-        </form>
-      </div>
-
-      <div className="elementary-featured-rules" aria-label={isZh ? '常见规则' : 'Featured rules'}>
-        {FEATURED_ELEMENTARY_RULES.map((rule) => (
-          <button
-            key={rule}
-            type="button"
-            className={selectedRule === rule ? 'is-selected' : ''}
-            onClick={() => selectRule(rule)}
-            aria-label={isZh ? `精选 Rule ${rule}` : `Featured Rule ${rule}`}
-            aria-pressed={selectedRule === rule}
-          >
-            Rule {rule}
-          </button>
-        ))}
-      </div>
-
-      <div className="cellular-rule-scroll">
-        <div className="elementary-rule-index" aria-label={isZh ? '一维元胞自动机规则列表' : 'Elementary cellular automata rule list'}>
-          {visibleRules.map((rule) => (
-            <ElementaryRuleThumb key={rule} rule={rule} selected={selectedRule === rule} onSelect={selectRule} />
-          ))}
-        </div>
-      </div>
-    </>
-  );
-
-  const playbackControls = (
-    <>
-      <div className="cellular-playback-actions">
-        <button type="button" className="conway-control-button" onClick={() => setIsRunning((value) => !value)}>
-          {isRunning ? <Pause size={16} /> : <Play size={16} />}
-          <span>{isRunning ? (isZh ? '暂停' : 'Pause') : isZh ? '运行' : 'Run'}</span>
-        </button>
-        <button
-          type="button"
-          className="conway-control-button conway-control-button-muted"
-          onClick={() => setGeneration((currentGeneration) => currentGeneration + 1)}
-          disabled={isRunning}
-        >
-          <ArrowRight size={16} />
-          <span>{isZh ? '单步' : 'Step'}</span>
-        </button>
-        <button
-          type="button"
-          className="conway-control-button conway-control-button-muted"
-          onClick={() => setGeneration(0)}
-        >
-          <RotateCcw size={16} />
-          <span>{isZh ? '重置' : 'Reset'}</span>
-        </button>
-      </div>
-      <div className="cellular-speed-group" aria-label={isZh ? '播放速度' : 'Playback speed'}>
-        {[{ label: '0.5×', value: 1440 }, { label: '1×', value: 720 }, { label: '2×', value: 360 }].map((speed) => (
-          <button
-            key={speed.value}
-            type="button"
-            className={speedMs === speed.value ? 'is-selected' : ''}
-            aria-pressed={speedMs === speed.value}
-            onClick={() => setSpeedMs(speed.value)}
-          >
-            {speed.label}
-          </button>
-        ))}
-      </div>
-    </>
-  );
-
   return (
-    <div className="page-shell conway-page min-h-screen selection:bg-eden-mint/30 selection:text-stone-900">
+    <div className="page-shell conway-page cellular-lab-page min-h-screen selection:bg-eden-mint/30 selection:text-stone-900">
       <main className="conway-rules-page">
         <div className="conway-rules-shell">
           <div className="conway-rules-topbar">
@@ -961,7 +630,7 @@ export const CellularAutomataLabFullPage: React.FC<{
           <header className="conway-rules-header">
             <div className="conway-rules-identity">
               <div className="conway-rules-app-icon">
-                <ProjectsCrmCssIcon label={isZh ? "Conway's Game of Life CSS app 图标" : "Conway's Game of Life CSS app icon"} />
+                <ElementaryRulePattern rule={90} width={31} height={16} className="cellular-lab-icon" />
               </div>
               <div className="conway-rules-copy">
                 <p className="conway-kicker">One-dimensional rule explorer</p>
@@ -970,20 +639,102 @@ export const CellularAutomataLabFullPage: React.FC<{
                 </h1>
                 <p className="conway-rules-subtitle">
                   {isZh
-                    ? '探索全部 256 个一维元胞自动机规则：每个 8-bit 规则，都会长成不同的黑白秩序。'
-                    : 'Explore all 256 elementary cellular automata: each 8-bit rule grows into a different black-and-white order.'}
+                    ? '每一行由上一行决定。规则只有 256 条，看它们各自长成什么。'
+                    : 'Start with one row of cells. Each row decides the next. There are only 256 such rules; watch what each one grows into.'}
                 </p>
               </div>
             </div>
           </header>
 
-          <ElementaryRuleViewer
-            rule={selectedRule}
-            generation={generation}
-            language={language}
-            ruleBrowser={ruleBrowser}
-            playbackControls={playbackControls}
-          />
+          <section className="cellular-lab-workspace" ref={workspaceRef} aria-label={isZh ? `Rule ${selectedRule} 实验台` : `Rule ${selectedRule} workspace`}>
+            <div className="cellular-lab-picks" role="group" aria-label={isZh ? '先看这四条' : 'Start with these four'}>
+              {FEATURED_ELEMENTARY_RULES.map((item) => (
+                <button
+                  key={item.rule}
+                  type="button"
+                  className={selectedRule === item.rule ? 'is-selected' : undefined}
+                  aria-pressed={selectedRule === item.rule}
+                  onClick={() => selectRule(item.rule)}
+                >
+                  <b>{item.rule}</b>
+                  <span>{item.name[language]}</span>
+                </button>
+              ))}
+            </div>
+
+            <ElementaryRuleStage
+              key={`${selectedRule}-${start}`}
+              rule={selectedRule}
+              start={start}
+              onStartChange={setStart}
+              speed={speed}
+              onSpeedChange={setSpeed}
+              language={language}
+              theme={theme}
+            />
+
+            <div className="cellular-lab-reading">
+              <div className="cellular-lab-look">
+                <h2>Rule {selectedRule}{featured ? ` · ${featured.name[language]}` : ''}</h2>
+                <p>
+                  {featured
+                    ? featured.look[language]
+                    : isZh
+                      ? '这条规则的全部内容就是那张八格的表。换成「随机一行」再长一次，看它是安静下来、重复，还是乱下去。'
+                      : 'The eight answers in the table are all there is to it. Try it from a random row as well: does it go quiet, repeat, or stay messy?'}
+                </p>
+                <a href={essayHrefs[featured?.essay ?? 'rules256']} className="conway-lab-link">
+                  <span>{isZh ? '想知道更多' : 'Read more'}</span>
+                  <strong>
+                    {featured?.essay === 'rule30'
+                      ? isZh ? 'Rule 30：一行逻辑，永远安定不下来' : 'Rule 30: one line of logic that never settles'
+                      : isZh ? '256 条规则，每条一个 byte' : '256 rules, one byte each'}
+                    <ArrowRight size={16} />
+                  </strong>
+                </a>
+              </div>
+              <ElementaryRuleTable rule={selectedRule} language={language} />
+              <details className="iching-rule-details">
+                <summary>
+                  <span>{isZh ? '延伸：对应到易经六十四卦（实验性）' : 'Further: an experimental I Ching mapping'}</span>
+                  <span aria-hidden>+</span>
+                </summary>
+                <IChingRuleReadout rule={selectedRule} language={language} />
+              </details>
+            </div>
+          </section>
+
+          <section className="cellular-rule-wall" aria-labelledby="cellular-rule-wall-title">
+            <div className="cellular-rule-wall-head">
+              <div>
+                <h2 id="cellular-rule-wall-title">{isZh ? '全部 256 条规则' : 'All 256 rules'}</h2>
+                <p>{isZh ? '每一张都从同一格开始。点一张，看它长大。' : 'Every tile starts from the same single cell. Pick one to watch it grow.'}</p>
+              </div>
+              <form className="cellular-rule-search" onSubmit={jumpToRule}>
+                <label htmlFor="cellular-rule-search">{isZh ? '跳到规则' : 'Jump to rule'}</label>
+                <div>
+                  <input
+                    id="cellular-rule-search"
+                    value={ruleSearch}
+                    onChange={(event) => {
+                      setRuleSearch(event.target.value.replace(/\D/g, '').slice(0, 3));
+                      setSearchMessage('');
+                    }}
+                    inputMode="numeric"
+                    autoComplete="off"
+                    placeholder="0–255"
+                  />
+                  <button type="submit">{isZh ? '前往' : 'Go'}</button>
+                </div>
+                <span className="cellular-rule-search-message" role="status">{searchMessage}</span>
+              </form>
+            </div>
+            <div className="elementary-rule-index">
+              {visibleRules.map((rule) => (
+                <ElementaryRuleThumb key={rule} rule={rule} selected={selectedRule === rule} onSelect={selectRule} />
+              ))}
+            </div>
+          </section>
         </div>
       </main>
     </div>
