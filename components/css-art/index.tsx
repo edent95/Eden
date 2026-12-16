@@ -397,6 +397,14 @@ export const ProjectsScriptureCssIcon: CssArtComponent = ({ label }) => (
   </div>
 );
 
+export const ProjectsDoor80CssIcon: CssArtComponent = ({ label }) => (
+  <div className="projects-card-icon projects-door80-css-icon" role="img" aria-label={label}>
+    <span className="projects-door80-frame" />
+    <span className="projects-door80-light" />
+    <span className="projects-door80-leaf" />
+  </div>
+);
+
 export const ProjectsMiyaCssIcon: CssArtComponent = ({ label }) => (
   <div className="projects-card-icon projects-miya-css-icon" role="img" aria-label={label}>
     <span className="projects-miya-ring" />

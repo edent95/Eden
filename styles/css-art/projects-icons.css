@@ -1745,3 +1745,40 @@
     animation: none !important;
   }
 }
+
+/* 第八十扇门：夜蓝底，一扇没关好的拱门，门缝的暖光一开一合 */
+.projects-door80-css-icon {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #10162a;
+}
+.projects-door80-frame,
+.projects-door80-light,
+.projects-door80-leaf {
+  position: absolute;
+  left: 32%;
+  bottom: 18%;
+  width: 36%;
+  height: 58%;
+  border-radius: 999px 999px 0 0;
+}
+.projects-door80-frame { left: 28%; width: 44%; height: 62%; background: #2b3352; }
+.projects-door80-light { background: #ffd792; box-shadow: 0 0 22px rgb(255 215 146 / 0.45); }
+.projects-door80-leaf {
+  background: #0b0f1d;
+  transform-origin: left center;
+  animation: projects-door80-breathe 5.2s ease-in-out infinite;
+}
+:root[data-theme="dark"] .projects-door80-css-icon {
+  box-sizing: border-box;
+  border: 1px solid #2b3352;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.3);
+}
+@keyframes projects-door80-breathe {
+  0%, 100% { transform: scaleX(0.86); }
+  50% { transform: scaleX(0.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-door80-leaf { animation: none !important; transform: scaleX(0.8); }
+}

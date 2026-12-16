@@ -64,6 +64,7 @@ import {
   ProjectsLifeOsCssIcon,
   ProjectsMiyaCssIcon,
   ProjectsScriptureCssIcon,
+  ProjectsDoor80CssIcon,
   ProjectsPokerCssIcon,
   ProjectsPukimonCssIcon,
   WikiBackgroundMusicCssIcon,
@@ -719,6 +720,27 @@ export const cssArtRegistry: readonly CssArtRegistryItem[] = [
     copy: {
       en: 'The same mark as scripture.eden-tan.com: a dark tile with three lines of text; the Mint middle line fills in as if being read.',
       zh: '与 scripture.eden-tan.com 同一个标志：深色方块上三行经文，中间那行 Mint 像正在读一样从左往右填满。',
+    },
+  },
+  {
+    id: 'projects-door-80',
+    title: 'The Eightieth Door',
+    projectTitle: 'The Eightieth Door',
+    category: 'project-icon',
+    sourceRoute: '/projects',
+    ratio: '1:1',
+    background: 'framed',
+    supportsDarkMode: true,
+    supportsReducedMotion: true,
+    cssFile: 'styles/css-art/projects-icons.css',
+    Component: ProjectsDoor80CssIcon,
+    label: {
+      en: 'The Eightieth Door: an arched door left ajar CSS app icon',
+      zh: '第八十扇门：一扇没关好的拱门 CSS app 图标',
+    },
+    copy: {
+      en: 'A dark arched door on a night-blue tile; the warm light in the gap widens and narrows as if the door is breathing.',
+      zh: '夜蓝底上一扇深色拱门，门缝里的暖光一开一合，像门在呼吸。',
     },
   },
   {
