@@ -62,7 +62,7 @@ export type RouteSeo = {
  * Fallback freshness date for routes without their own `dateModified`, and the
  * homepage's dateModified. Bump when a sitewide SEO-visible change lands.
  */
-export const SITE_CONTENT_LASTMOD = '2026-12-16';
+export const SITE_CONTENT_LASTMOD = '2026-12-21';
 
 /** Every share image is 1200×630 JPEG. `site` is the classic root-level `og-image.jpg`. */
 export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLanguage, string> }> = {
@@ -538,6 +538,24 @@ export const ROUTE_SEO: RouteSeo[] = [
     desc: {
       en: 'Twelve one-minute videos and one long video a month, with rounds of edits, in three plans from RM 3,000.',
       zh: '每月 12 支 1 分钟视频加 1 支长视频，每支可修改，三个配套 RM 3,000 起。',
+    },
+    og: 'site',
+  },
+  {
+    // Unlisted plan (2026-12-21): a Malaysian tattoo guide, written for a friend; reached by link only.
+    path: '/for/inkfind',
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+    priority: '0.1',
+    index: false,
+    sitemap: false,
+    title: {
+      en: 'A tattoo guide for Malaysia: plan',
+      zh: '马来西亚纹身指南：方案',
+    },
+    desc: {
+      en: 'Six style families, prices in the open in three layers, and seven rules an artist must meet before being listed.',
+      zh: '六大类风格、三层价钱透明做法，以及师傅入驻前要过的七条标准。',
     },
     og: 'site',
   },
