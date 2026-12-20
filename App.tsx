@@ -57,6 +57,7 @@ const IGamingHubPage = React.lazy(() => import('./components/IGamingHubPage'));
 const IGamingCasesPage = React.lazy(() => import('./components/IGamingCasesPage'));
 const IGamingResumePage = React.lazy(() => import('./components/IGamingResumePage'));
 const ArzumyAdvisorPage = React.lazy(() => import('./pages/ArzumyAdvisorPage'));
+const InkfindPlanPage = React.lazy(() => import('./pages/InkfindPlanPage'));
 const SocialVideoProposalPage = React.lazy(() => import('./pages/SocialVideoProposalPage'));
 const JijuAutopilotPage = React.lazy(() => import('./pages/JijuAutopilotPage'));
 const IGamingAutopilotPage = React.lazy(() => import('./pages/IGamingAutopilotPage'));
@@ -342,6 +343,7 @@ const App: React.FC = () => {
   const isIGamingResumePage = pathWithoutBase === '/igaming/resume';
   const isArzumyAdvisorPage = pathWithoutBase === '/for/arzumy';
   const isSocialVideoProposalPage = pathWithoutBase === '/for/social-video';
+  const isInkfindPlanPage = pathWithoutBase === '/for/inkfind';
   // Moved to Asia iGaming (2026-11-25). One literal per path: the route harness reads these, it does
   // not resolve the `movedTo` entries in seo-routes.ts. `index.tsx` already called
   // `location.replace()` before this renders; MovedPage is only the visible fallback link.
@@ -783,6 +785,26 @@ const App: React.FC = () => {
         <ArzumyAdvisorPage
           language={language}
           jijuHref={fullPageHref}
+          controls={
+            <HeaderControls
+              language={language}
+              setLanguage={setLanguage}
+              themePreference={themePreference}
+              theme={theme}
+              setThemePreference={setThemePreference}
+            />
+          }
+        />
+      </React.Suspense>
+    );
+  }
+
+  if (isInkfindPlanPage) {
+    return (
+      <React.Suspense fallback={<main className="min-h-screen" aria-busy="true" />}>
+        <InkfindPlanPage
+          language={language}
+          homeHref={homeHref}
           controls={
             <HeaderControls
               language={language}
