@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowLeft, Check, X } from 'lucide-react';
 import { useCountUp } from '../components/ProductStorePage';
 import type { Language } from '../app/shared';
+import { InkBanner, Spot, StyleSpecimen, type SpecimenKind, type SpotKind } from '../components/inkfind/InkfindArt';
+import { AdmissionFlow, CareFigure, JourneyFigure, PhotoFigure, SizeFigure, useInView, useReveal, type T } from '../components/inkfind/InkfindFigures';
 
 /**
  * `/for/inkfind` (2026-12-21) — an unlisted plan for a Malaysian tattoo guide, written for a friend
@@ -14,9 +16,12 @@ import type { Language } from '../app/shared';
  * and labelled as such. They are placeholders until real prices from the friend's network replace them.
  * The durability dots are general tendencies, not measurements, and the caption says so.
  * Styles: styles/pages/inkfind.css, colours from the product page tokens (.eden-product-page).
+ * 2026-12-21, second pass: illustrations and moving figures (components/inkfind/, styles/pages/
+ * inkfind-art.css) following the system-story skill: banner, a drawn specimen per style family with a
+ * fresh / years-later switch, the reader's path, what a price covers, sizes at true scale, an aftercare
+ * phone, an admission flow chart that plays three invented applications, photo rules, and a glossary.
+ * The ageing switch, care stages and warning signs are general practice, labelled as illustration.
  */
-
-type T = { en: string; zh: string };
 
 const STATS: { value: number; unit: T; text: T }[] = [
   { value: 6, unit: { en: 'families', zh: '大类' }, text: { en: 'of styles, instead of a list of twenty', zh: '风格，不列二十种' } },
@@ -50,8 +55,9 @@ const KEEP: { from: T; keep: T; drop: T }[] = [
 ];
 
 /** `ages`: 1 = fades or blurs soonest, 3 = holds longest. A general tendency, not a measurement. */
-const FAMILIES: { name: T; includes: T; ages: 1 | 2 | 3; agesText: T; price: T; check: T }[] = [
+const FAMILIES: { kind: SpecimenKind; name: T; includes: T; ages: 1 | 2 | 3; agesText: T; price: T; check: T }[] = [
   {
+    kind: 'fine',
     name: { en: 'Fine line', zh: '细线类' },
     includes: { en: 'Fine line, minimal, small lettering, micro realism', zh: 'Fine line、极简、小字、微写实' },
     ages: 1,
@@ -60,6 +66,7 @@ const FAMILIES: { name: T; includes: T; ages: 1 | 2 | 3; agesText: T; price: T; 
     check: { en: 'Photos healed for a year or more', zh: '愈合一年以上的照片' },
   },
   {
+    kind: 'black',
     name: { en: 'Black and grey', zh: '黑灰类' },
     includes: { en: 'Blackwork, black-and-grey realism, dotwork, geometric, mandala', zh: 'Blackwork、黑灰写实、点刺、几何、曼陀罗' },
     ages: 3,
@@ -68,6 +75,7 @@ const FAMILIES: { name: T; includes: T; ages: 1 | 2 | 3; agesText: T; price: T; 
     check: { en: 'Clean shading, even solid black', zh: '渐层干不干净、大面积黑色匀不匀' },
   },
   {
+    kind: 'oriental',
     name: { en: 'Oriental', zh: '东方类' },
     includes: { en: 'Japanese (dragon, koi), Chinese deities, calligraphy, brushwork', zh: '日式（龙、鲤鱼）、中式神像、书法、Brushwork' },
     ages: 3,
@@ -76,6 +84,7 @@ const FAMILIES: { name: T; includes: T; ages: 1 | 2 | 3; agesText: T; price: T; 
     check: { en: 'Composition that follows the body; original drawing', zh: '构图是否顺着身体走、是否原创' },
   },
   {
+    kind: 'western',
     name: { en: 'Western traditional', zh: '西式传统类' },
     includes: { en: 'Old school, neo-traditional', zh: 'Old school、Neo-traditional' },
     ages: 3,
@@ -84,6 +93,7 @@ const FAMILIES: { name: T; includes: T; ages: 1 | 2 | 3; agesText: T; price: T; 
     check: { en: 'Steady lines, saturated colour', zh: '线条稳不稳、颜色饱不饱' },
   },
   {
+    kind: 'colour',
     name: { en: 'Colour', zh: '彩色类' },
     includes: { en: 'Colour realism, watercolour, illustrative', zh: '彩色写实、水彩、插画风' },
     ages: 2,
@@ -92,6 +102,7 @@ const FAMILIES: { name: T; includes: T; ages: 1 | 2 | 3; agesText: T; price: T; 
     check: { en: 'How colour sits on darker skin', zh: '肤色较深时的上色效果' },
   },
   {
+    kind: 'hand',
     name: { en: 'Traditional handwork', zh: '传统手工类' },
     includes: { en: 'Borneo Iban hand-tapping, Sak Yant, hand-poke', zh: '婆罗洲 Iban 手敲、Sak Yant、Hand-poke' },
     ages: 2,
@@ -187,37 +198,40 @@ const SOURCES: { label: string; href: string }[] = [
   { label: 'The Borneo Post (2023): reclaiming one’s culture on skin', href: 'https://www.theborneopost.com/2023/04/28/reclaiming-ones-culture-on-skin/' },
 ];
 
-const rm = (value: number) => `RM ${value.toLocaleString('en-US')}`;
-
-/** Items step in one after another, once, when the list scrolls into view (end state under reduced motion). */
-const useReveal = (ref: React.RefObject<HTMLElement | null>, count: number, gap = 240) => {
-  const [shown, setShown] = React.useState(0);
-  React.useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      setShown(count);
-      return;
-    }
-    let timer = 0;
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      let n = 0;
-      timer = window.setInterval(() => {
-        n += 1;
-        setShown(n);
-        if (n >= count) window.clearInterval(timer);
-      }, gap);
-    }, { threshold: 0.2 });
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      window.clearInterval(timer);
-    };
-  }, [ref, count, gap]);
-  return shown;
+/** How much a style blurs and fades in the years-later view: an illustration of `ages`, not a measurement. */
+const AGING: Record<1 | 2 | 3, { blur: string; opacity: number }> = {
+  1: { blur: '0.9px', opacity: 0.5 },
+  2: { blur: '0.5px', opacity: 0.7 },
+  3: { blur: '0.2px', opacity: 0.9 },
 };
+
+const INCLUDES: { kind: SpotKind; title: T; text: T }[] = [
+  { kind: 'design', title: { en: 'Design fee', zh: '设计费' }, text: { en: 'Is the drawing included, and is it charged if the tattoo does not go ahead?', zh: '画稿算不算在内；最后没纹的话收不收。' } },
+  { kind: 'changes', title: { en: 'Rounds of changes', zh: '改稿次数' }, text: { en: 'How many are free, and what a further round costs.', zh: '免费改几次，再改怎么算。' } },
+  { kind: 'touchup', title: { en: 'Touch-up', zh: '补色' }, text: { en: 'How long after healing it is free, and what is not covered.', zh: '愈合后多久之内免费补，哪些情况不包。' } },
+  { kind: 'deposit', title: { en: 'Deposit', zh: '订金' }, text: { en: 'How much, whether it counts towards the total, and what happens on a reschedule or a cancellation.', zh: '收多少、抵不抵总价、改期和取消怎么处理。' } },
+];
+
+const WARNS: T[] = [
+  { en: 'A price far below the minimum charge other studios in the city quote.', zh: '价钱远低于同城其他店的最低消费。' },
+  { en: 'Only fresh photos; no healed ones on request.', zh: '只有刚纹好的照片，要愈合照拿不出来。' },
+  { en: 'Needles and ink cups are not unwrapped in front of you.', zh: '针和墨杯不是当着你的面拆封。' },
+  { en: 'No written deposit or touch-up rule, and pressure to decide today.', zh: '订金和补色没有书面规则，还催你当天决定。' },
+  { en: 'A portfolio identical to someone else’s pictures.', zh: '作品集和别人的图一模一样。' },
+];
+
+const GLOSSARY: { term: T; text: T }[] = [
+  { term: { en: 'Flash', zh: 'Flash（现成图稿）' }, text: { en: 'A design the artist drew in advance. Usually a fixed price.', zh: '师傅事先画好的图，照着纹，价钱通常固定。' } },
+  { term: { en: 'Custom', zh: 'Custom（定制）' }, text: { en: 'Designed from your idea. Usually needs a deposit or a design fee.', zh: '按你的想法从头设计，通常要订金或设计费。' } },
+  { term: { en: 'Freehand', zh: 'Freehand（手绘上稿）' }, text: { en: 'Drawn straight onto the skin, without a stencil, then tattooed.', zh: '不用转印，直接在皮肤上画稿再纹。' } },
+  { term: { en: 'Session', zh: 'Session（一次）' }, text: { en: 'One sitting. Large pieces take several.', zh: '坐下来纹一次的时间，大件要分好几次。' } },
+  { term: { en: 'Touch-up', zh: 'Touch-up（补色）' }, text: { en: 'Redoing spots that lost ink or broke after healing.', zh: '愈合后把掉色、断线的地方补上。' } },
+  { term: { en: 'Cover-up', zh: 'Cover-up（遮盖）' }, text: { en: 'A new design over an old tattoo. Harder than blank skin, and it costs more.', zh: '用新图盖住旧纹身，比空白皮肤难，也更贵。' } },
+  { term: { en: 'Healed photo', zh: '愈合照' }, text: { en: 'Taken at least four to six weeks later, when the real result shows.', zh: '纹完至少四到六周后拍的，才看得出真实效果。' } },
+  { term: { en: 'Second skin', zh: '保护膜（Second skin）' }, text: { en: 'The clear breathable film put on afterwards. The artist says when it comes off.', zh: '纹完贴的透明透气膜，几时拆听师傅的。' } },
+];
+
+const rm = (value: number) => `RM ${value.toLocaleString('en-US')}`;
 
 const Stat: React.FC<{ item: (typeof STATS)[number]; lang: Language }> = ({ item, lang }) => {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -275,6 +289,9 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
   const t = (value: T) => value[lang];
   const tr = (en: string, zh: string) => (isZh ? zh : en);
 
+  const bannerRef = React.useRef<HTMLElement>(null);
+  const bannerSeen = useInView(bannerRef, 0.35);
+  const [aged, setAged] = React.useState(false);
   const familiesRef = React.useRef<HTMLOListElement>(null);
   const flowRef = React.useRef<HTMLOListElement>(null);
   const standardsRef = React.useRef<HTMLOListElement>(null);
@@ -306,6 +323,14 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
           </p>
         </header>
 
+        <figure ref={bannerRef} className="ink-banner">
+          <InkBanner
+            on={bannerSeen}
+            label={tr('A tattoo being drawn on an arm in a studio; beside it a phone shows the piece, its price range and three checks, stamped as verified.', '店里，一只手臂上正在纹一朵花；旁边手机上是这件作品、价钱范围和三项核实，盖着已审核的章。')}
+          />
+          <figcaption>{tr('The studio does the tattoo. The guide says what it is, what it costs and who checked it.', '店里负责纹。指南负责讲清楚：这是什么、多少钱、谁查过。')}</figcaption>
+        </figure>
+
         <section className="ink-stats" aria-label={tr('The plan in three numbers', '方案的三个数字')}>
           {STATS.map((item) => <Stat key={item.unit.en} item={item} lang={lang} />)}
         </section>
@@ -331,12 +356,28 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
         </section>
 
         <section className="ink-section">
+          <h2>{tr('How one reader uses it', '一位读者怎么用它')}</h2>
+          <p className="ink-lead">{tr('Each step shows what the reader sees, and under it what has to exist for that to work.', '每一步上面是读者看到的，下面是要让它成立、背后得有的东西。')}</p>
+          <JourneyFigure lang={lang} />
+        </section>
+
+        <section className="ink-section">
           <h2>{tr('Styles: six families, not twenty names', '纹身种类：分 6 大类，不列 20 种')}</h2>
           <p className="ink-lead">{tr('Most people cannot tell twenty styles apart. They do need to know how a style looks years later, whether it is expensive, and what to look for in an artist.', '一般人分不清 20 种风格，但需要知道这种几年后会怎样、贵不贵、该看师傅什么。')}</p>
           <figure className="ink-families-figure" aria-label={FAMILIES.map((f) => `${f.name.en}: ${f.agesText.en}`).join(' ')}>
-            <ol ref={familiesRef} className="ink-families">
+            <div className="ink-age" role="group" aria-label={tr('Fresh or years later', '刚纹好或几年后')}>
+              <p>{tr('Show each one', '看每一类')}</p>
+              <button type="button" className="ink-chip" aria-pressed={!aged} onClick={() => setAged(false)}>{tr('Fresh', '刚纹好')}</button>
+              <button type="button" className="ink-chip" aria-pressed={aged} onClick={() => setAged(true)}>{tr('Years later', '几年后')}</button>
+            </div>
+            <ol ref={familiesRef} className={`ink-families${aged ? ' is-aged' : ''}`}>
               {FAMILIES.map((family, index) => (
-                <li key={family.name.en} className={`ink-family${index < familiesShown ? ' is-in' : ''}`}>
+                <li
+                  key={family.name.en}
+                  className={`ink-family${index < familiesShown ? ' is-in' : ''}`}
+                  style={{ '--age-blur': AGING[family.ages].blur, '--age-op': AGING[family.ages].opacity } as React.CSSProperties}
+                >
+                  <StyleSpecimen kind={family.kind} on={index < familiesShown} />
                   <div className="ink-family-head">
                     <h3>{t(family.name)}</h3>
                     <span className="ink-dots" aria-hidden="true">
@@ -352,7 +393,7 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
                 </li>
               ))}
             </ol>
-            <figcaption>{tr('Dots: how well the style tends to hold over the years (three = longest). A general tendency, not a measurement; artists should correct it.', '圆点：这类风格大致多耐久（三点最耐）。是一般倾向，不是量出来的数，要请师傅校正。')}</figcaption>
+            <figcaption>{tr('The drawings are illustrations of each family, not real tattoos. Dots: how well the style tends to hold over the years (three = longest). “Years later” blurs and fades each drawing by its dots. A general tendency, not a measurement; artists should correct it.', '图是每一类的示意画，不是真实作品。圆点：这类风格大致多耐久（三点最耐）。按「几年后」会照圆点数把图晕开、变淡。是一般倾向，不是量出来的数，要请师傅校正。')}</figcaption>
           </figure>
 
           <h3 className="ink-subhead">{tr('Three things only a Malaysian guide would write', '马来西亚才有的三点')}</h3>
@@ -399,6 +440,26 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
             <figcaption>{tr('Sample. Invented numbers, to show what a priced piece looks like.', '示例。数字是编的，只为示范带价钱的作品长什么样。')}</figcaption>
           </figure>
 
+          <h3 className="ink-subhead">{tr('Four things to ask before comparing two prices', '比两个价钱之前，先问清楚这四样')}</h3>
+          <ul className="ink-includes">
+            {INCLUDES.map((item) => (
+              <li key={item.kind}>
+                <Spot kind={item.kind} />
+                <p><b>{t(item.title)}</b>{t(item.text)}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="ink-subhead">{tr('Signs that a price is too low', '太便宜的警讯')}</h3>
+          <ul className="ink-warns">
+            {WARNS.map((line) => (
+              <li key={line.en}><span className="ink-warn-mark" aria-hidden="true">!</span><span>{t(line)}</span></li>
+            ))}
+          </ul>
+
+          <h3 className="ink-subhead">{tr('How big is 5 cm, 10 cm, palm-sized', '5cm、10cm、手掌大，到底多大')}</h3>
+          <SizeFigure lang={lang} />
+
           <h3 className="ink-subhead">{tr('What is known so far', '目前查到和估的数字')}</h3>
           <PriceBars
             rows={PRICES_SMALL}
@@ -436,6 +497,7 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
             </ol>
             <figcaption>{tr('Illustration of the flow. What comes out of it: reviews from real customers, real prices, and fresh-versus-healed photo pairs.', '流程示意。它产出的东西：真客人的评价、真实成交价、刚纹好和愈合后的对照照片。')}</figcaption>
           </figure>
+          <CareFigure lang={lang} />
           <p className="ink-note">{tr('Why an artist would hand out the card: fewer repeated aftercare questions, healed photos for the portfolio, and reviews that bring new customers. Because the people handing it out are the people being reviewed, the first version shows healed results and price ranges, and sends complaints to the artist privately.', '师傅为什么肯帮忙推：少回答重复的护理问题、拿到愈合照当作品集、真客人的评价带来新客。推的人就是被评的人，所以第一版只公开愈合效果和价钱范围，投诉先私下给师傅。')}</p>
         </section>
 
@@ -453,6 +515,12 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
             </ol>
             <figcaption>{tr('Seven rules, published on the site so anyone can see why an artist is listed. The first artists come from a friend’s network and go through the same seven.', '七条标准公开在网站上，谁都看得到为什么这位师傅被收录。第一批来自朋友的人脉，同样要过这七条。')}</figcaption>
           </figure>
+
+          <h3 className="ink-subhead">{tr('What happens to an application', '一份申请会怎样')}</h3>
+          <AdmissionFlow lang={lang} />
+
+          <h3 className="ink-subhead">{tr('Which photos count', '照片怎么拍才算数')}</h3>
+          <PhotoFigure lang={lang} />
         </section>
 
         <section className="ink-section">
@@ -467,6 +535,18 @@ const InkfindPlanPage: React.FC<{ language: Language; homeHref: string; controls
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="ink-section">
+          <h2>{tr('Eight words worth knowing', '八个值得先知道的词')}</h2>
+          <dl className="ink-glossary">
+            {GLOSSARY.map((row) => (
+              <div key={row.term.en}>
+                <dt>{t(row.term)}</dt>
+                <dd>{t(row.text)}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="ink-section">
