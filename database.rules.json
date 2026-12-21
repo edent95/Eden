@@ -37,6 +37,36 @@
     "homeChatSenders": {
       ".read": false,
       ".write": false
+    },
+    "scriptureSync": {
+      "$code": {
+        ".read": "$code.matches(/^[0-9abcdefghjkmnpqrstvwxyz]{20}$/)",
+        "p": {
+          "$book": {
+            "$ch": {
+              ".write": "$code.matches(/^[0-9abcdefghjkmnpqrstvwxyz]{20}$/) && $book.matches(/^[a-z0-9-]+$/) && $book.length <= 60 && $ch.matches(/^c[0-9]{1,3}$/) && newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 9999 && (!data.exists() || newData.val() >= data.val())"
+            }
+          }
+        },
+        "l": {
+          "$book": {
+            ".write": "$code.matches(/^[0-9abcdefghjkmnpqrstvwxyz]{20}$/) && $book.matches(/^[a-z0-9-]+$/) && $book.length <= 60 && newData.exists() && (!data.exists() || newData.child('t').val() >= data.child('t').val())",
+            ".validate": "newData.hasChildren(['ch', 'v', 't'])",
+            "ch": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 999"
+            },
+            "v": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 9999"
+            },
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 86400000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
     }
   }
 }
