@@ -2,11 +2,11 @@
 project: Eden
 title: eden
 status: done
-updated: '2026-09-14'
+updated: '2026-12-22'
 log_format: rag-v1
 log_includes:
   - logs/2026-*.md
-progress: 0
+progress: 100
 tags: []
 milestones: []
 objective: "给别人一个震撼的第一印象,让人看到我的作品集、品味、创意和技术。"
