@@ -19,6 +19,7 @@ export const KALEIDO_ROUTES: Record<string, KaleidoSpec | null> = {
   '/dr-racing': C({ primary: { kind: 'hypo', R: 9, r: 4, d: 6 }, family: { kind: 'epi', R: 4, r: 1, d: 1.5 }, copies: 8 }),
   '/poker': C({ primary: { kind: 'epi', R: 7, r: 4, d: 6 }, family: { kind: 'hypo', R: 11, r: 3, d: 5 }, copies: 5 }),
   '/life-os': C({ primary: { kind: 'hypo', R: 11, r: 4, d: 7 }, family: { kind: 'epi', R: 5, r: 2, d: 2 }, copies: 6 }),
+  '/door-80': C({ primary: { kind: 'epi', R: 8, r: 5, d: 6 }, family: { kind: 'hypo', R: 10, r: 3, d: 2 }, copies: 8 }),
   '/jiju-pet': C({ primary: { kind: 'hypo', R: 8, r: 5, d: 5 }, family: { kind: 'epi', R: 3, r: 1, d: 1.2 }, copies: 9 }),
   '/jiju-revamp': C({ primary: { kind: 'rose', k: 4, n: 7 }, family: { kind: 'hypo', R: 7, r: 3, d: 2 }, copies: 6 }),
   '/brand-guide': C({ primary: { kind: 'epi', R: 9, r: 4, d: 7 }, family: { kind: 'hypo', R: 5, r: 3, d: 1.5 }, copies: 7 }),

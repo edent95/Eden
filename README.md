@@ -110,6 +110,7 @@ npm run preview
 - `/notes` — Eden 发布的文章与 Build Notes 归档
 - `/notes/:slug` — Eden 原创 synthesis note 独立文章页
 - `/life-os` — 人生 RPG 能力系统 / Life OS 角色档案页
+- `/door-80` — 《第八十扇门》小说介绍页（照产品页格式，不署名）：故事、三条规矩、第 1 章怎么走（动态图）、九扇已打开的门（各连一章），第 1 章用 iframe 直接放进页面；「打开小说」去 https://lalilulaping.com/（英文 `/en/`）。小说公开新章时改 `components/Door80Figures.tsx` 的 `DOOR80_CHAPTERS` 与 `seo-routes.ts` / `seo-static-content.ts` 里的章数
 - `/pukimon` — Pukimon 游戏页（照 `/life-os` 的产品页格式）：目标是完成小时候梦想中的宝可梦对战游戏。顶部舞台放 B 站同人动画（自动静音播放，用播放器自己的音量键开声音），页面最底部 `#play` 是能玩的公开版（原创角色、不用登录；电脑对打的演示，点「开始」全屏开打）；「立即开玩」去只给朋友的完整版 pukimon.eden-tan.com（Google 登录）；noindex，不进 sitemap，不放进「你可能也会喜欢」。旧的 `/daja`、`/zh/daja` 会自动换到 `/pukimon/`、`/zh/pukimon/`（`App.tsx` 里的别名，同 `/analog-tech`）。公开版游戏包 `public/pukimon/`（`bond-arena.js` + `assets/`）由 Pukimon 项目 `npm run public:build && npm run embed:build -- --src public --out <Eden>/public/pukimon` 产出后提交；接口见 `services/pukimonGame.ts`
 - `/life` — Life 视频页（隐藏直达页；不在首页入口，不进 sitemap，客户端 SEO 设为 noindex）
 - `/brand-guide` — 持续与月度 change log 对齐的 Brand Guide：核心主张、视觉、语气、版式、资产类型、动效与实现规则

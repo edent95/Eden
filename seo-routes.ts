@@ -29,7 +29,7 @@ export type IGamingOgKey = keyof typeof IGAMING_OG_CARDS;
 
 export type OgImageKey =
   | 'site' | 'jiju' | 'etreporthub' | 'dr-racing' | 'poker' | 'film-gallery'
-  | 'life-os' | 'conway' | 'notes' | 'notes-finance' | IGamingOgKey;
+  | 'life-os' | 'door-80' | 'conway' | 'notes' | 'notes-finance' | IGamingOgKey;
 
 export type RouteSeo = {
   path: string;
@@ -62,7 +62,7 @@ export type RouteSeo = {
  * Fallback freshness date for routes without their own `dateModified`, and the
  * homepage's dateModified. Bump when a sitewide SEO-visible change lands.
  */
-export const SITE_CONTENT_LASTMOD = '2026-12-21';
+export const SITE_CONTENT_LASTMOD = '2026-12-22';
 
 /** Every share image is 1200×630 JPEG. `site` is the classic root-level `og-image.jpg`. */
 export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLanguage, string> }> = {
@@ -96,6 +96,10 @@ export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLangua
   'life-os': {
     file: 'og/life-os.jpg',
     alt: { en: 'Life OS: a long-term personal base map banner.', zh: 'Life OS：长期个人底图横幅。' },
+  },
+  'door-80': {
+    file: 'og/door-80.jpg',
+    alt: { en: 'A rainy old street at night; at its end a shop with no sign, lamp lit and door ajar.', zh: '雨夜的老街，街尾一间没有招牌的店亮着灯，门开着一条缝。' },
   },
   conway: {
     file: 'og/conway.jpg',
@@ -225,7 +229,7 @@ export const ROUTE_SEO: RouteSeo[] = [
   {
     path: '/project',
     datePublished: '2026-08-13',
-    dateModified: '2026-09-22',
+    dateModified: '2026-12-22',
     priority: '0.9',
     title: {
       en: 'Projects | Eden Tan',
@@ -946,6 +950,21 @@ export const ROUTE_SEO: RouteSeo[] = [
     desc: {
       en: 'LifeOs locks natal charts, records real life events, and measures the match. Working hypothesis: ~73% of outcomes match the chart; 27% you can change.',
       zh: 'LifeOs 先锁定八套本命系统的命盘，再记录现实里发生的事，量出两者的吻合率。目前的工作假设：约 73% 的结果与命盘吻合，约 27% 是人可以改变命运的空间。',
+    },
+  },
+  {
+    path: '/door-80',
+    datePublished: '2026-12-22',
+    dateModified: '2026-12-22',
+    og: 'door-80',
+    priority: '0.7',
+    title: {
+      en: 'The Eightieth Door | A fantasy novel inside the scriptures',
+      zh: '第八十扇门 | 走进经书里的奇幻小说',
+    },
+    desc: {
+      en: 'About The Eightieth Door: a Penang bookshop with eighty doors, each opening into a scripture, and a girl who must ask the right question. 9 chapters, free.',
+      zh: '《第八十扇门》作品介绍：槟城老街的书店有八十扇门，每扇通一部经书，十三岁的林未要问对问题。已公开 9 章，免费中英双语。',
     },
   },
   {

@@ -23,6 +23,7 @@ export const ProjectHomePage: React.FC<{
   conwayHref: string;
   penneyHref: string;
   lifeOsHref: string;
+  door80Href: string;
   language: Language;
   setLanguage: React.Dispatch<React.SetStateAction<Language>>;
   themePreference: ThemePreference;
@@ -38,6 +39,7 @@ export const ProjectHomePage: React.FC<{
   conwayHref,
   penneyHref,
   lifeOsHref,
+  door80Href,
   language,
   setLanguage,
   themePreference,
@@ -187,8 +189,8 @@ export const ProjectHomePage: React.FC<{
     {
       id: 'door-80',
       name: isZh ? '第八十扇门' : 'The Eightieth Door',
-      href: isZh ? 'https://scripture.eden-tan.com/door-80/1/' : 'https://scripture.eden-tan.com/en/door-80/1/',
-      caption: { en: 'A novel, preview', zh: '长篇小说试读' },
+      href: door80Href,
+      caption: { en: 'A fantasy novel', zh: '长篇奇幻小说' },
       summary: {
         en: 'An original fantasy novel: a bookshop with no sign at the end of an old Penang street, eighty doors that each open into a scripture, and a thirteen-year-old girl who keeps asking.',
         zh: '一部原创奇幻小说：槟城老街尾一间没有招牌的书店，八十扇门各通一部经书，十三岁的林未一扇一扇走进去问。',
