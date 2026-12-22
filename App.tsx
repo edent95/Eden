@@ -45,6 +45,7 @@ import { AboutPage } from './pages/AboutPage';
 import { GoalsPage } from './pages/GoalsPage';
 import { MemePage } from './pages/MemePage';
 import { RiskTerminalPage } from './pages/RiskTerminalPage';
+import { Door80Page } from './pages/Door80Page';
 import { ProjectHomePage } from './pages/ProjectHomePage';
 import { DelayedAboutProfileVideo, HomeCollage } from './app/home-collage';
 import { IGAMING_CASES as igamingCases } from './components/igaming-cases-content';
@@ -202,6 +203,7 @@ const App: React.FC = () => {
   const projectHomeHref = joinBasePath(baseUrl, 'project');
   const miyaHref = joinBasePath(baseUrl, 'project/miya');
   const lifeOsHref = joinBasePath(baseUrl, 'life-os');
+  const door80Href = joinBasePath(baseUrl, 'door-80');
   const igamingHref = joinBasePath(baseUrl, 'igaming');
   // The full guide moved to Asia iGaming (2026-11-25): pages that stayed link to it with an absolute URL.
   const igamingFullHref = asiaIgamingUrl('/guide/', language);
@@ -325,6 +327,7 @@ const App: React.FC = () => {
   const isLifeOsFullPage = pathWithoutBase === '/life-os';
   // 旧的 /daja（Pukimon 公开版的独立页）并进了 /pukimon：照样渲染 /pukimon，上面的 effect 把网址换过去
   const isPukimonFullPage = pathWithoutBase === '/pukimon' || pathWithoutBase === '/daja';
+  const isDoor80Page = pathWithoutBase === '/door-80';
   const isLifeFullPage = pathWithoutBase === '/life';
   const isBrandGuideFullPage = pathWithoutBase === '/brand-guide';
   const isAboutPage = pathWithoutBase === '/about';
@@ -601,6 +604,19 @@ const App: React.FC = () => {
     );
   }
 
+  if (isDoor80Page) {
+    return (
+      <Door80Page
+        baseUrl={baseUrl}
+        language={language}
+        setLanguage={setLanguage}
+        themePreference={themePreference}
+        theme={theme}
+        setThemePreference={setThemePreference}
+      />
+    );
+  }
+
   if (isPukimonFullPage) {
     return (
       <PukimonFullPage
@@ -766,6 +782,7 @@ const App: React.FC = () => {
         conwayHref={conwayHref}
         penneyHref={penneyHref}
         lifeOsHref={lifeOsHref}
+        door80Href={door80Href}
         language={language}
         setLanguage={setLanguage}
         themePreference={themePreference}

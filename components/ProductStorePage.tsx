@@ -76,6 +76,8 @@ export type ProductStorePageProps = {
   play?: { title: EpText; intro: EpText; domain: string; node: React.ReactNode; note?: EpText };
   also?: { href: string; name: string; blurb: EpText; icon: React.ReactNode }[];
   alsoTitle?: EpText;
+  /** false = no "Designed and built by" line in the footer (/door-80 is not signed). */
+  signed?: boolean;
 };
 
 /**
@@ -181,6 +183,7 @@ const ProductStorePage: React.FC<ProductStorePageProps> = ({
   play,
   also = [],
   alsoTitle,
+  signed = true,
 }) => {
   const t = (value: EpText) => (isZh ? value.zh : value.en);
   const [stuck, setStuck] = React.useState(false);
@@ -457,7 +460,7 @@ const ProductStorePage: React.FC<ProductStorePageProps> = ({
             <a href={backHref}>
               <span aria-hidden>←</span> {t(backLabel)}
             </a>
-            <span>{isZh ? '由 Eden Tan 设计与构建' : 'Designed and built by Eden Tan'}</span>
+            {signed && <span>{isZh ? '由 Eden Tan 设计与构建' : 'Designed and built by Eden Tan'}</span>}
           </footer>
         </div>
       </main>

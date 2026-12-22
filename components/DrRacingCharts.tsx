@@ -16,7 +16,7 @@ type Props = { isZh: boolean };
 const pick = (isZh: boolean, text: EpText) => (isZh ? text.zh : text.en);
 
 /** Steps 0..count-1 every `ms` while the element is on screen; reduced motion pins `still`. */
-const useLoopStep = (ref: React.RefObject<HTMLElement | null>, count: number, ms: number, still: number) => {
+export const useLoopStep = (ref: React.RefObject<HTMLElement | null>, count: number, ms: number, still: number) => {
   const [step, setStep] = React.useState(still);
   React.useEffect(() => {
     const node = ref.current;

@@ -34,7 +34,7 @@ const CLUSTERS: Array<{ prefix?: string; paths: string[] }> = [
   {
     paths: [
       '/', '/about', '/project', '/jiju-pet', '/jiju-revamp', '/etreporthub',
-      '/poker', '/film-gallery', '/life-os', '/brand-guide',
+      '/poker', '/film-gallery', '/life-os', '/door-80', '/brand-guide',
       '/archive/soccerking-project',
     ],
   },

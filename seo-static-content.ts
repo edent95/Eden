@@ -339,6 +339,7 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
           ),
         ],
         links: [
+          { label: L('The Eightieth Door: a fantasy novel set inside the scriptures', '第八十扇门：走进经书里的奇幻小说'), href: L('/door-80/', '/zh/door-80/') },
           { label: L('Scripture: plain translations of the classics', 'Scripture：经书白话直译'), href: L('https://scripture.eden-tan.com/en/', 'https://scripture.eden-tan.com/') },
         ],
       },
@@ -820,6 +821,51 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
     ],
   },
 
+  '/door-80': {
+    eyebrow: L('A fantasy novel · Still being written', '长篇奇幻小说 · 连载中'),
+    thesis: L('Eighty doors. Behind each one, a scripture.', '八十扇门，每扇门后面是一部经书。'),
+    sections: [
+      {
+        title: L('The story', '故事'),
+        paragraphs: [
+          L(
+            'At the end of an old street in Penang there is a bookshop with no sign. Inside there are no shelves, only eighty doors, and behind each one is a scripture. Lim Wei is thirteen. Her grandmother has just died, and every adult has a different answer about where she is now, so she goes through the doors and asks the people inside.',
+            '槟城一条老街的尽头，有一间没有招牌的书店。里面没有书架，只有八十扇门，每扇门后面是一部经书。林未十三岁，阿嬷刚过世。「她现在在哪里」，每个大人说的都不一样，她只好走进门里，去问书里的人。',
+          ),
+        ],
+        links: [
+          { label: L('Read the novel at lalilulaping.com', '到 lalilulaping.com 读小说'), href: L('https://lalilulaping.com/en/', 'https://lalilulaping.com/') },
+        ],
+      },
+      {
+        title: L('Three rules behind every door', '进门有三条规矩'),
+        paragraphs: [
+          L(
+            'The people inside can only say what is written in their book, so you have to ask the right question. What is written has happened and cannot be changed. And you have to pay, by writing down something you are completely sure of.',
+            '书里的人只说书里写过的话，问对了才会开口。写过的事，谁也改不了。要付钱，付的是写下一件你百分之百确定的事。',
+          ),
+        ],
+      },
+      {
+        title: L('The doors open so far', '已经打开的门'),
+        paragraphs: [
+          L(
+            'Nine chapters are public, going into eight books: the Katha Upanishad (chapters 1 and 2), The Characteristic of Not-Self, the Discourse to the Kālāmas, the Zhuangzi, Luke chapter 15, the Lotus Sutra, the Book of Ruth and the Bhagavad Gita.',
+            '目前公开九章，走进八部书：《羯陀奥义书》（第 1、2 章）、《无我相经》《卡拉玛经》《庄子·养生主》《路加福音》第 15 章、《法华经·譬喻品》《路得记》《薄伽梵歌》。',
+          ),
+        ],
+      },
+      {
+        title: L('You can always tell what is real scripture', '哪些是原典，哪些是虚构，分得清'),
+        paragraphs: [
+          L(
+            'Lines with a dotted underline come from the plain translations at scripture.eden-tan.com, and tapping one shows the verse. Every chapter ends with two lists: what comes from the book, and what the novel made up. It is fiction, not a translation, and it is free to read in English and Chinese.',
+            '带虚线的话取自 scripture.eden-tan.com 的白话译文，点一下就能看到出自哪一节。每一章最后都有两张清单：哪些出自原典，哪些是小说虚构的。这是虚构小说，不是经文译本；中英双语，免费阅读。',
+          ),
+        ],
+      },
+    ],
+  },
   '/life-os': {
     eyebrow: L('Natal data · Real-life records', '命理数据 · 现实记录'),
     thesis: L('Is fate fixed? Let the data answer.', '命运是不是注定的？让数据来回答。'),
