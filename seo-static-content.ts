@@ -340,7 +340,7 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
         ],
         links: [
           { label: L('The Eightieth Door: a fantasy novel set inside the scriptures', '第八十扇门：走进经书里的奇幻小说'), href: L('/door-80/', '/zh/door-80/') },
-          { label: L('Scripture: plain translations of the classics', 'Scripture：经书白话直译'), href: L('https://scripture.eden-tan.com/en/', 'https://scripture.eden-tan.com/') },
+          { label: L('Scripture: plain translations of the classics', 'Scripture：经书白话直译'), href: L('/scripture/', '/zh/scripture/') },
         ],
       },
       {
@@ -821,6 +821,52 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
     ],
   },
 
+  '/scripture': {
+    eyebrow: L('The classics, in plain words', '经书白话直译'),
+    thesis: L('Read the scriptures and follow them the first time.', '以前的经书，今天读一遍就懂。'),
+    sections: [
+      {
+        title: L('Why it exists', '为什么做'),
+        paragraphs: [
+          L(
+            'Most people have heard of the Heart Sutra, the Tao Te Ching or the Book of Ruth. Far fewer have read one and understood it. The words are old, and the usual translations assume you already know the background. Scripture goes back to the original language and says each passage in words people use today.',
+            '《心经》《道德经》《路得记》，很多人听过，真的读懂的不多。字是古代的字，常见的译本又当你已经懂了背景。Scripture 回到原文，一段一段用今天的话讲出来，要补的背景放在括号里。',
+          ),
+        ],
+        links: [
+          { label: L('Start reading at scripture.eden-tan.com', '到 scripture.eden-tan.com 开始读'), href: L('https://scripture.eden-tan.com/en/', 'https://scripture.eden-tan.com/') },
+        ],
+      },
+      {
+        title: L('What is on the shelves', '收了哪些书'),
+        paragraphs: [
+          L(
+            'There are 84 works: 17 Buddhist sūtras and treatises, 11 texts from the Pali Canon, 4 Hindu classics, 5 Chinese classics, 46 books of the Bible and the complete Quran. They are translated from Sanskrit, Pali, Classical Chinese, Greek, Hebrew and Arabic, and every work has both a Chinese and an English edition.',
+            '一共 84 部：佛经与论书 17 部、巴利文经典 11 部、印度经典 4 部、中国经典 5 部、圣经 46 卷，以及完整的古兰经。译自梵文、巴利文、文言、希腊文、希伯来文和阿拉伯文，每一部都有中文版与英文版。',
+          ),
+        ],
+      },
+      {
+        title: L('Ways to read', '可以怎么读'),
+        paragraphs: [
+          L(
+            'The plain version gives the full text passage by passage with the original alongside. Some chapters also have a story version, retold as scenes with pictures that move as you scroll. Reading is free and needs no account, and the site’s own translations and notes are licensed CC BY 4.0.',
+            '白话版是全文，一段一段对照原文。部分章节另有故事版，写成一幕一幕，画面跟着阅读往下走。免费，不用登录；本站自己的译文与注释以 CC BY 4.0 授权。',
+          ),
+        ],
+      },
+      {
+        title: L('A novel grew out of it', '从这里长出来的小说'),
+        paragraphs: [
+          L(
+            'The Eightieth Door is a fantasy novel whose characters step inside these books. It is fiction and has its own site.',
+            '《第八十扇门》是一部走进这些经书的奇幻小说。它是虚构的，有自己的网站。',
+          ),
+        ],
+        links: [{ label: L('About The Eightieth Door', '《第八十扇门》介绍'), href: L('/door-80/', '/zh/door-80/') }],
+      },
+    ],
+  },
   '/door-80': {
     eyebrow: L('A fantasy novel · Still being written', '长篇奇幻小说 · 连载中'),
     thesis: L('Eighty doors. Behind each one, a scripture.', '八十扇门，每扇门后面是一部经书。'),

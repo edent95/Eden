@@ -29,7 +29,7 @@ export type IGamingOgKey = keyof typeof IGAMING_OG_CARDS;
 
 export type OgImageKey =
   | 'site' | 'jiju' | 'etreporthub' | 'dr-racing' | 'poker' | 'film-gallery'
-  | 'life-os' | 'door-80' | 'conway' | 'notes' | 'notes-finance' | IGamingOgKey;
+  | 'life-os' | 'scripture' | 'door-80' | 'conway' | 'notes' | 'notes-finance' | IGamingOgKey;
 
 export type RouteSeo = {
   path: string;
@@ -96,6 +96,10 @@ export const OG_IMAGES: Record<OgImageKey, { file: string; alt: Record<SeoLangua
   'life-os': {
     file: 'og/life-os.jpg',
     alt: { en: 'Life OS: a long-term personal base map banner.', zh: 'Life OS：长期个人底图横幅。' },
+  },
+  scripture: {
+    file: 'og/scripture.jpg',
+    alt: { en: 'Scripture: the classics translated into plain words.', zh: 'Scripture：经书白话直译。' },
   },
   'door-80': {
     file: 'og/door-80.jpg',
@@ -950,6 +954,21 @@ export const ROUTE_SEO: RouteSeo[] = [
     desc: {
       en: 'LifeOs locks natal charts, records real life events, and measures the match. Working hypothesis: ~73% of outcomes match the chart; 27% you can change.',
       zh: 'LifeOs 先锁定八套本命系统的命盘，再记录现实里发生的事，量出两者的吻合率。目前的工作假设：约 73% 的结果与命盘吻合，约 27% 是人可以改变命运的空间。',
+    },
+  },
+  {
+    path: '/scripture',
+    datePublished: '2026-12-22',
+    dateModified: '2026-12-22',
+    og: 'scripture',
+    priority: '0.7',
+    title: {
+      en: 'Scripture | The classics translated into plain words',
+      zh: 'Scripture | 经书白话直译，读一遍就懂',
+    },
+    desc: {
+      en: 'About Scripture: 84 classics, from the Heart Sutra and Tao Te Ching to the Bible and the Quran, translated from the originals into plain English and Chinese.',
+      zh: 'Scripture 网站介绍：心经、道德经、圣经、古兰经等 84 部经典，从原文逐段译成白话，附原文对照，中英双语，免费阅读。',
     },
   },
   {

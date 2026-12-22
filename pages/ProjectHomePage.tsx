@@ -24,6 +24,7 @@ export const ProjectHomePage: React.FC<{
   penneyHref: string;
   lifeOsHref: string;
   door80Href: string;
+  scriptureHref: string;
   language: Language;
   setLanguage: React.Dispatch<React.SetStateAction<Language>>;
   themePreference: ThemePreference;
@@ -40,6 +41,7 @@ export const ProjectHomePage: React.FC<{
   penneyHref,
   lifeOsHref,
   door80Href,
+  scriptureHref,
   language,
   setLanguage,
   themePreference,
@@ -178,11 +180,11 @@ export const ProjectHomePage: React.FC<{
     {
       id: 'scripture',
       name: 'Scripture',
-      href: 'https://scripture.eden-tan.com/',
-      caption: { en: 'Sanskrit classics, plain', zh: '梵文经典白话' },
+      href: scriptureHref,
+      caption: { en: 'Classics, in plain words', zh: '经书白话直译' },
       summary: {
-        en: 'Buddhist and Sanskrit classics translated into plain, readable language, chapter by chapter, with an engraved illustration for each book.',
-        zh: '佛经与梵文经典的白话直译，逐章对照，每部书配一张版画插图。',
+        en: 'The Heart Sutra, Tao Te Ching, Bhagavad Gita, the Gospels, the Quran and more, translated from the originals into plain language, passage by passage.',
+        zh: '心经、道德经、薄伽梵歌、四福音书、古兰经等，从原文逐段译成今天看得懂的白话。',
       },
       Icon: ProjectsScriptureCssIcon,
     },

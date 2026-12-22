@@ -1,0 +1,46 @@
+/* /scripture page figures (components/ScriptureFigures.tsx). Colours come from the product page's --ep-* tokens. */
+
+.scr-figure {
+  margin: 30px 0 0;
+  padding: 24px 20px 18px;
+  border: 1px solid var(--ep-line);
+  border-radius: var(--ep-radius-sm);
+  background: var(--ep-soft);
+}
+
+.scr-figure figcaption { margin-top: 18px; font-size: 0.86rem; line-height: 1.55; color: var(--ep-muted); }
+.scr-figure figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.scr-shelves,
+.scr-verse { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- 1. shelves ---------- */
+
+.scr-shelves { display: grid; gap: 20px; }
+.scr-shelves a { display: block; color: var(--ep-ink); text-decoration: none; }
+.scr-shelves a:focus-visible { outline: 2px solid var(--ep-primary-outline); outline-offset: 6px; border-radius: 6px; }
+.scr-shelves a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.scr-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.scr-row strong { font-size: 1rem; font-weight: 700; }
+.scr-count { font-size: 0.95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scr-track { display: block; height: 10px; margin: 8px 0 6px; overflow: hidden; border-radius: 5px; background: var(--ep-line); }
+.scr-bar { display: block; height: 100%; border-radius: 5px; background: var(--ep-primary-outline); transform-origin: left center; }
+.scr-books { font-size: 0.86rem; line-height: 1.5; color: var(--ep-muted); }
+
+/* ---------- 2. one verse ---------- */
+
+.scr-verse { display: grid; gap: 20px; }
+.scr-verse li { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.scr-verse li.is-in { opacity: 1; transform: none; }
+.scr-label { font-size: 0.8rem; font-weight: 600; color: var(--ep-muted); }
+.scr-verse p { margin: 4px 0 0; font-size: 1rem; line-height: 1.65; color: var(--ep-muted); overflow-wrap: anywhere; }
+.scr-verse .is-plain p { font-size: 1.2rem; font-weight: 600; color: var(--ep-ink); }
+
+@media (max-width: 640px) {
+  .scr-figure { padding: 20px 16px 16px; }
+  .scr-verse .is-plain p { font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr-verse li { transition: none !important; }
+}
