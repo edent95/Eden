@@ -6,7 +6,7 @@ import { WikiBackgroundMusicCssIcon, WikiButtonFeedbackCssIcon, WikiFirebaseStor
 import { HeaderControls, joinBasePath, resolveAssetPath, type Language, type Theme, type ThemePreference } from '../app/shared';
 import { NotesReadingBar, NotesRecap, renderKeySentences, useNotesReading } from '../components/NotesReading';
 import { NotesStoryboard, extractKeySentence, type NotesStoryFrameData } from '../components/NotesStoryboard';
-import { NotesStoryFilm, type NotesStoryData } from '../components/NotesStoryFilm';
+import { NotesFilm } from '../components/NotesFilm';
 import { useNotesDepth } from '../components/NotesDepth';
 import { NotesGrimoireCover, notesStoryFormula } from '../components/css-art/index';
 import { NotesMathEmblem } from '../components/css-art/notes-math-emblems';
@@ -1130,8 +1130,8 @@ type SiteEssayNote = {
   storySource?: { url: string; label: Record<Language, string> };
   // Optional Notes-format storyboard: one engraved scene per section, same order as `sections`.
   storyboard?: NotesStoryFrameData[];
-  // Optional story version (docs/notes-told-story.md): scenes told like a short story, with a film that follows the reading position.
-  story?: NotesStoryData;
+  // Optional film beside the essay (docs/notes-film.md): one chapter per section, no background, follows the reading position.
+  film?: string;
   // Optional cover scene for the grimoire layout; defaults to the floating book.
   cover?: NotesCoverVariant;
   // Optional reference list. Paragraphs may embed [[n]] tokens that link to the
@@ -1438,16 +1438,7 @@ export const SiteEssayNotePage: React.FC<{
               <span>{isZh ? '一句话结论' : 'Core thesis'}</span>
               <p><mark className="notes-thesis-text">{note.thesis[language]}</mark></p>
             </blockquote>
-            {note.story && (
-              <>
-                <NotesStoryFilm story={note.story} language={language} />
-                <div className="notes-story-divider notes-reveal">
-                  <span>{isZh ? '原文与出处' : 'The full essay'}</span>
-                  <p>{isZh ? '上面是故事版。下面是完整的论证，每个数字都标了来源。' : 'Above is the story version. Below is the full argument, with a source for every figure.'}</p>
-                </div>
-              </>
-            )}
-            {!note.story && note.storyboard && note.storyboard.length === note.sections.length && (
+            {!note.film && note.storyboard && note.storyboard.length === note.sections.length && (
               <NotesStoryboard
                 frames={note.storyboard}
                 titles={titles}
@@ -1457,10 +1448,15 @@ export const SiteEssayNotePage: React.FC<{
                 sectionId={sectionId}
               />
             )}
-            <div className="notes-article-sections">
+            <div className={`notes-article-sections${note.film ? ' has-film' : ''}`}>
+              {note.film && (
+                <aside className="notes-film-rail">
+                  <NotesFilm film={note.film} section={active} total={note.sections.length} language={language} follow />
+                </aside>
+              )}
               {note.sections.map((section, index) => (
                 <section key={section.title.en} id={sectionId(index)} data-note-section className="notes-article-section notes-reveal">
-                  {grimoire && note.storyboard && (
+                  {grimoire && note.storyboard && !note.film && (
                     <div className="ng-margin" aria-hidden>
                       <div className={`ng-medal${active === index ? ' is-reading' : ''}`}>
                         <NotesMathEmblem motif={note.storyboard[index].motif} active={active === index} />
@@ -1470,6 +1466,11 @@ export const SiteEssayNotePage: React.FC<{
                   <div className="notes-article-section-number"><span>{String(index + 1).padStart(2, '0')}</span></div>
                   <div>
                     <h2>{section.title[language]}</h2>
+                    {note.film && (
+                      <div className="notes-film-inline">
+                        <NotesFilm film={note.film} section={index} total={note.sections.length} language={language} />
+                      </div>
+                    )}
                     <div className="notes-article-points">
                       {section.paragraphs[language].map((paragraph, pIndex) => (
                         <p key={paragraph} className="notes-reveal" style={{ '--i': pIndex } as React.CSSProperties}>

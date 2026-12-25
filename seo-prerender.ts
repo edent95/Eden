@@ -271,14 +271,10 @@ export function getStaticRouteContent(route: RouteSeo, language: SeoLanguage): S
       heading: note.title[language],
       summary: note.summary[language],
       thesis: note.thesis[language],
-      // The story version reads first on the page, so it comes first in the static text too.
-      sections: [
-        ...(note.story?.scenes ?? []).map((scene) => ({ title: scene.title[language], paragraphs: scene.paras[language] })),
-        ...note.sections.map((section) => ({
-          title: section.title[language],
-          paragraphs: section.paragraphs[language].map(cleanInlineTokens),
-        })),
-      ],
+      sections: note.sections.map((section) => ({
+        title: section.title[language],
+        paragraphs: section.paragraphs[language].map(cleanInlineTokens),
+      })),
       related: relatedRoutes(route),
     };
   }

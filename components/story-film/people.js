@@ -1,4 +1,4 @@
-// Notes 故事版的演员、道具和镜头（从 scripture 仓库 src/story-film/people.js 搬来）：平涂的人（不画五官），能坐、站、弯腰、伸手、走；镜头能推、拉、摇。规矩在 docs/notes-told-story.md。
+// Notes 片子里的演员（从 scripture 仓库 src/story-film/people.js 搬来）：平涂的人（不画五官），能坐、站、弯腰、伸手、走。规矩在 docs/notes-film.md。
 // 这里加了现代人的穿法：pants 长裤、shoe 鞋、sleeve 长袖、belt 皮带（不垂布头）、tie 领带、collar 衣领、plain 不戴耳环手镯。
 // 每部书自己的人物长相写在 <书>-stage.js，用 cast(K, { 名字: { skin, hair, top, edge, cloth, shade, sash, … } }) 加进来。
 import { TAU, cl, lerp, seeded } from './kit.js';
@@ -6,9 +6,6 @@ import { TAU, cl, lerp, seeded } from './kit.js';
 export const RN = (() => { const r = seeded(29); return Array.from({ length: 600 }, () => r()); })();
 
 /** 长相里的 bald：1 = 头顶稀疏的老人，后脑留一圈头发（要写 hair）；2 = 剃光头的比丘，整个头是肤色，例 { skin, cloth, …, bald: 2 }，hair 不用写。short: 1 = 短发，后颈不垂；trim: 1 = 修短的胡子（和 beard 一起写） */
-/** 接着上一刻写：同一个布景里没提到的，照上一刻的样子。rows = [正文里的几个字, 布景, 演几秒, 变到的样子] */
-export const chain = (START, rows) => { let set, p; return rows.map(([at, name, dur, q]) => { p = { ...(name === set ? p : START[name]), ...q }; set = name; return { at, set, dur, p }; }); };
-
 export function cast(K, MORE = {}) {
   const { g } = K;
   const poly = (p, c) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = c; g.fill(); };
@@ -18,11 +15,6 @@ export function cast(K, MORE = {}) {
   const glow = (x, y, r, a, c = '255,206,130') => { if (a <= 0.01 || r <= 0) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${c},${cl(a)})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
   const fade = (a, f) => { if (a <= 0.01) return; const was = g.globalAlpha; g.globalAlpha = was * cl(a); f(); g.globalAlpha = was; };
   const put = (x, y, k, f, rot = 0, flip = 1) => { g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(k * flip, k); f(); g.restore(); };
-  /** 天：从上到下几个颜色，盖满 */
-  const wash = (cs, y0 = -140, y1 = 200) => { const q = g.createLinearGradient(0, y0, 0, y1); cs.forEach((c, i) => q.addColorStop(i / (cs.length - 1), c)); g.fillStyle = q; g.fillRect(-1600, -900, 3600, 2200); };
-  /** 镜头：对准 (cx, cy)，放大 z；d 是这一层有多近（1 = 演员那一层，越小越远、动得越少） */
-  const lens = ({ cx, cy, z }, d, f) => { const k = 1 + (z - 1) * d; g.save(); g.translate(200, 138); g.scale(k, k); g.translate(-200 - (cx - 200) * d, -138 - (cy - 138) * d); f(); g.restore(); };
-
   /** 手脚的中间那一节弯在哪：从 a 伸向 b，两节各长 l1、l2，bend 往哪边弯 */
   const reach = (a, b, l1, l2, bend) => {
     const dx = b[0] - a[0], dy = b[1] - a[1], d = cl(Math.hypot(dx, dy), 2, l1 + l2 - 0.2), t = Math.atan2(dy, dx), u = t + bend * Math.acos(cl((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
@@ -81,12 +73,5 @@ export function cast(K, MORE = {}) {
     }, 0, face));
   }
 
-  /** 火：底宽 w、高 h */
-  const blaze = (x, y, w, h, now, a = 1) => { if (h < 1 || a <= 0.01) return; glow(x, y - h * 0.4, h * 2 + 26, 0.6 * a, '255,160,80'); for (const [q, c] of [[1, '#e8602c'], [0.72, '#f59a3a'], [0.42, '#ffe19a']]) fade(a, () => { g.beginPath(); g.moveTo(x - (w / 2) * q, y); for (let n = 0; n <= 4; n++) { const u = (n - 2) / 2, t = h * q * (1 - Math.abs(u) * 0.5) * (0.84 + 0.16 * Math.sin(now * (6 + n) + n * 2 + x)); const px = x + u * (w / 2) * q * 0.8; g.quadraticCurveTo(px - w * 0.1 * q, y - t * 0.35, px + Math.sin(now * 4 + n) * 1.5, y - t); g.quadraticCurveTo(px + w * 0.1 * q, y - t * 0.3, px + w * 0.12 * q, y - (n === 4 ? 0 : t * 0.2)); } g.closePath(); g.fillStyle = c; g.fill(); }); };
-  /** 小油灯，底在 (x, y) */
-  const oil = (x, y, k, now, on = 1) => { glow(x, y - 9 * k, 46 * k, 0.75 * on); put(x, y, k, () => { poly([[-9, -5], [11, -6], [6, 1], [-5, 1]], '#c07a45'); limb([[-9, -5], [11, -6]], '#f0b451', 1.4); if (on > 0.03) { const f = Math.sin(now * 8 + x) * 0.8; g.beginPath(); g.moveTo(7 + f, -6 - 14 * on); g.quadraticCurveTo(13, -9, 7, -5); g.quadraticCurveTo(1, -9, 7 + f, -6 - 14 * on); g.fillStyle = '#ffe3a0'; g.fill(); } }); };
-  const tree = (x, y, k, c = '#2f6b57', d = '#245646') => put(x, y, k, () => { poly([[-7, 0], [-4, -50], [5, -50], [9, 0]], '#5d3d33'); limb([[0, -44], [-17, -66]], '#5d3d33', 5); limb([[1, -46], [20, -68]], '#5d3d33', 5); for (const [u, v, r, q] of [[-24, -72, 23, d], [26, -74, 22, d], [0, -92, 28, c], [-14, -78, 21, c], [16, -80, 20, c]]) oval(u, v, r * 1.12, r, q); });
-  const hut = (x, y, k, lit = 0) => put(x, y, k, () => { box(-28, -32, 56, 32, '#8a5f45'); poly([[-38, -30], [0, -62], [38, -30]], '#5a3d38'); box(-8, -22, 16, 22, lit > 0.02 ? `rgb(${Math.round(lerp(38, 255, lit))},${Math.round(lerp(26, 206, lit))},${Math.round(lerp(34, 126, lit))})` : '#261a22'); if (lit > 0.02) glow(0, -12, 46, 0.5 * lit); });
-  /** 远处的一个兵 */
-  return { poly, limb, box, oval, glow, fade, put, wash, lens, person, blaze, oil, tree, hut };
+  return { poly, limb, box, oval, glow, fade, put, person };
 }
