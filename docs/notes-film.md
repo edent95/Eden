@@ -10,6 +10,12 @@
 - **每一节正好一段**（`CHAPTERS.length === sections.length`，`npm run verify:wiki` 会查）。每段有 `dur`（秒）、`still`（不动时停在哪一秒）、`label`（中英各一句，说这一段在演什么）、`draw(t, now)`。
 - 页面：`components/NotesFilm.tsx`。宽屏（≥1180）是右边固定的一块，跟着读到的那一节演；窄屏每一节标题下面各一小块。有 `film` 的文章不显示旧的分镜台和页边纹章。
 
+## 共用的东西
+
+- `components/story-film/props.js`：长相（`LOOKS`、`plain()` 便装、`suit()` 西装）和道具（`ground` 脚下的线、`shade` 影子、`mini` 远处的小人、`coin`、`bill`、`padlock`、`car`、`palm`、`stairs` 一级一级传币的台阶、`ink(a)` 页面文字色、`mix`、`mod`、`G` 地面的 y）。新片子先从这里拿，同一样东西全站长一样；只有这一篇用的东西写在自己的文件里，两篇以上都用了再挪进来。
+- `components/story-film/people.js` 的 `person(who, x, y, { k, face, sit, seat, lean, nod, h1, h2, step, a })`：(x, y) 是脚底，身高约 104×k；`h1`、`h2` 是两只手伸到哪（以脚底为原点，朝前为正）；`step: now * 7` 是走路。
+- 样板 `components/story-film/mbi-case.js`，动手前从头读一遍。
+
 ## 画面
 
 - **没有背景**：不铺天、不铺地、不画房间，画布是透明的。只画人和物件，脚下一条淡线加影子。门面、池子这种本身就是物件的可以画。
@@ -22,5 +28,6 @@
 
 ## 做完自查
 
-- `npm run verify:wiki`；每一段每隔两三秒截一格逐张看：人有没有断手断脚、飘在空中，物件有没有挡住人，接缝处有没有两个场面叠在一起看不清。
-- 深色、浅色、手机 390 各看一次；滑到下一节时画面是不是跟着换。
+- `node scripts/harness/film-sheet.mjs <slug> <预览网址> <输出.jpg>`（加 `--light` 出浅色底）：每一段截 6 格拼成联络表，同时把每一段从头走到尾抓运行时报错。深色、浅色各出一张，逐格看：人有没有断手断脚、飘在空中、被画板边切掉；物件有没有挡住人；交叉淡入时两个场面叠在一起看不看得清；浅色底上白色的东西还看不看得见。
+- `npm run verify:wiki`（每一节正好一段）。
+- 手机 390 看一次；滑到下一节时画面是不是跟着换。
