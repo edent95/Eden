@@ -18,6 +18,7 @@ export type SiteEssayNoteData = {
   storySource?: { url: string; label: Record<'en' | 'zh', string> };
   cover?: 'book' | 'rivers' | 'coin-tower' | 'coin-spin' | 'chart-wall' | 'balance' | 'hourglass' | 'maze' | 'lens' | 'gears' | 'chess' | 'button' | 'vinyl' | 'chest' | 'bolt';
   storyboard?: Array<{ motif: 'mandelbrot' | 'spiral' | 'catenoid' | 'catenary' | 'penrose' | 'phyllotaxis' | 'lissajous'; kind: 'method' | 'fact' | 'overturned' | 'gap' | 'verdict' | 'idea' | 'example' | 'principle' | 'warning' | 'action'; beat: Record<'en' | 'zh', string> }>;
+  film?: string;
   references?: Array<{ id: string; url: string; label: Record<'en' | 'zh', string> }>;
   referencesNote?: Record<'en' | 'zh', string>;
 };
@@ -2076,6 +2077,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "mbi-case",
     "references": [
       {
         "id": "1",
@@ -2199,7 +2201,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-29",
-    "dateModified": "2026-11-10"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "carrian-case",
