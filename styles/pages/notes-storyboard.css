@@ -215,6 +215,63 @@
 .ng-arc.a2 { width: 124vmax; height: 124vmax; left: calc(61.8% - 62vmax); top: calc(38.2% + 60vmax); }
 .ng-arc.a3 { width: 76vmax; height: 76vmax; left: calc(38.2% - 38vmax); top: calc(38.2% + 140vmax); }
 
+/* ── 页面背景再细一层（用户 2026-12-25：「page 背景的 css 设计再细节一点」）──
+   全是线、点、形，没有光晕：黄金分割的横竖线和交点上的对位标记、两边的刻度尺、按斐波那契间距排的点阵（中间留给正文）、
+   角上一张斐波那契方格配黄金螺旋。各层随滚动走得不一样快；窄屏只留点阵和横竖线。 */
+.ng-grid {
+  background:
+    linear-gradient(90deg, transparent calc(38.2% - 0.5px), color-mix(in srgb, var(--notes-accent) 10%, transparent) 0 calc(38.2% + 0.5px), transparent 0),
+    linear-gradient(90deg, transparent calc(61.8% - 0.5px), color-mix(in srgb, var(--notes-accent) 10%, transparent) 0 calc(61.8% + 0.5px), transparent 0),
+    linear-gradient(0deg, transparent calc(38.2% - 0.5px), color-mix(in srgb, var(--notes-accent) 7%, transparent) 0 calc(38.2% + 0.5px), transparent 0),
+    linear-gradient(0deg, transparent calc(61.8% - 0.5px), color-mix(in srgb, var(--notes-accent) 7%, transparent) 0 calc(61.8% + 0.5px), transparent 0);
+}
+/* 点阵：间距 34px（斐波那契数），每 5 格一个大点；正文那一竖条淡掉 */
+.ng-dots {
+  inset: -40px 0;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--notes-accent) 34%, transparent) 0 1.4px, transparent 1.9px) 0 0 / 170px 170px,
+    radial-gradient(circle, color-mix(in srgb, var(--theme-text-primary) 20%, transparent) 0 0.7px, transparent 1.2px) 0 0 / 34px 34px;
+  -webkit-mask: linear-gradient(90deg, black 0, rgba(0, 0, 0, .5) 12%, transparent 26% 74%, rgba(0, 0, 0, .5) 88%, black 100%);
+  mask: linear-gradient(90deg, black 0, rgba(0, 0, 0, .5) 12%, transparent 26% 74%, rgba(0, 0, 0, .5) 88%, black 100%);
+  translate: 0 calc(var(--nd-scroll, 0) * -0.02px);
+}
+/* 两边的刻度尺：8px 一小格，40px 一中格，200px 一大格 */
+.ng-rule {
+  top: -220px; bottom: -220px; width: 18px;
+  --ng-tick: color-mix(in srgb, var(--theme-text-primary) 30%, transparent);
+  background:
+    repeating-linear-gradient(0deg, var(--notes-accent) 0 1px, transparent 1px 200px) 0 0 / 18px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--ng-tick) 0 1px, transparent 1px 40px) 0 0 / 11px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--ng-tick) 0 1px, transparent 1px 8px) 0 0 / 5px 100% no-repeat;
+  opacity: .55;
+  translate: 0 calc(mod(var(--nd-scroll, 0), 1600) * -0.125px);
+}
+.ng-rule.l { left: 0; }
+.ng-rule.r { right: 0; scale: -1 1; }
+/* 对位标记：黄金线的交点，一个十字加一圈 */
+.ng-mark {
+  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--notes-accent) 34%, transparent);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 0.5px), color-mix(in srgb, var(--notes-accent) 55%, transparent) 0 calc(50% + 0.5px), transparent 0),
+    linear-gradient(0deg, transparent calc(50% - 0.5px), color-mix(in srgb, var(--notes-accent) 55%, transparent) 0 calc(50% + 0.5px), transparent 0);
+}
+/* 只放右边那条黄金线上的两个交点：左边那条穿过正文，标记会压在字上 */
+.ng-mark.m2 { left: 61.8%; top: 38.2%; }
+.ng-mark.m4 { left: 61.8%; top: 61.8%; scale: 1.3; }
+/* 角上的斐波那契方格与黄金螺旋（方格边长 1 1 2 3 5 8 13 21 34，由脚本算出；颜色走主题，所以用遮罩） */
+.ng-spiral {
+  left: 22px; bottom: 18px; width: min(15vw, 210px); aspect-ratio: 36 / 57;
+  background: color-mix(in srgb, var(--notes-accent) 42%, transparent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 36 57' fill='none' stroke='black'%3E%3Cg stroke-width='.12' stroke-dasharray='.5 .7'%3E%3Crect x='24.0' y='15.0' width='1' height='1'/%3E%3Crect x='25.0' y='15.0' width='1' height='1'/%3E%3Crect x='24.0' y='13.0' width='2' height='2'/%3E%3Crect x='21.0' y='13.0' width='3' height='3'/%3E%3Crect x='21.0' y='16.0' width='5' height='5'/%3E%3Crect x='26.0' y='13.0' width='8' height='8'/%3E%3Crect x='21.0' y='0.0' width='13' height='13'/%3E%3Crect x='0.0' y='0.0' width='21' height='21'/%3E%3Crect x='0.0' y='21.0' width='34' height='34'/%3E%3C/g%3E%3Cpath d='M24.0 15.0A1 1 0 0 0 25.0 16.0A1 1 0 0 0 26.0 15.0A2 2 0 0 0 24.0 13.0A3 3 0 0 0 21.0 16.0A5 5 0 0 0 26.0 21.0A8 8 0 0 0 34.0 13.0A13 13 0 0 0 21.0 0.0A21 21 0 0 0 0.0 21.0A34 34 0 0 0 34.0 55.0' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 36 57' fill='none' stroke='black'%3E%3Cg stroke-width='.12' stroke-dasharray='.5 .7'%3E%3Crect x='24.0' y='15.0' width='1' height='1'/%3E%3Crect x='25.0' y='15.0' width='1' height='1'/%3E%3Crect x='24.0' y='13.0' width='2' height='2'/%3E%3Crect x='21.0' y='13.0' width='3' height='3'/%3E%3Crect x='21.0' y='16.0' width='5' height='5'/%3E%3Crect x='26.0' y='13.0' width='8' height='8'/%3E%3Crect x='21.0' y='0.0' width='13' height='13'/%3E%3Crect x='0.0' y='0.0' width='21' height='21'/%3E%3Crect x='0.0' y='21.0' width='34' height='34'/%3E%3C/g%3E%3Cpath d='M24.0 15.0A1 1 0 0 0 25.0 16.0A1 1 0 0 0 26.0 15.0A2 2 0 0 0 24.0 13.0A3 3 0 0 0 21.0 16.0A5 5 0 0 0 26.0 21.0A8 8 0 0 0 34.0 13.0A13 13 0 0 0 21.0 0.0A21 21 0 0 0 0.0 21.0A34 34 0 0 0 34.0 55.0' stroke-width='.3'/%3E%3C/svg%3E") center / contain no-repeat;
+  translate: calc(var(--nd-px, 0) * -6px) calc(var(--nd-py, 0) * -4px);
+}
+@media (max-width: 1100px) {
+  .ng-backdrop :is(.ng-rule, .ng-mark, .ng-spiral) { display: none; }
+  .ng-dots { -webkit-mask: linear-gradient(180deg, black, rgba(0, 0, 0, .35)); mask: linear-gradient(180deg, black, rgba(0, 0, 0, .35)); opacity: .5; }
+}
+
 /* thesis: a stack of parchment sheets */
 .notes-grimoire .notes-article-thesis {
   position: relative;

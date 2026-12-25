@@ -770,6 +770,10 @@ export const WikiPage: React.FC<{
           <>
             <div className="ng-backdrop" aria-hidden>
               <span className="ng-grid" />
+            <span className="ng-dots" />
+            <span className="ng-rule l" /><span className="ng-rule r" />
+            <span className="ng-mark m2" /><span className="ng-mark m4" />
+            <span className="ng-spiral" />
               <span className="ng-grain" />
               <span className="ng-arc a1" /><span className="ng-arc a2" /><span className="ng-arc a3" />
             </div>
@@ -1376,6 +1380,10 @@ export const SiteEssayNotePage: React.FC<{
         <>
           <div className="ng-backdrop" aria-hidden>
             <span className="ng-grid" />
+            <span className="ng-dots" />
+            <span className="ng-rule l" /><span className="ng-rule r" />
+            <span className="ng-mark m2" /><span className="ng-mark m4" />
+            <span className="ng-spiral" />
             <span className="ng-grain" />
             <span className="ng-arc a1" /><span className="ng-arc a2" /><span className="ng-arc a3" />
           </div>
