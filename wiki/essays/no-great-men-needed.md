@@ -4,7 +4,7 @@ type: essay
 route: /notes/no-great-men-needed
 order: 16
 published: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-25
 status: published
 ---
 
@@ -103,6 +103,7 @@ The JSON block below is the structured bilingual source consumed by the site com
       }
     }
   ],
+  "film": "no-great-men-needed",
   "sections": [
     {
       "title": {

@@ -792,6 +792,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "bible-israel-us-evidence-map",
     "references": [
       {
         "id": "1",
@@ -977,7 +978,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-09-29",
-    "dateModified": "2026-09-29"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "refugee-statelessness-evidence-map",
@@ -1054,6 +1055,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "refugee-statelessness-evidence-map",
     "references": [
       {
         "id": "1",
@@ -1249,7 +1251,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-09-29",
-    "dateModified": "2026-09-29"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "rohingya-malaysia-statelessness",
@@ -1326,6 +1328,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "rohingya-malaysia-statelessness",
     "references": [
       {
         "id": "1",
@@ -1529,7 +1532,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-09-29",
-    "dateModified": "2026-09-29"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "iraq-war-evidence-map",
@@ -1615,6 +1618,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "iraq-war-evidence-map",
     "references": [
       {
         "id": "1",
@@ -1782,7 +1786,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-09-29",
-    "dateModified": "2026-09-29"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "korea-2026-crash",
@@ -1860,6 +1864,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "korea-2026-crash",
     "references": [
       {
         "id": "1",
@@ -2001,7 +2006,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-29",
-    "dateModified": "2026-08-14"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "mbi-case",
@@ -2278,6 +2283,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "carrian-case",
     "references": [
       {
         "id": "1",
@@ -2407,7 +2413,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-27",
-    "dateModified": "2026-08-14"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "modern-finance-ponzi",
@@ -2485,6 +2491,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "modern-finance-ponzi",
     "references": [
       {
         "id": "1",
@@ -2622,7 +2629,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-27",
-    "dateModified": "2026-08-14"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "what-is-wealth",
@@ -2703,6 +2710,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "what-is-wealth",
     "references": [
       {
         "id": "1",
@@ -2842,7 +2850,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-27",
-    "dateModified": "2026-08-14"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "turn-chaos-into-systems",
@@ -2903,6 +2911,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "turn-chaos-into-systems",
     "sections": [
       {
         "title": {
@@ -2970,7 +2979,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-21",
-    "dateModified": "2026-10-26"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "judgment-is-not-more-information",
@@ -3022,6 +3031,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "judgment-is-not-more-information",
     "sections": [
       {
         "title": {
@@ -3073,7 +3083,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-21",
-    "dateModified": "2026-08-14"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "human-nature-is-a-design-condition",
@@ -3125,6 +3135,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "human-nature-is-a-design-condition",
     "sections": [
       {
         "title": {
@@ -3176,7 +3187,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-21",
-    "dateModified": "2026-08-14"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "win-before-you-fight",
@@ -3228,6 +3239,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "win-before-you-fight",
     "sections": [
       {
         "title": {
@@ -3279,7 +3291,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-21",
-    "dateModified": "2026-08-14"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "elementary-cellular-automata-256-rules",
@@ -3305,6 +3317,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       "Matthew Cook, Universality in Elementary Cellular Automata (2004)",
       "Eden Tan, Conway's Game of Life and the Cellular Automata Lab"
     ],
+    "film": "elementary-cellular-automata-256-rules",
     "references": [
       {
         "id": "1",
@@ -3472,7 +3485,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-10-12",
-    "dateModified": "2026-10-12"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "systems-thinking-for-solo-founders",
@@ -3498,6 +3511,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       "Donella Meadows, Thinking in Systems: A Primer (2008)",
       "Jay W. Forrester, Industrial Dynamics (1961)"
     ],
+    "film": "systems-thinking-for-solo-founders",
     "references": [
       {
         "id": "1",
@@ -3665,7 +3679,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-10-26",
-    "dateModified": "2026-10-26"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "penneys-game-probability-intuition",
@@ -3692,6 +3706,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       "Elwyn Berlekamp, John Conway and Richard Guy, Winning Ways for your Mathematical Plays",
       "Martin Gardner, Time Travel and Other Mathematical Bewilderments (1988)"
     ],
+    "film": "penneys-game-probability-intuition",
     "references": [
       {
         "id": "1",
@@ -3859,7 +3874,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-10-26",
-    "dateModified": "2026-10-26"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "conway-game-of-life-patterns-explained",
@@ -3885,6 +3900,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       "Elwyn Berlekamp, John Conway and Richard Guy, Winning Ways for your Mathematical Plays (1982)",
       "Eden Tan, Conway's Game of Life and the Cellular Automata Lab"
     ],
+    "film": "conway-game-of-life-patterns-explained",
     "references": [
       {
         "id": "1",
@@ -4028,7 +4044,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-10-26",
-    "dateModified": "2026-10-26"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "elementary-cellular-automata-rule-30-complexity",
@@ -4055,6 +4071,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       "Willi Meier and Othmar Staffelbach, Analysis of Pseudo Random Sequences Generated by Cellular Automata (1991)",
       "Wolfram Rule 30 Prizes (2019)"
     ],
+    "film": "elementary-cellular-automata-rule-30-complexity",
     "references": [
       {
         "id": "1",
@@ -4206,7 +4223,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-10-26",
-    "dateModified": "2026-10-26"
+    "dateModified": "2026-12-25"
   },
   {
     "slug": "no-great-men-needed",
@@ -4296,6 +4313,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
         }
       }
     ],
+    "film": "no-great-men-needed",
     "sections": [
       {
         "title": {
@@ -4443,6 +4461,6 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-11-15",
-    "dateModified": "2026-11-15"
+    "dateModified": "2026-12-25"
   }
 ];

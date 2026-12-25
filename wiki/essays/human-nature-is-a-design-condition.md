@@ -4,7 +4,7 @@ type: essay
 route: /notes/human-nature-is-a-design-condition
 order: 9
 published: 2026-07-21
-updated: 2026-08-14
+updated: 2026-12-25
 status: published
 ---
 
@@ -65,6 +65,7 @@ The JSON block below is the structured bilingual source consumed by the site com
       }
     }
   ],
+  "film": "human-nature-is-a-design-condition",
   "sections": [
     {
       "title": {

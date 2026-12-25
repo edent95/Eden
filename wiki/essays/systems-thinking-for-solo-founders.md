@@ -4,7 +4,7 @@ type: essay
 route: /notes/systems-thinking-for-solo-founders
 order: 12
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 status: published
 ---
 
@@ -39,6 +39,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     "Donella Meadows, Thinking in Systems: A Primer (2008)",
     "Jay W. Forrester, Industrial Dynamics (1961)"
   ],
+  "film": "systems-thinking-for-solo-founders",
   "references": [
     {
       "id": "1",
