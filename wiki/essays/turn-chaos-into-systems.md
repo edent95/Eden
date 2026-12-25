@@ -4,7 +4,7 @@ type: essay
 route: /notes/turn-chaos-into-systems
 order: 7
 published: 2026-07-21
-updated: 2026-10-26
+updated: 2026-12-25
 status: published
 ---
 
@@ -74,6 +74,7 @@ The JSON block below is the structured bilingual source consumed by the site com
       }
     }
   ],
+  "film": "turn-chaos-into-systems",
   "sections": [
     {
       "title": {

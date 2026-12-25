@@ -4,7 +4,7 @@ type: essay
 route: /notes/iraq-war-evidence-map
 order: 1
 published: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-25
 status: published
 ---
 
@@ -99,6 +99,7 @@ The JSON block below is the structured bilingual source consumed by the site com
       }
     }
   ],
+  "film": "iraq-war-evidence-map",
   "references": [
     {
       "id": "1",

@@ -40,7 +40,10 @@ try {
   }, { slug, per, light });
   const sheet = await browser.newPage({ viewport: { width: per * 306, height: 100 } });
   await sheet.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(${per},300px);gap:6px;background:#666;color:#fff;font:13px sans-serif">${result.shots.map(([text, src]) => `<div>${text}<br><img width=300 src="${src}"></div>`).join('')}`);
+  // 图是 data URL，setContent 返回时不一定解码完；没等就截会得到一张只有标签的空表
+  await sheet.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0));
   writeFileSync(out, await sheet.screenshot({ type: 'jpeg', quality: 82, fullPage: true }));
   console.log(out); result.labels.forEach((line, index) => console.log(`  ${index + 1}. ${line}`));
+  if (result.shots.length === 0) { console.error('一格都没截到'); process.exitCode = 1; }
   if (result.errors.length) { console.error('运行时报错：\n' + result.errors.join('\n')); process.exitCode = 1; }
 } finally { await browser.close(); }

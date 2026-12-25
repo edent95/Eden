@@ -4,7 +4,7 @@ type: essay
 route: /notes/modern-finance-ponzi
 order: 5
 published: 2026-07-27
-updated: 2026-08-14
+updated: 2026-12-25
 status: published
 ---
 
@@ -91,6 +91,7 @@ The JSON block below is the structured bilingual source consumed by the site com
       }
     }
   ],
+  "film": "modern-finance-ponzi",
   "references": [
     {
       "id": "1",

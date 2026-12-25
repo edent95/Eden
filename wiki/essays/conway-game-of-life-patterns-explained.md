@@ -4,7 +4,7 @@ type: essay
 route: /notes/conway-game-of-life-patterns-explained
 order: 14
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 status: published
 ---
 
@@ -39,6 +39,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     "Elwyn Berlekamp, John Conway and Richard Guy, Winning Ways for your Mathematical Plays (1982)",
     "Eden Tan, Conway's Game of Life and the Cellular Automata Lab"
   ],
+  "film": "conway-game-of-life-patterns-explained",
   "references": [
     {
       "id": "1",

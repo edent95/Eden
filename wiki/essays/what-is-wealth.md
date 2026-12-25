@@ -4,7 +4,7 @@ type: essay
 route: /notes/what-is-wealth
 order: 6
 published: 2026-07-27
-updated: 2026-08-14
+updated: 2026-12-25
 status: published
 ---
 
@@ -94,6 +94,7 @@ The JSON block below is the structured bilingual source consumed by the site com
       }
     }
   ],
+  "film": "what-is-wealth",
   "references": [
     {
       "id": "1",

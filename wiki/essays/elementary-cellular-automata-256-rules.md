@@ -4,7 +4,7 @@ type: essay
 route: /notes/elementary-cellular-automata-256-rules
 order: 11
 published: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-25
 status: published
 ---
 
@@ -39,6 +39,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     "Matthew Cook, Universality in Elementary Cellular Automata (2004)",
     "Eden Tan, Conway's Game of Life and the Cellular Automata Lab"
   ],
+  "film": "elementary-cellular-automata-256-rules",
   "references": [
     {
       "id": "1",

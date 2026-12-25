@@ -4,7 +4,7 @@ type: essay
 route: /notes/penneys-game-probability-intuition
 order: 13
 published: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-25
 status: published
 ---
 
@@ -40,6 +40,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     "Elwyn Berlekamp, John Conway and Richard Guy, Winning Ways for your Mathematical Plays",
     "Martin Gardner, Time Travel and Other Mathematical Bewilderments (1988)"
   ],
+  "film": "penneys-game-probability-intuition",
   "references": [
     {
       "id": "1",
