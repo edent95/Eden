@@ -4,7 +4,7 @@ type: essay
 route: /notes/rohingya-malaysia-statelessness
 order: 0
 published: 2026-09-29
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,6 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "rohingya-malaysia-statelessness",
+  "leadFilm": "one-card",
   "title": {
     "en": "Protected but not recognised: the Rohingya in Malaysia",
     "zh": "被保护，却不被承认：罗兴亚人在马来西亚"

@@ -16,7 +16,7 @@
      guilloché braid, beads, mid-edge medallions, and corner rosettes from the
      page's emblem curves over an {8/3} star.
    Page content stays above (base.css gives .page-shell > * z-index 1).
-   Art-directed Notes (.notes-grimoire) keep their own cover instead.
+   Art-directed Notes (.notes-grimoire) show nothing behind the text.
    Grain in dark mode uses dark specks only (grey noise lifts near-black).
    ============================================================= */
 

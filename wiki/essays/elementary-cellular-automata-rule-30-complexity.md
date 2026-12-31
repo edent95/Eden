@@ -4,7 +4,7 @@ type: essay
 route: /notes/elementary-cellular-automata-rule-30-complexity
 order: 15
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,7 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "elementary-cellular-automata-rule-30-complexity",
-  "cover": "bolt",
+  "leadFilm": "next-row",
   "title": {
     "en": "Rule 30: one line of logic that never settles",
     "zh": "Rule 30：一行逻辑，永远安定不下来"

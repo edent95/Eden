@@ -4,7 +4,7 @@ type: essay
 route: /notes/conway-game-of-life-patterns-explained
 order: 14
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,7 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "conway-game-of-life-patterns-explained",
-  "cover": "lens",
+  "leadFilm": "walking-lights",
   "title": {
     "en": "Still, pulsing, moving: the three species of Life",
     "zh": "不动、脉动、移动：Life 里的三种生物"

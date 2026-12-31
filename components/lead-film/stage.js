@@ -1,9 +1,10 @@
 // 开头短片共用的舞台:镜头表、演员、道具、字幕、配乐。每支片只写自己的故事。
 //
-//   export const { DUR, STILL, createLeadFilm } = makeFilm({ still, key, tune, shots: (S) => [ …一行一句话… ] });
+//   export const { DUR, STILL, createLeadFilm } = makeFilm({ key, tune, shots: (S) => [ …一行一句话… ] });
 //
 // 一行:{ b 拍数, z 中文字幕, e 英文字幕, c 镜头, d(b, p, t) 画面, i 鼓的强弱(0 = 停鼓), m:'w' 急摇进来, hit:[[音效, 第几拍], …], title:[中, 英] }
 // c 是一串机位 [中心 x, 中心 y, 看多宽, (推到) x, y, 宽];写几个就把这一行平分成几刀,画面接着演。z 写 '+' 是接着用上一句。
+// cover:[第几拍, x, y, 看多宽] 写在哪一行,列表卡片与文章封面就取哪一格(竖版,没有字幕);片子停着时也停在那一拍。
 // 96 拍/分钟。画面只由秒数决定:物件每秒 12 格,镜头每帧都动。画面里不写字。演员全是虚构人物。
 import { renderScore } from './sound.js';
 
@@ -16,7 +17,7 @@ const pop = (a, x, d = 0.5) => { const k = cl((x - a) / d); return k <= 0 ? 0 : 
 /** 第 i 个固定的随机数 */
 const R = (i) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 
-export function makeFilm({ still, key = 0, tune, shots }) {
+export function makeFilm({ key = 0, tune, shots }) {
   const plan = (S) => {
     let at = 0;
     const rows = shots(S).map((row) => { const r = { i: 0.8, hit: [], ...row, at }; at += row.b; return r; });
@@ -24,7 +25,7 @@ export function makeFilm({ still, key = 0, tune, shots }) {
     return { rows, beats: at };
   };
   const { rows: table, beats } = plan({});
-  const DUR = beats * BEAT;
+  const DUR = beats * BEAT, front = table.find((r) => r.cover) ?? table[0], STILL = (front.at + (front.cover?.[0] ?? 0)) * BEAT;
 
   function createLeadFilm(g, FONT = '"Noto Serif SC","Songti SC",serif') {
     let tick = 0, view = [0, 0, 960, 640];
@@ -143,6 +144,14 @@ export function makeFilm({ still, key = 0, tune, shots }) {
       });
     }
     return {
+      /** 封面:同一格画面,照画布的长宽重新取景,不画字幕 */
+      cover(wider = 1) {
+        const { width, height } = g.canvas, row = rows[table.indexOf(front)], [b, x, y, w0] = row.cover ?? [0, 480, 330, 720], w = w0 * wider, s = width / w;
+        tick = STILL; view = [x - w / 2, y - height / s / 2, x + w / 2, y + height / s / 2];
+        g.setTransform(s, 0, 0, s, width / 2 - x * s, height / 2 - y * s); g.globalAlpha = 1; g.setLineDash([]); g.lineCap = g.lineJoin = 'round';
+        g.save(); row.d(b, cl(b / row.b), tick); g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
+        const v = g.createRadialGradient(width / 2, height * 0.45, width * 0.4, width / 2, height / 2, Math.hypot(width, height) * 0.62); v.addColorStop(0, 'rgba(20,14,20,0)'); v.addColorStop(1, 'rgba(20,14,20,.4)'); g.fillStyle = v; g.fillRect(0, 0, width, height);
+      },
       draw(time, language = 'zh') {
         const t = cl(time, 0, DUR - 0.001), en = language === 'en', cut = cuts.find((c) => t < c.z) ?? cuts[cuts.length - 1], row = cut.row, zoom = g.canvas.width / W;
         // 物件每秒 12 格;切镜那一格不跨到上一镜
@@ -198,5 +207,5 @@ export function makeFilm({ still, key = 0, tune, shots }) {
       }),
     };
   }
-  return { DUR, STILL: still * BEAT, createLeadFilm, table };
+  return { DUR, STILL, createLeadFilm, table };
 }

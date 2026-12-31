@@ -4,7 +4,7 @@ type: essay
 route: /notes/elementary-cellular-automata-256-rules
 order: 11
 published: 2026-10-12
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,7 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "elementary-cellular-automata-256-rules",
-  "cover": "gears",
+  "leadFilm": "eight-holes",
   "title": {
     "en": "256 rules, one byte each",
     "zh": "256 条规则，每条一个 byte"

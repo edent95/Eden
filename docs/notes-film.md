@@ -36,11 +36,19 @@
 
 正文旁边的片子是「读到哪演到哪」；开头的短片是一支有主角的寓言,一分半左右,只留最有力的几件事。两样互不影响，有没有看 `components/lead-film/index.ts`。
 
-- 文章 JSON 加 `"leadFilm": "<名字>"`，画面在 `components/lead-film/<名字>.js`（导出 `DUR`、`STILL`、`createLeadFilm(g, font)` → `{ draw, score }`），在 `components/lead-film/index.ts` 登记；`verify:wiki` 会查。
+- 文章 JSON 加 `"leadFilm": "<名字>"`，画面在 `components/lead-film/<名字>.js`（导出 `DUR`、`STILL`、`createLeadFilm(g, font)` → `{ draw, cover, score }`），在 `components/lead-film/index.ts` 登记；`verify:wiki` 会查。
 - 页面是 `components/NotesLeadFilm.tsx`，放在标题区之后、「一句话结论」之前。**先停在封面，点了才演，带声音（按钮上写明），演一遍就停**；画面跟声音同一个时钟；滑出画面或切走标签页会自动暂停。
 - 这里可以有背景、可以有字幕（中英都要）。数字照原文；涉及战争、宗教、难民的照样不画国旗、宗教符号、可认的地图、真人长相、武器。
 - 一幕只讲一件事，用物件的动作演；**画面里不写字**，话只在字幕，一句中文不超过 20 字。演员用 `stage.js` 的 `person()`（描边、有眼睛眉毛，能坐能跑能伸手），**一律是虚构人物**：不照真人画，真实案件里的命案与当事人不演，图注写明是寓言、哪样东西代表文章里的什么。《画地图的人》例外，只有一只手。
 - 故事要有一个人、一段关系、一次发现，结尾收在关系上，不收在道理上。
-- 新片子写 `makeFilm({ still, key, tune, shots })`，一行一句话，写法在 `components/lead-film/stage.js` 开头；手伸出去离肩膀最多 74，特写的机位中心对着脸（站着的大人约在脚底往上 184）。
+- 新片子写 `makeFilm({ key, tune, shots })`，一行一句话，写法在 `components/lead-film/stage.js` 开头；手伸出去离肩膀最多 74，特写的机位中心对着脸（站着的大人约在脚底往上 184）。
 - 声音用 `components/lead-film/sound.js` 现场合成；镜头长度以拍为单位（96 拍/分钟），切镜落在拍子上。
 - `draw(t, language)` 只由秒数决定，同一个 t 永远同一帧。
+- 路人、树、海、门、桌椅、火这些通用的在 `components/lead-film/props.js` 的 `kit(S)`。
+
+## 封面（用户 2026-12-31 定：「cover 也要换跟动画一样的主题」）
+
+- 列表卡片与文章页停着的那一格,都是短片里的同一格:在那一行写 `cover: [第几拍, 中心 x, 中心 y, 看多宽]`。选有人、有关系、不用字也看得懂的一格。
+- 出图:`node scripts/notes-covers.mjs [名字…]` → `public/notes-covers/<名字>.webp`(要本机有 Chrome)。改了那一格就重跑、图一起提交;单元测试查每篇都有短片、有封面图。
+- 四篇没有短片的 build notes 画在 `components/lead-film/build-note-covers.js`,另有一张横的 `-wide` 放文章开头。
+- **文章页背后不放图案,也不放动画**(用户同一天定「post page 背后的 css 动画拿掉」):旧的头图、星盘、网格、点阵、螺旋、视差都删了,不要加回来。
