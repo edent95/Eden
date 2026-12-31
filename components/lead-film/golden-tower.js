@@ -9,7 +9,7 @@ const RICH = [['#2f3350', '#c9a14a'], ['#5a2f4a', '#d98f5a'], ['#2f4f46', '#c9c3
 const FOLK = ['#8a6f4e', '#6f7f5a', '#7a5a5e', '#5a6b80', '#9a7b46'].map((top, i) => ({ id: 9 + i, skin: ['#c08a62', '#b27c56', '#cf9a72'][i % 3], hair: i % 2 ? '#3a3036' : '#a8a29a', old: i % 2 ? 0 : 1, top, far: top, pants: '#4a4450', straw: i % 3 === 1 ? '#d9b968' : undefined }));
 
 export const { DUR, STILL, createLeadFilm } = makeFilm({
-  still: 2.5, key: 0,
+  key: 0,
   tune: [[0, null, 7, null, 12, 10, 8, 7, 5, null, 8, null, 7, null, 3, 2], [0, null, 3, 5, 7, null, 8, 7, 10, null, 8, 7, 5, 3, 2, 0], [12, null, 10, 8, 7, null, 5, null, 8, 7, 5, 3, 2, null, 0, null]],
   shots: (S) => {
     const { g, INK, cl, mix, ss, pop, R, poly, line, box, oval, put, fade, sky, floor, glow, dark, person, coin, iou, lamp } = S;
@@ -56,7 +56,7 @@ export const { DUR, STILL, createLeadFilm } = makeFilm({
     const crowd = (t, y, up = 1) => RICH.forEach((L, i) => person(L, 150 + i * 215, y, { face: i % 2 ? -1 : 1, mood: 'happy', h1: [36, up ? -196 + Math.sin(t * 6 + i) * 8 : -110], gaze: [0, -1], nod: up ? -0.22 : 0 }));
 
     return [
-      { b: 4, z: '城里最高的楼，是金的。', e: 'The tallest tower in town was gold.', c: [[480, 420, 420, 480, 250, 1150]], d: (b, p, t) => { night(t); glow(480, 300, 520, '255,200,90', 0.5); tower(14); }, i: 0.6, hit: [['bell', 0]] },
+      { b: 4, cover: [2.5, 480, 250, 760], z: '城里最高的楼，是金的。', e: 'The tallest tower in town was gold.', c: [[480, 420, 420, 480, 250, 1150]], d: (b, p, t) => { night(t); glow(480, 300, 520, '255,200,90', 0.5); tower(14); }, i: 0.6, hit: [['bell', 0]] },
       { b: 4, z: '阿福，在里面开电梯。', e: 'Fu worked the lift inside.', c: [[480, 330, 640], [560, 300, 230]], d: (b, p, t) => { cage(0.1 + p * 0.3); const [x, y] = lever(-0.9 + ss(1.6, 2.4, b) * 1.6); person(FU, 560, 518, { mood: 'smile', h1: [x - 560, y - 518], gaze: [b > 2 ? 1 : 0, 0] }); void t; }, hit: [['tick', 1.8], ['ding', 2.5]] },
       { b: 5, z: '每天，送有钱人上楼。', e: 'Every day he took rich people up.', c: [[480, 330, 640], [480, 104, 190], [350, 320, 300], [600, 320, 260], [480, 330, 620]], d: (b, p, t) => { cage(0.2 + p * 0.75); const [x, y] = lever(0.7); RICH.slice(0, 3).forEach((L, i) => person(L, 290 + i * 92, 518, { face: i === 1 ? -1 : 1, mood: i === 2 ? 'smile' : 'happy', gaze: [0.4, -0.4], h1: i === 0 ? [22, -140 + Math.sin(t * 8) * 4] : undefined })); person(FU, 600, 518, { mood: 'smile', h1: [x - 600, y - 518] }); }, hit: [['ding', 1], ['ding', 4]] },
       { b: 4, z: '楼天天长高，人人都信。', e: 'It grew every day. Everyone believed.', c: [[480, 260, 700], [480, 150, 560], [480, 60, 520], [480, 80, 1150]], d: (b, p, t) => { night(t); glow(480, 200, 560, '255,200,90', 0.5); tower(14 + Math.min(4, Math.floor(b) + 1)); }, i: 1.1, hit: [['stamp', 0], ['stamp', 1], ['stamp', 2], ['stamp', 3]] },

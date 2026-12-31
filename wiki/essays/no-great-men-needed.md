@@ -4,7 +4,7 @@ type: essay
 route: /notes/no-great-men-needed
 order: 16
 published: 2026-11-15
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,7 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "no-great-men-needed",
-  "cover": "balance",
+  "leadFilm": "thirteenth-chime",
   "title": {
     "en": "A world that needs no great man",
     "zh": "不需要伟人的世界"

@@ -4,7 +4,7 @@ type: essay
 route: /notes/refugee-statelessness-evidence-map
 order: 0
 published: 2026-09-29
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,6 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "refugee-statelessness-evidence-map",
+  "leadFilm": "spare-chair",
   "title": {
     "en": "Rights without a state: from the Jewish experience of statelessness to today's refugee system",
     "zh": "没有国家的人权：从犹太人的无国籍经验，看今天的全球难民问题"

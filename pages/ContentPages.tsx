@@ -8,14 +8,9 @@ import { NotesReadingBar, NotesRecap, renderKeySentences, useNotesReading } from
 import { NotesStoryboard, extractKeySentence, type NotesStoryFrameData } from '../components/NotesStoryboard';
 import { NotesFilm } from '../components/NotesFilm';
 import { NotesLeadFilm } from '../components/NotesLeadFilm';
-import { useNotesDepth } from '../components/NotesDepth';
-import { NotesGrimoireCover, notesStoryFormula } from '../components/css-art/index';
 import { NotesMathEmblem } from '../components/css-art/notes-math-emblems';
-import { NotesCoverIcon, type NotesCoverVariant } from '../components/css-art/notes-cover-scenes';
 
 /** A cover ring built from the formulas of the motifs this note actually uses. */
-const coverFormula = (frames: readonly NotesStoryFrameData[]) =>
-  Array.from(new Set(frames.map((frame) => frame.motif))).slice(0, 3).map(notesStoryFormula).join('');
 import { ArrowDownRight, ArrowLeft, ArrowUpRight, Bookmark, Brain, Copy, Database, GitBranch, Layers, MessageSquare, Plus, Search, SearchCheck, Send, SlidersHorizontal, TrendingUp, UserRound } from 'lucide-react';
 
 const GUEST_TOPIC_STORAGE_KEY = 'eden-guest-topic-board';
@@ -747,7 +742,6 @@ export const WikiPage: React.FC<{
   const noteStoryboard: readonly NotesStoryFrameData[] | undefined =
     entry && 'storyboard' in entry ? (entry.storyboard as readonly NotesStoryFrameData[]) : undefined;
   const noteGrimoire = Boolean(isPublishedNote && entry && noteStoryboard && noteStoryboard.length === entry.sections.length);
-  useNotesDepth(noteRootRef, noteGrimoire);
   const highlightSections = entry
     ? entry.sections.slice(0, 3).map((section) => ({
         title: section.title[language],
@@ -767,20 +761,6 @@ export const WikiPage: React.FC<{
   if (entry && isPublishedNote) {
     return (
       <div ref={noteRootRef} className={`page-shell notes-article-page ${getWikiToneClassName(entry.slug)} min-h-screen${noteGrimoire ? ' notes-grimoire' : ''}`}>
-        {noteGrimoire && noteStoryboard && (
-          <>
-            <div className="ng-backdrop" aria-hidden>
-              <span className="ng-grid" />
-            <span className="ng-dots" />
-            <span className="ng-rule l" /><span className="ng-rule r" />
-            <span className="ng-mark m2" /><span className="ng-mark m4" />
-            <span className="ng-spiral" />
-              <span className="ng-grain" />
-              <span className="ng-arc a1" /><span className="ng-arc a2" /><span className="ng-arc a3" />
-            </div>
-            <NotesGrimoireCover formula={coverFormula(noteStoryboard)} variant={entry && 'cover' in entry ? (entry.cover as NotesCoverVariant) : 'book'} />
-          </>
-        )}
         <main className="notes-article-main">
           <div className="notes-article-island">
             <div className={`notes-topbar${noteGrimoire ? ' menu-blend' : ''}`}>
@@ -811,6 +791,7 @@ export const WikiPage: React.FC<{
             </header>
 
             <article className="notes-article-body">
+              <img className="notes-still-cover" src={resolveAssetPath(baseUrl, `/notes-covers/${entry.slug}-wide.webp`)} alt="" width={1400} height={1050} />
               <blockquote className="notes-article-thesis notes-reveal">
                 <span>{isZh ? '一句话结论' : 'Core thesis'}</span>
                 <p><mark className="notes-thesis-text">{entry.thesis[language]}</mark></p>
@@ -1137,19 +1118,11 @@ type SiteEssayNote = {
   storyboard?: NotesStoryFrameData[];
   // Optional film beside the essay (docs/notes-film.md): one chapter per section, no background, follows the reading position.
   film?: string;
-  // Optional cover scene for the grimoire layout; defaults to the floating book.
-  cover?: NotesCoverVariant;
   // Optional reference list. Paragraphs may embed [[n]] tokens that link to the
   // matching reference id, and each reference renders a ↩ backlink to that spot.
   references?: Array<{ id: string; url: string; label: Record<Language, string> }>;
   // Optional note shown under the references. Falls back to a generic line.
   referencesNote?: Record<Language, string>;
-};
-
-// The list icon is the note's own cover hero (the same line art its page opens with).
-const wikiCover = (slug: string): NotesCoverVariant => {
-  const entry = wikiEntries.find((item) => item.slug === slug);
-  return (entry && 'cover' in entry ? entry.cover : 'book') as NotesCoverVariant;
 };
 
 const publishedNotes = [
@@ -1158,7 +1131,8 @@ const publishedNotes = [
     summary: note.summary,
     category: note.category,
     href: `notes/${note.slug}`,
-    cover: (note.cover ?? 'book') as NotesCoverVariant,
+    // 封面取自这篇的开头短片(scripts/notes-covers.mjs 出图)
+    cover: note.leadFilm ?? note.slug,
   })),
   {
     title: { en: 'Button feedback is part of the system', zh: '按钮反馈，本来就是系统的一部分' },
@@ -1168,7 +1142,7 @@ const publishedNotes = [
     },
     category: { en: 'Interaction', zh: '交互' },
     href: 'wiki/button-feedback',
-    cover: wikiCover('button-feedback'),
+    cover: 'button-feedback',
   },
   {
     title: { en: 'Background music changes the room', zh: 'Background music 会改变一个房间' },
@@ -1178,7 +1152,7 @@ const publishedNotes = [
     },
     category: { en: 'Experience', zh: '体验' },
     href: 'wiki/background-music',
-    cover: wikiCover('background-music'),
+    cover: 'background-music',
   },
   {
     title: { en: 'Firebase as durable table memory', zh: '用 Firebase 留住牌桌的记忆' },
@@ -1188,7 +1162,7 @@ const publishedNotes = [
     },
     category: { en: 'Build note', zh: '构建笔记' },
     href: 'wiki/firebase-lifetime-storage',
-    cover: wikiCover('firebase-lifetime-storage'),
+    cover: 'firebase-lifetime-storage',
   },
   {
     title: { en: 'The Vite skills that survived the build', zh: '真正留到最后的 Vite skills' },
@@ -1198,16 +1172,13 @@ const publishedNotes = [
     },
     category: { en: 'Engineering', zh: '工程' },
     href: 'wiki/vite',
-    cover: wikiCover('vite'),
+    cover: 'vite',
   },
 ];
 
 // Xiaohongshu-style feed: items go left to right into N columns (2 on phones), and the
 // art blocks cycle through ratios so the columns stagger like a masonry wall.
-const NOTES_FEED_RATIOS = ['3 / 4', '4 / 5', '2 / 3', '4 / 5', '3 / 4', '5 / 6'];
-// Six engraving inks for the covers (notes.css [data-tone]); layout (4) and background
-// pattern (5) cycle on other periods, so no two neighbours look alike.
-const NOTES_FEED_TONES = 6;
+const NOTES_FEED_RATIOS = ['1 / 1', '4 / 5', '5 / 6', '4 / 5', '1 / 1', '5 / 6'];
 const NOTES_FEED_QUERIES: Array<[string, number]> = [['(min-width: 1000px)', 3]];
 
 const useNotesFeedColumns = () => {
@@ -1281,18 +1252,20 @@ export const NotesPage: React.FC<{
                     .filter(({ index }) => index % feedColumns === column)
                     .map(({ note, index }) => (
                       <a key={note.href} className="notes-feed-item" href={joinBasePath(baseUrl, note.href)}>
-                        <div
-                          className="notes-feed-art"
-                          data-tone={index % NOTES_FEED_TONES}
-                          data-layout={index % 4}
-                          data-pattern={index % 5}
-                          style={{ aspectRatio: NOTES_FEED_RATIOS[index % NOTES_FEED_RATIOS.length] }}
-                        >
-                          <NotesCoverIcon variant={note.cover} />
-                          <span className="notes-feed-cover-no" aria-hidden>No.{String(index + 1).padStart(2, '0')}</span>
-                          <span className="notes-feed-cover-seal" aria-hidden>✦</span>
-                          <span className="notes-feed-cover-kicker">{note.category[language]}</span>
-                          <h3 className="notes-feed-cover-title">{note.title[language]}</h3>
+                        <div className="notes-feed-art">
+                          <img
+                            src={resolveAssetPath(baseUrl, `/notes-covers/${note.cover}.webp`)}
+                            alt=""
+                            width={800}
+                            height={1000}
+                            loading={index < 4 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            style={{ aspectRatio: NOTES_FEED_RATIOS[index % NOTES_FEED_RATIOS.length] }}
+                          />
+                          <div className="notes-feed-caption">
+                            <span className="notes-feed-cover-kicker">{note.category[language]}</span>
+                            <h3 className="notes-feed-cover-title">{note.title[language]}</h3>
+                          </div>
                         </div>
                         <p>{note.summary[language]}</p>
                       </a>
@@ -1373,24 +1346,9 @@ export const SiteEssayNotePage: React.FC<{
   const { active, progress } = useNotesReading(rootRef, `${note.slug}-${language}`);
   // Art-directed layout (cover scene, page grid, marginalia, depth) for notes that carry a storyboard.
   const grimoire = Boolean(note.storyboard && note.storyboard.length === note.sections.length);
-  useNotesDepth(rootRef, grimoire);
 
   return (
     <div ref={rootRef} className={`page-shell notes-article-page min-h-screen${grimoire ? ' notes-grimoire' : ''}`}>
-      {grimoire && (
-        <>
-          <div className="ng-backdrop" aria-hidden>
-            <span className="ng-grid" />
-            <span className="ng-dots" />
-            <span className="ng-rule l" /><span className="ng-rule r" />
-            <span className="ng-mark m2" /><span className="ng-mark m4" />
-            <span className="ng-spiral" />
-            <span className="ng-grain" />
-            <span className="ng-arc a1" /><span className="ng-arc a2" /><span className="ng-arc a3" />
-          </div>
-          <NotesGrimoireCover formula={coverFormula(note.storyboard ?? [])} variant={note.cover ?? 'book'} />
-        </>
-      )}
       <main className="notes-article-main">
         <div className="notes-article-island">
           <div className={`notes-topbar${grimoire ? ' menu-blend' : ''}`}>

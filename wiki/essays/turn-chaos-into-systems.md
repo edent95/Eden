@@ -4,7 +4,7 @@ type: essay
 route: /notes/turn-chaos-into-systems
 order: 7
 published: 2026-07-21
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,7 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "turn-chaos-into-systems",
-  "cover": "gears",
+  "leadFilm": "third-fire",
   "title": {
     "en": "Turn chaos into systems",
     "zh": "把混乱变成系统"

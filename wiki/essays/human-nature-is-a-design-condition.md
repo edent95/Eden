@@ -4,7 +4,7 @@ type: essay
 route: /notes/human-nature-is-a-design-condition
 order: 9
 published: 2026-07-21
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,7 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "human-nature-is-a-design-condition",
-  "cover": "maze",
+  "leadFilm": "push-or-pull",
   "title": {
     "en": "Human nature is a design condition",
     "zh": "人性不是借口，是设计条件"

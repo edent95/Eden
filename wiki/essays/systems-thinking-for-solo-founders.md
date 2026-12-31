@@ -4,7 +4,7 @@ type: essay
 route: /notes/systems-thinking-for-solo-founders
 order: 12
 published: 2026-10-26
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -17,7 +17,7 @@ The JSON block below is the structured bilingual source consumed by the site com
 ```json
 {
   "slug": "systems-thinking-for-solo-founders",
-  "cover": "rivers",
+  "leadFilm": "no-free-hand",
   "title": {
     "en": "Build loops, not lists: systems thinking for solo founders",
     "zh": "做回路，不做清单：一个人创业的系统思考"
