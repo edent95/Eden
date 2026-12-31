@@ -4,7 +4,7 @@ type: essay
 route: /notes/korea-2026-crash
 order: 2
 published: 2026-07-29
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -92,6 +92,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     }
   ],
   "film": "korea-2026-crash",
+  "leadFilm": "mad-bull",
   "references": [
     {
       "id": "1",

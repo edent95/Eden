@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { exists, fail, pass, root } from '../harness/lib.mjs';
-import { checkFilm } from './film-check.mjs';
+import { checkFilm, checkLeadFilm } from './film-check.mjs';
 
 if (!exists('wiki')) {
   pass('Wiki Markdown scaffold is not active yet; hard-coded Wiki routes are covered by verify:routes');
@@ -89,6 +89,7 @@ for (const file of files) {
       }
       // Notes film beside the essay (docs/notes-film.md).
       if (payload.film !== undefined) problems.push(...(await checkFilm(payload, relative)));
+      if (payload.leadFilm !== undefined) problems.push(...(await checkLeadFilm(payload, relative)));
       for (const match of paragraphs.matchAll(/\[\[(\d+)\]\]/g)) {
         if (!referenceIds.has(match[1])) problems.push(`${relative} cites missing reference ${match[1]}`);
       }
