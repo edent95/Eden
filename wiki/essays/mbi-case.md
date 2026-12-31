@@ -4,7 +4,7 @@ type: essay
 route: /notes/mbi-case
 order: 3
 published: 2026-07-29
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -90,6 +90,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     }
   ],
   "film": "mbi-case",
+  "leadFilm": "puppet-coat",
   "references": [
     {
       "id": "1",

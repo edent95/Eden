@@ -7,6 +7,7 @@ import { HeaderControls, joinBasePath, resolveAssetPath, type Language, type The
 import { NotesReadingBar, NotesRecap, renderKeySentences, useNotesReading } from '../components/NotesReading';
 import { NotesStoryboard, extractKeySentence, type NotesStoryFrameData } from '../components/NotesStoryboard';
 import { NotesFilm } from '../components/NotesFilm';
+import { NotesLeadFilm } from '../components/NotesLeadFilm';
 import { useNotesDepth } from '../components/NotesDepth';
 import { NotesGrimoireCover, notesStoryFormula } from '../components/css-art/index';
 import { NotesMathEmblem } from '../components/css-art/notes-math-emblems';
@@ -1442,6 +1443,7 @@ export const SiteEssayNotePage: React.FC<{
           </header>
 
           <article className="notes-article-body">
+            {note.leadFilm && <NotesLeadFilm film={note.leadFilm} language={language} title={note.title[language]} />}
             <blockquote className="notes-article-thesis notes-reveal">
               <span>{isZh ? '一句话结论' : 'Core thesis'}</span>
               <p><mark className="notes-thesis-text">{note.thesis[language]}</mark></p>

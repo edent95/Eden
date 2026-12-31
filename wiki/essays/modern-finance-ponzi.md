@@ -4,7 +4,7 @@ type: essay
 route: /notes/modern-finance-ponzi
 order: 5
 published: 2026-07-27
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -92,6 +92,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     }
   ],
   "film": "modern-finance-ponzi",
+  "leadFilm": "two-bakeries",
   "references": [
     {
       "id": "1",

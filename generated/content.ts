@@ -19,6 +19,7 @@ export type SiteEssayNoteData = {
   cover?: 'book' | 'rivers' | 'coin-tower' | 'coin-spin' | 'chart-wall' | 'balance' | 'hourglass' | 'maze' | 'lens' | 'gears' | 'chess' | 'button' | 'vinyl' | 'chest' | 'bolt';
   storyboard?: Array<{ motif: 'mandelbrot' | 'spiral' | 'catenoid' | 'catenary' | 'penrose' | 'phyllotaxis' | 'lissajous'; kind: 'method' | 'fact' | 'overturned' | 'gap' | 'verdict' | 'idea' | 'example' | 'principle' | 'warning' | 'action'; beat: Record<'en' | 'zh', string> }>;
   film?: string;
+  leadFilm?: string;
   references?: Array<{ id: string; url: string; label: Record<'en' | 'zh', string> }>;
   referencesNote?: Record<'en' | 'zh', string>;
 };
@@ -793,6 +794,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "film": "bible-israel-us-evidence-map",
+    "leadFilm": "mapmaker",
     "references": [
       {
         "id": "1",
@@ -978,7 +980,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-09-29",
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-31"
   },
   {
     "slug": "refugee-statelessness-evidence-map",
@@ -1865,6 +1867,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "film": "korea-2026-crash",
+    "leadFilm": "mad-bull",
     "references": [
       {
         "id": "1",
@@ -2006,7 +2009,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-29",
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-31"
   },
   {
     "slug": "mbi-case",
@@ -2083,6 +2086,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "film": "mbi-case",
+    "leadFilm": "puppet-coat",
     "references": [
       {
         "id": "1",
@@ -2206,7 +2210,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-29",
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-31"
   },
   {
     "slug": "carrian-case",
@@ -2284,6 +2288,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "film": "carrian-case",
+    "leadFilm": "golden-tower",
     "references": [
       {
         "id": "1",
@@ -2413,7 +2418,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-27",
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-31"
   },
   {
     "slug": "modern-finance-ponzi",
@@ -2492,6 +2497,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "film": "modern-finance-ponzi",
+    "leadFilm": "two-bakeries",
     "references": [
       {
         "id": "1",
@@ -2629,7 +2635,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-27",
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-31"
   },
   {
     "slug": "what-is-wealth",
@@ -2711,6 +2717,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "film": "what-is-wealth",
+    "leadFilm": "chest-keeper",
     "references": [
       {
         "id": "1",
@@ -2850,7 +2857,7 @@ export const siteEssayNotes: SiteEssayNoteData[] = [
       }
     ],
     "datePublished": "2026-07-27",
-    "dateModified": "2026-12-25"
+    "dateModified": "2026-12-31"
   },
   {
     "slug": "turn-chaos-into-systems",

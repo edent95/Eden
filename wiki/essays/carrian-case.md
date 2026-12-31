@@ -4,7 +4,7 @@ type: essay
 route: /notes/carrian-case
 order: 4
 published: 2026-07-27
-updated: 2026-12-25
+updated: 2026-12-31
 status: published
 ---
 
@@ -91,6 +91,7 @@ The JSON block below is the structured bilingual source consumed by the site com
     }
   ],
   "film": "carrian-case",
+  "leadFilm": "golden-tower",
   "references": [
     {
       "id": "1",
