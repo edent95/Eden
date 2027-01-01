@@ -1,4 +1,4 @@
-// Figures for the /scripture page (scripture.eden-tan.com). Book counts are the ones on that site's own
+// Figures for the /scripture page (amitofa.com). Book counts are the ones on that site's own
 // home page and the verse is copied from its Heart Sutra page, verse 2 (both checked 2026-12-22). When the
 // library grows, update SCRIPTURE_SHELVES and the totals in seo-routes.ts / seo-static-content.ts.
 
@@ -8,7 +8,7 @@ import { useCountUp, type EpText } from './ProductStorePage';
 type Props = { isZh: boolean };
 const pick = (isZh: boolean, text: EpText) => (isZh ? text.zh : text.en);
 
-export const scriptureUrl = (isZh: boolean, path = '') => `https://scripture.eden-tan.com/${isZh ? '' : 'en/'}${path}`;
+export const scriptureUrl = (isZh: boolean, path = '') => `https://amitofa.com/${isZh ? '' : 'en/'}${path}`;
 
 const SCRIPTURE_SHELVES: { id: string; count: number; name: EpText; books: EpText }[] = [
   { id: 'buddhism', count: 17, name: { en: 'Buddhist sūtras', zh: '佛经' }, books: { en: 'Heart, Diamond, Lotus, Vimalakirti', zh: '心经、金刚经、法华经、维摩诘经' } },
@@ -47,8 +47,8 @@ export const ScriptureShelves: React.FC<Props> = ({ isZh }) => {
       </ul>
       <figcaption>
         {pick(isZh, {
-          en: 'Number of works on each shelf; each book of the Bible counts as one. Pick a shelf to open it. Source: scripture.eden-tan.com, December 2026.',
-          zh: '每一类收了几部；圣经一卷算一部。点一类就能打开。来源：scripture.eden-tan.com，2026 年 12 月。',
+          en: 'Number of works on each shelf; each book of the Bible counts as one. Pick a shelf to open it. Source: amitofa.com, December 2026.',
+          zh: '每一类收了几部；圣经一卷算一部。点一类就能打开。来源：amitofa.com，2026 年 12 月。',
         })}
       </figcaption>
     </figure>

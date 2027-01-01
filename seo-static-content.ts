@@ -834,7 +834,7 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
           ),
         ],
         links: [
-          { label: L('Start reading at scripture.eden-tan.com', '到 scripture.eden-tan.com 开始读'), href: L('https://scripture.eden-tan.com/en/', 'https://scripture.eden-tan.com/') },
+          { label: L('Start reading at amitofa.com', '到 amitofa.com 开始读'), href: L('https://amitofa.com/en/', 'https://amitofa.com/') },
         ],
       },
       {
@@ -905,8 +905,8 @@ export const ROUTE_STATIC_COPY: Record<string, StaticRouteCopy> = {
         title: L('You can always tell what is real scripture', '哪些是原典，哪些是虚构，分得清'),
         paragraphs: [
           L(
-            'Lines with a dotted underline come from the plain translations at scripture.eden-tan.com, and tapping one shows the verse. Every chapter ends with two lists: what comes from the book, and what the novel made up. It is fiction, not a translation, and it is free to read in English and Chinese.',
-            '带虚线的话取自 scripture.eden-tan.com 的白话译文，点一下就能看到出自哪一节。每一章最后都有两张清单：哪些出自原典，哪些是小说虚构的。这是虚构小说，不是经文译本；中英双语，免费阅读。',
+            'Lines with a dotted underline come from the plain translations at amitofa.com, and tapping one shows the verse. Every chapter ends with two lists: what comes from the book, and what the novel made up. It is fiction, not a translation, and it is free to read in English and Chinese.',
+            '带虚线的话取自 amitofa.com 的白话译文，点一下就能看到出自哪一节。每一章最后都有两张清单：哪些出自原典，哪些是小说虚构的。这是虚构小说，不是经文译本；中英双语，免费阅读。',
           ),
         ],
       },
