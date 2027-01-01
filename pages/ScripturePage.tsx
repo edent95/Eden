@@ -5,7 +5,7 @@ import { ProjectsDoor80CssIcon, ProjectsScriptureCssIcon } from '../components/c
 import { HeaderControls, joinBasePath, type Language, type Theme, type ThemePreference } from '../app/shared';
 import { productSiblingCards } from '../app/product-siblings';
 
-/** /scripture: what scripture.eden-tan.com is, before the reader goes there. The page is not signed. */
+/** /scripture: what amitofa.com is, before the reader goes there. The page is not signed. */
 export const ScripturePage: React.FC<{
   baseUrl: string;
   language: Language;
@@ -36,7 +36,7 @@ export const ScripturePage: React.FC<{
       ]}
       stage={{
         src: scriptureUrl(isZh),
-        domain: `scripture.eden-tan.com${isZh ? '' : '/en'}`,
+        domain: `amitofa.com${isZh ? '' : '/en'}`,
         title: { en: 'Scripture, running live', zh: 'Scripture 实际画面' },
         caption: { en: 'The live site. Pick any book and read it right here.', zh: '这就是网站本身，点一部就能在这里读。' },
       }}
@@ -64,7 +64,7 @@ export const ScripturePage: React.FC<{
         { q: { en: 'I know nothing about religion. Where do I start?', zh: '完全没有背景，从哪里开始？' }, a: { en: 'With something short. The Heart Sutra is 10 passages and Ruth is 4 chapters.', zh: '从短的开始。《心经》只有 10 段，《路得记》只有 4 章。' } },
         { q: { en: 'Is it promoting one religion?', zh: '是在推广某个宗教吗？' }, a: { en: 'No. Each book is translated on its own terms and none is ranked above another.', zh: '不是。每部书照它自己的意思翻，不比高低。' } },
         { q: { en: 'Can I check a translation?', zh: '怎么知道翻得对不对？' }, a: { en: 'Yes. The original text sits with every passage, so you can compare it yourself.', zh: '每一段都附原文，有古译的也放在一起，可以自己对照。' } },
-        { q: { en: 'Can I quote it?', zh: '可以引用吗？' }, a: { en: 'Yes. The site’s own translations and notes are CC BY 4.0, so credit scripture.eden-tan.com. The digital source texts have their own licences, listed at the foot of each book.', zh: '可以。本站自己的译文与注释是 CC BY 4.0，注明出处 scripture.eden-tan.com 就行。原文的电子录文各有授权，写在每部书页底。' } },
+        { q: { en: 'Can I quote it?', zh: '可以引用吗？' }, a: { en: 'Yes. The site’s own translations and notes are CC BY 4.0, so credit amitofa.com. The digital source texts have their own licences, listed at the foot of each book.', zh: '可以。本站自己的译文与注释是 CC BY 4.0，注明出处 amitofa.com 就行。原文的电子录文各有授权，写在每部书页底。' } },
       ]}
       specs={[
         [{ en: 'Type', zh: '类型' }, { en: 'Reading site', zh: '阅读网站' }],
@@ -73,7 +73,7 @@ export const ScripturePage: React.FC<{
         [{ en: 'Language', zh: '语言' }, { en: 'English and Chinese', zh: '中文与英文' }],
         [{ en: 'Price', zh: '价格' }, { en: 'Free, no account', zh: '免费，不用登录' }],
         [{ en: 'Licence', zh: '授权' }, { en: 'Translations and notes: CC BY 4.0', zh: '译文与注释：CC BY 4.0' }],
-        [{ en: 'Website', zh: '网址' }, { en: 'scripture.eden-tan.com/en', zh: 'scripture.eden-tan.com' }],
+        [{ en: 'Website', zh: '网址' }, { en: 'amitofa.com/en', zh: 'amitofa.com' }],
       ]}
       also={[
         {

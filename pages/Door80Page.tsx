@@ -60,13 +60,13 @@ export const Door80Page: React.FC<{
         { kind: 'node', node: <h2 id="doors" className="scroll-mt-24">{isZh ? '已经打开的门' : 'The doors open so far'}</h2> },
         { kind: 'node', node: <Door80Shelf isZh={isZh} /> },
         { kind: 'h', text: { en: 'You can always tell what is real scripture', zh: '哪些是原典，哪些是虚构，分得清' } },
-        { kind: 'p', text: { en: 'Lines with a dotted underline come from the plain translations at scripture.eden-tan.com. Tap one to see the verse it was taken from.', zh: '带虚线的话，取自 scripture.eden-tan.com 的白话译文，点一下就能看到出自哪一节。' } },
+        { kind: 'p', text: { en: 'Lines with a dotted underline come from the plain translations at amitofa.com. Tap one to see the verse it was taken from.', zh: '带虚线的话，取自 amitofa.com 的白话译文，点一下就能看到出自哪一节。' } },
         { kind: 'p', text: { en: 'Every chapter ends with two lists: what comes from the book, and what the novel made up.', zh: '每一章最后都有两张清单：哪些出自原典，哪些是小说虚构的。' } },
       ]}
       faq={[
         { q: { en: 'Do I need to know any scripture first?', zh: '没读过经书，看得懂吗？' }, a: { en: 'No. Wei knows none of it either. She asks what a thirteen-year-old would ask, and the story explains itself from there.', zh: '看得懂。林未也没读过，她问的就是一个十三岁孩子会问的问题，故事从那里讲起。' } },
         { q: { en: 'Is it trying to convert me?', zh: '这是在传教吗？' }, a: { en: 'No. The chapters so far go into Hindu, Buddhist, Daoist, Christian and Jewish texts, and those books do not always agree. The novel leaves the disagreement standing.', zh: '不是。目前几章走进了印度教、佛教、道家、基督教和犹太教的书，它们说的并不总是一样，小说也没有替你选一个。' } },
-        { q: { en: 'Is this a translation of scripture?', zh: '这是经文译本吗？' }, a: { en: 'No, it is fiction. If you want the texts themselves, read the plain translations at scripture.eden-tan.com.', zh: '不是，这是虚构小说。想读经文本身，请到 scripture.eden-tan.com 看白话译文。' } },
+        { q: { en: 'Is this a translation of scripture?', zh: '这是经文译本吗？' }, a: { en: 'No, it is fiction. If you want the texts themselves, read the plain translations at amitofa.com.', zh: '不是，这是虚构小说。想读经文本身，请到 amitofa.com 看白话译文。' } },
         { q: { en: 'How long is a chapter?', zh: '一章要读多久？' }, a: { en: 'About 8 to 13 minutes each in English.', zh: '每章大约 7 到 12 分钟。' } },
         { q: { en: 'Is it finished?', zh: '写完了吗？' }, a: { en: `Not yet. ${chapters} chapters are public and it is still being written.`, zh: `还没有。目前公开 ${chapters} 章，还在写。` } },
       ]}

@@ -716,8 +716,8 @@ export const cssArtRegistry: readonly CssArtRegistryItem[] = [
       zh: '梵文书架三行经文 CSS app 图标',
     },
     copy: {
-      en: 'The same mark as scripture.eden-tan.com: a dark tile with three lines of text; the Mint middle line fills in as if being read.',
-      zh: '与 scripture.eden-tan.com 同一个标志：深色方块上三行经文，中间那行 Mint 像正在读一样从左往右填满。',
+      en: 'The same mark as amitofa.com: a dark tile with three lines of text; the Mint middle line fills in as if being read.',
+      zh: '与 amitofa.com 同一个标志：深色方块上三行经文，中间那行 Mint 像正在读一样从左往右填满。',
     },
   },
   {
